@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-font="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelanggang Lama (Advanced v1.0)</title>
+<style>
+  :root,
+  html[data-theme="light"] {
+    --bg-page: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --bg-hover: #E0F2FE;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --text-heading: #0369A1;
+    --accent: #0284C7;
+    --accent-soft: rgba(2, 132, 199, 0.10);
+    --accent-border: rgba(2, 132, 199, 0.35);
+    --border-subtle: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --input-bg: #FFFFFF;
+    --input-text: #0F172A;
+    --btn-primary-bg: #0284C7;
+    --btn-primary-hover: #0369A1;
+    --btn-primary-text: #FFFFFF;
+    --muted-icon: #94A3B8;
+    --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --overlay-bg: rgba(15, 23, 42, 0.58);
+    --status-ok: #15803D;
+    --status-err: #B91C1C;
+  }
+
+  html[data-theme="dark"] {
+    --bg-page: #0F172A;
+    --bg-surface: #1E293B;
+    --bg-subtle: rgba(255, 255, 255, 0.06);
+    --bg-hover: rgba(129, 212, 250, 0.18);
+    --text-main: #E2E8F0;
+    --text-muted: #94A3B8;
+    --text-heading: #81D4FA;
+    --accent: #38BDF8;
+    --accent-soft: rgba(129, 212, 250, 0.12);
+    --accent-border: rgba(129, 212, 250, 0.35);
+    --border-subtle: rgba(255, 255, 255, 0.13);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --input-bg: rgba(15, 23, 42, 0.78);
+    --input-text: #F8FAFC;
+    --btn-primary-bg: #0284C7;
+    --btn-primary-hover: #0369A1;
+    --btn-primary-text: #FFFFFF;
+    --muted-icon: #64748B;
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --overlay-bg: rgba(15, 23, 42, 0.82);
+    --status-ok: #81C784;
+    --status-err: #FCA5A5;
+  }
+
+  html { --story-font-size: 1.05rem; }
+  html[data-font="sm"] { --story-font-size: 0.93rem; }
+  html[data-font="md"] { --story-font-size: 1.05rem; }
+  html[data-font="lg"] { --story-font-size: 1.20rem; }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  #app-shell {
+    margin: 0 auto;
+    max-width: 740px;
+    padding: 12px 16px 52px 16px;
+    font-size: var(--story-font-size);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  h2 {
+    margin: 8px 0 12px 0;
+    font-size: 1.48em;
+    color: var(--text-heading);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0 0 12px 0;
+  }
+
+  hr {
+    margin: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Bilah Atas: Hanya Judul Cerita & 4 Kontrol Ikon */
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .hud-title {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .font-seg {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--bg-surface);
+  }
+
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .ctrl-btn:hover {
+    background: var(--bg-hover);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .font-seg .font-btn {
+    border: 0;
+    border-radius: 0;
+    height: 30px;
+    width: 28px;
+    font-weight: 700;
+    background: transparent;
+  }
+
+  .font-seg .font-sm { font-size: 0.72rem; }
+  .font-seg .font-md { font-size: 0.86rem; }
+  .font-seg .font-lg { font-size: 1.02rem; }
+
+  .font-seg .font-btn.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+
+  .icon-btn svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+  }
+
+  .icon-btn.is-on {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .icon-btn.is-off {
+    background: var(--bg-subtle);
+    border-color: var(--border-subtle);
+    color: var(--muted-icon);
+    opacity: 0.82;
+  }
+
+  /* Banner Ilustrasi & Penanda Babak/Tanggal Diegetik */
+  .scene-banner {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .scene-banner img {
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+    display: block;
+  }
+
+  .time-badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--text-heading);
+    padding: 3px 11px;
+    border-radius: 5px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  /* Kartu Form Start & Prolog */
+  .gate-card,
+  .setup-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+    margin: 12px 0;
+  }
+
+  .gate-lead {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.94em;
+    margin-bottom: 16px;
+  }
+
+  .setup-prompt {
+    font-weight: 600;
+    color: var(--text-heading);
+    margin-bottom: 12px;
+  }
+
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .setup-grid.char-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+
+  @media screen and (max-width: 600px) {
+    .setup-grid,
+    .setup-grid.char-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .setup-field label {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 5px;
+  }
+
+  .field-hint {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .setup-field input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    color: var(--input-text);
+    padding: 9px 11px;
+    font-size: 0.96rem;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .setup-field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  .char-preview-box {
+    margin: 10px 0 14px 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    border: 1px dashed var(--accent-border);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    text-align: center;
+  }
+
+  /* Daftar Opsi & Tombol Utama */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+  }
+
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px 15px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    color: var(--text-main);
+    font-size: 0.98em;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+    color: var(--text-heading);
+    transform: translateX(3px);
+  }
+
+  .opt-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    width: 100%;
+    padding: 11px 16px;
+    background: var(--btn-primary-bg);
+    border: 1px solid var(--btn-primary-bg);
+    border-radius: 7px;
+    color: var(--btn-primary-text);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--btn-primary-hover);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-retry {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  /* Animasi Teks Per Kata Cepat (Default Aktif, Klik untuk Lewati) */
+  .story-body {
+    cursor: pointer;
+  }
+
+  .w-tok {
+    opacity: 0;
+    animation: sjtWordIn 0.14s ease-out forwards;
+  }
+
+  .story-body.anim-done .w-tok {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  @keyframes sjtWordIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .status-box {
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+  }
+
+  /* Overlay Loading & Dialog Peringatan */
+  #sjt-loading-overlay,
+  #sjt-alert-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-bg);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 16px;
+  }
+
+  #sjt-loading-overlay.active,
+  #sjt-alert-overlay.active {
+    display: flex;
+  }
+
+  .sjt-modal-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 26px 30px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    color: var(--text-main);
+  }
+
+  .sjt-spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 16px auto;
+    border: 4px solid var(--border-subtle);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: sjtSpin 0.85s linear infinite;
+  }
+
+  @keyframes sjtSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  #sjt-loading-text {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-main);
+    min-height: 2.8em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sjt-loading-sub {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div id="app-shell">
+  <!-- Bilah Atas Bersih: Hanya Judul Cerita & 4 Kontrol Ikon -->
+  <header class="header-bar">
+    <span class="hud-title">Gelanggang Lama</span>
+    <div class="toolbar-controls" role="toolbar" aria-label="Pengaturan Tampilan dan Audio">
+      <div class="font-seg" role="group" aria-label="Ukuran Teks">
+        <button type="button" id="btn-font-sm" class="ctrl-btn font-btn font-sm" title="Ukuran teks kecil">A</button>
+        <button type="button" id="btn-font-md" class="ctrl-btn font-btn font-md" title="Ukuran teks sedang (default)">A</button>
+        <button type="button" id="btn-font-lg" class="ctrl-btn font-btn font-lg" title="Ukuran teks besar">A</button>
+      </div>
+      <button type="button" id="btn-anim-toggle" class="ctrl-btn icon-btn" title="Animasi teks per kata" aria-label="Sakelar animasi teks"></button>
+      <button type="button" id="btn-theme-toggle" class="ctrl-btn icon-btn" title="Ganti tema terang atau gelap" aria-label="Ganti tema tampilan"></button>
+      <button type="button" id="btn-audio-toggle" class="ctrl-btn icon-btn" title="Nyalakan atau matikan musik" aria-label="Kontrol musik latar"></button>
+    </div>
+  </header>
+
+  <!-- Layar Awal: Gerbang Akses (ID/Nama & Token Saja; Prolog Dikirim Server Setelah Valid) -->
+  <main id="view-start">
+    <div class="gate-card">
+      <h2>Gelanggang Lama</h2>
+      <p class="gate-lead">Masukkan ID Peserta dan Token Akses dari pengawas untuk memverifikasi sesi Anda sebelum memasuki ruang simulasi.</p>
+
+      <div class="setup-grid">
+        <div class="setup-field">
+          <label for="inp-user-id">ID / Nama Peserta (Wajib):</label>
+          <input type="text" id="inp-user-id" autocomplete="off" placeholder="Masukkan ID atau Nama Peserta">
+        </div>
+        <div class="setup-field">
+          <label for="inp-user-token">Token Akses (Wajib):</label>
+          <input type="text" id="inp-user-token" autocomplete="off" placeholder="Masukkan Token dari pengawas">
+        </div>
+      </div>
+
+      <button type="button" id="btn-start-sim" class="btn-primary">Masuk ke Penugasan</button>
+    </div>
+  </main>
+
+  <!-- Layar Headless Stage (Diisi Dinamis dari Payload Server: Prolog, SJT, Filler, & Epilog) -->
+  <main id="view-stage" class="hidden">
+    <div id="stage-container"></div>
+    <div id="stage-status" style="margin-top: 12px; text-align: center; font-size: 0.92em;"></div>
+  </main>
+</div>
+
+<!-- Overlay Loading Layar Penuh -->
+<div id="sjt-loading-overlay">
+  <div class="sjt-modal-box">
+    <div class="sjt-spinner"></div>
+    <div id="sjt-loading-text">Memuat...</div>
+    <div class="sjt-loading-sub">Mohon tunggu, sistem sedang menyinkronkan data</div>
+  </div>
+</div>
+
+<!-- Modal Peringatan -->
+<div id="sjt-alert-overlay">
+  <div class="sjt-modal-box">
+    <p id="sjt-alert-msg" style="margin-bottom: 18px;"></p>
+    <button type="button" id="btn-alert-ok" class="btn-retry">Mengerti</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 1. Konfigurasi Endpoint & Daftar Trek Audio Multi-Babak (+ bgm_final untuk Epilog) */
+  var WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxAafvk1UoGJaJnO0WWgphhc1zaimwjyJw-n5-rjFGRHW05wfCR6sDOtmT4Fg2mCfYTzQ/exec";
+  var AUDIO_TRACKS = {
+    bgm_1: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM1.mp3",
+    bgm_2: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM2.mp3",
+    bgm_3: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM3.mp3",
+    bgm_4: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM4.mp3",
+    bgm_final: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM_Epilog.mp3"
+  };
+
+  var PREFS_KEY = "jc_sjt_ui_prefs_v1";
+  var ICONS = {
+    audioOn:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    audioOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+    themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    themeDark:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    animOn:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    animOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M12.41 6.75L13 2l-2.43 2.92"/><path d="M18.57 12.91L21 10h-5.34"/><path d="M8 8l-5 6h9l-1 8 5-6"/></svg>'
+  };
+
+  /* 2. State Terkapsulasi (Tidak terekspos ke window) */
+  var state = {
+    userId: "",
+    userToken: "",
+    sessionKey: "",
+    startTimeMs: 0,
+    elapsedOffsetSec: 0,
+    startTimeWib: "",
+    currentPassageId: "Start",
+    activeScene: null,
+    isSubmitting: false,
+    loadingTimer: null,
+    pendingViolations: [],
+    telemetry: {
+      tab_switches: 0,
+      window_blurs: 0,
+      reloads: 0,
+      devtools_attempts: 0,
+      copy_attempts: 0,
+      rapid_answers: 0
+    },
+    audioEl: null,
+    currentTrackId: "",
+    audioMuted: false
+  };
+
+  /* 3. Referensi Elemen DOM */
+  var elViewStart = document.getElementById("view-start");
+  var elViewStage = document.getElementById("view-stage");
+  var elStageContainer = document.getElementById("stage-container");
+  var elStageStatus = document.getElementById("stage-status");
+  var elLoadingOverlay = document.getElementById("sjt-loading-overlay");
+  var elLoadingText = document.getElementById("sjt-loading-text");
+  var elAlertOverlay = document.getElementById("sjt-alert-overlay");
+  var elAlertMsg = document.getElementById("sjt-alert-msg");
+  var elBtnFontSm = document.getElementById("btn-font-sm");
+  var elBtnFontMd = document.getElementById("btn-font-md");
+  var elBtnFontLg = document.getElementById("btn-font-lg");
+  var elBtnAnim = document.getElementById("btn-anim-toggle");
+  var elBtnTheme = document.getElementById("btn-theme-toggle");
+  var elBtnAudio = document.getElementById("btn-audio-toggle");
+
+  /* 4. Preferensi Tampilan (Tema Terang Default, 3 Ukuran Font, Animasi Per Kata) */
+  function getPrefs() {
+    var def = { theme: "light", font: "md", anim: true };
+    try {
+      var raw = localStorage.getItem(PREFS_KEY);
+      if (!raw) return def;
+      var parsed = JSON.parse(raw);
+      return {
+        theme: parsed.theme === "dark" ? "dark" : "light",
+        font: (parsed.font === "sm" || parsed.font === "lg") ? parsed.font : "md",
+        anim: parsed.anim === false ? false : true
+      };
+    } catch (e) {
+      return def;
+    }
+  }
+
+  function savePrefs(prefs) {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+  }
+
+  function syncToolbarUI() {
+    var p = getPrefs();
+    elBtnFontSm.classList.toggle("is-active", p.font === "sm");
+    elBtnFontMd.classList.toggle("is-active", p.font === "md");
+    elBtnFontLg.classList.toggle("is-active", p.font === "lg");
+
+    elBtnAnim.innerHTML = p.anim ? ICONS.animOn : ICONS.animOff;
+    elBtnAnim.classList.toggle("is-on", p.anim);
+    elBtnAnim.classList.toggle("is-off", !p.anim);
+    elBtnAnim.title = p.anim ? "Animasi teks: Aktif (klik untuk matikan)" : "Animasi teks: Mati (klik untuk nyalakan)";
+
+    elBtnTheme.innerHTML = (p.theme === "dark") ? ICONS.themeDark : ICONS.themeLight;
+    elBtnTheme.classList.add("is-on");
+    elBtnTheme.title = (p.theme === "dark") ? "Mode Gelap aktif (klik ke Mode Terang)" : "Mode Terang aktif (klik ke Mode Gelap)";
+
+    elBtnAudio.innerHTML = state.audioMuted ? ICONS.audioOff : ICONS.audioOn;
+    elBtnAudio.classList.toggle("is-on", !state.audioMuted);
+    elBtnAudio.classList.toggle("is-off", state.audioMuted);
+    elBtnAudio.setAttribute("aria-pressed", String(!state.audioMuted));
+    elBtnAudio.title = state.audioMuted ? "Musik mati (klik untuk nyalakan)" : "Musik menyala (klik untuk matikan)";
+  }
+
+  function applyPrefs() {
+    var p = getPrefs();
+    document.documentElement.setAttribute("data-theme", p.theme);
+    document.documentElement.setAttribute("data-font", p.font);
+    syncToolbarUI();
+  }
+
+  function animateStoryBody() {
+    var p = getPrefs();
+    var bodyEl = elStageContainer.querySelector(".story-body");
+    if (!bodyEl) return;
+    if (!p.anim) {
+      bodyEl.classList.add("anim-done");
+      return;
+    }
+
+    var tokens = [];
+    function wrapTextNodes(node) {
+      if (node.nodeType === 3) {
+        var txt = node.nodeValue;
+        if (!txt || !txt.trim()) return;
+        var frag = document.createDocumentFragment();
+        var parts = txt.split(/(\s+)/);
+        for (var i = 0; i < parts.length; i++) {
+          var part = parts[i];
+          if (!part) continue;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            var span = document.createElement("span");
+            span.className = "w-tok";
+            span.textContent = part;
+            tokens.push(span);
+            frag.appendChild(span);
+          }
+        }
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === 1 && node.tagName !== "SCRIPT" && node.tagName !== "STYLE") {
+        var children = Array.prototype.slice.call(node.childNodes);
+        for (var j = 0; j < children.length; j++) {
+          wrapTextNodes(children[j]);
+        }
+      }
+    }
+
+    var paras = bodyEl.querySelectorAll("p");
+    for (var k = 0; k < paras.length; k++) {
+      wrapTextNodes(paras[k]);
+    }
+
+    var totalWords = tokens.length;
+    var stepMs = Math.min(20, Math.max(6, Math.floor(1050 / Math.max(1, totalWords))));
+    for (var t = 0; t < totalWords; t++) {
+      tokens[t].style.animationDelay = (t * stepMs) + "ms";
+    }
+
+    bodyEl.addEventListener("click", function () {
+      bodyEl.classList.add("anim-done");
+    });
+  }
+
+  /* 5. Utilitas Dasar */
+  function formatWib(d) {
+    try {
+      return (d || new Date()).toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" });
+    } catch (e) {
+      return new Date().toISOString();
+    }
+  }
+
+  function sanitizePlainText(str, maxLen) {
+    var clean = String(str || "")
+      .replace(/[<>"'`\\{}\[\]]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (maxLen && clean.length > maxLen) {
+      clean = clean.slice(0, maxLen).trim();
+    }
+    return clean;
+  }
+
+  function decodePayload(b64) {
+    var binStr = window.atob(b64);
+    var bytes = new Uint8Array(binStr.length);
+    for (var i = 0; i < binStr.length; i++) {
+      bytes[i] = binStr.charCodeAt(i);
+    }
+    var jsonStr = new TextDecoder("utf-8").decode(bytes);
+    return JSON.parse(jsonStr);
+  }
+
+  function getPassageEnterTime(pName) {
+    try {
+      var key = "jc_adv_enter_" + (state.sessionKey || "anon") + "_" + pName;
+      var saved = sessionStorage.getItem(key);
+      if (saved) return Number(saved);
+      var now = Date.now();
+      sessionStorage.setItem(key, String(now));
+      return now;
+    } catch (e) {
+      return Date.now();
+    }
+  }
+
+  function showAlert(msg) {
+    elAlertMsg.textContent = msg;
+    elAlertOverlay.classList.add("active");
+  }
+
+  function showLoading(messages, intervalMs) {
+    hideLoading();
+    var idx = 0;
+    elLoadingText.textContent = messages[0];
+    elLoadingOverlay.classList.add("active");
+    if (messages.length > 1) {
+      state.loadingTimer = setInterval(function () {
+        idx = (idx + 1) % messages.length;
+        elLoadingText.textContent = messages[idx];
+      }, intervalMs || 900);
+    }
+  }
+
+  function hideLoading() {
+    if (state.loadingTimer) {
+      clearInterval(state.loadingTimer);
+      state.loadingTimer = null;
+    }
+    elLoadingOverlay.classList.remove("active");
+  }
+
+  /* 6. Pemutar Audio HTML5 Multi-Trek */
+  function playTrack(trackId) {
+    if (!trackId || !AUDIO_TRACKS[trackId]) return;
+    if (state.currentTrackId === trackId && state.audioEl) {
+      if (!state.audioMuted && state.audioEl.paused) {
+        state.audioEl.play().catch(function () {});
+      }
+      syncToolbarUI();
+      return;
+    }
+    if (state.audioEl) {
+      try {
+        state.audioEl.pause();
+        state.audioEl.src = "";
+      } catch (e) {}
+    }
+    state.currentTrackId = trackId;
+    var audio = new Audio(AUDIO_TRACKS[trackId]);
+    audio.loop = true;
+    audio.volume = 0.35;
+    state.audioEl = audio;
+    if (!state.audioMuted) {
+      audio.play().catch(function () {});
+    }
+    syncToolbarUI();
+  }
+
+  function toggleAudio() {
+    state.audioMuted = !state.audioMuted;
+    if (state.audioEl) {
+      if (state.audioMuted) {
+        state.audioEl.pause();
+      } else {
+        state.audioEl.volume = 0.35;
+        state.audioEl.play().catch(function () {});
+      }
+    }
+    syncToolbarUI();
+  }
+
+  /* 7. Render Layar Headless dari Payload Server (Prolog, SJT, Filler, & Epilog) */
+  function renderStage() {
+    var scene = state.activeScene;
+    if (!scene) return;
+
+    state.currentPassageId = scene.passage_id;
+    getPassageEnterTime(scene.passage_id);
+
+    if (scene.audio_track) {
+      playTrack(scene.audio_track);
+    }
+
+    elViewStart.classList.add("hidden");
+    elViewStage.classList.remove("hidden");
+    elStageStatus.innerHTML = "";
+    elStageContainer.innerHTML = scene.html;
+
+    /* Jika layar Prolog: tambahkan blok Character Setup interaktif (Sapaan kiri, Nama kanan, Pratinjau) */
+    if (scene.is_prolog) {
+      var setupCard = document.createElement("div");
+      setupCard.className = "setup-card";
+      var promptText = scene.prolog_prompt || "Sebelum memulai penugasan, siapa nama panggilan Anda dan ingin dipanggil dengan sapaan apa dalam percakapan nanti?";
+
+      setupCard.innerHTML =
+        '<p class="setup-prompt"></p>' +
+        '<div class="setup-grid char-grid">' +
+          '<div class="setup-field">' +
+            '<label for="inp-char-title">Sapaan (Opsional):</label>' +
+            '<input type="text" id="inp-char-title" maxlength="24" autocomplete="off" placeholder="Misal: Bapak, Ibu, Pak, Bu, Kak">' +
+            '<span class="field-hint">Kosongkan bila ingin dipanggil nama saja.</span>' +
+          '</div>' +
+          '<div class="setup-field">' +
+            '<label for="inp-char-name">Nama Panggilan (Wajib):</label>' +
+            '<input type="text" id="inp-char-name" maxlength="40" autocomplete="off" placeholder="Misal: Adi">' +
+            '<span class="field-hint">Misal: Adi</span>' +
+          '</div>' +
+        '</div>' +
+        '<div id="char-preview" class="char-preview-box">Contoh sapaan dalam cerita: "Kak Adi"</div>' +
+        '<button type="button" id="btn-complete-prolog" class="btn-primary">Mulai Penugasan</button>';
+
+      setupCard.querySelector(".setup-prompt").textContent = promptText;
+      elStageContainer.appendChild(setupCard);
+
+      var inpTitle = document.getElementById("inp-char-title");
+      var inpName = document.getElementById("inp-char-name");
+      var elPreview = document.getElementById("char-preview");
+      var btnStartStory = document.getElementById("btn-complete-prolog");
+
+      function updatePreview() {
+        var rawT = sanitizePlainText(inpTitle.value, 24);
+        var rawN = sanitizePlainText(inpName.value, 40);
+        if (!rawN) {
+          var sample = rawT ? (rawT + " Adi") : "Kak Adi";
+          elPreview.textContent = 'Contoh sapaan dalam cerita: "' + sample + '"';
+        } else {
+          var call = rawT ? (rawT + " " + rawN) : rawN;
+          elPreview.textContent = 'Anda akan dipanggil "' + call + '"';
+        }
+      }
+
+      inpTitle.addEventListener("input", updatePreview);
+      inpName.addEventListener("input", updatePreview);
+      btnStartStory.addEventListener("click", function () {
+        submitProlog(inpName.value, inpTitle.value);
+      });
+    } else if (!scene.is_epilog && Array.isArray(scene.options) && scene.options.length > 0) {
+      var optList = document.createElement("div");
+      optList.className = "options-list";
+
+      scene.options.forEach(function (opt) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", function () {
+          submitChoice(scene.passage_id, opt.id, Boolean(scene.is_final_step));
+        });
+        optList.appendChild(btn);
+      });
+
+      elStageContainer.appendChild(optList);
+    }
+
+    animateStoryBody();
+    window.scrollTo(0, 0);
+  }
+
+  /* 8. Langkah 1 (Start): Verifikasi ID & Token -> Ambil Prolog atau Auto-Resume */
+  function startSession() {
+    var uid = document.getElementById("inp-user-id").value.trim();
+    var tok = document.getElementById("inp-user-token").value.trim().toUpperCase();
+
+    if (!uid) { showAlert("Harap masukkan ID atau Nama Peserta terlebih dahulu."); return; }
+    if (!tok) { showAlert("Harap masukkan Token Akses dari pengawas."); return; }
+    if (!WEBHOOK_URL || WEBHOOK_URL === "URL_GOOGLE_APPS_SCRIPT_ADVANCED_DI_SINI") {
+      showAlert("URL Webhook Google Apps Script belum disetel.");
+      return;
+    }
+
+    showLoading([
+      "Memverifikasi Token Akses ke server panitia...",
+      "Memeriksa riwayat sesi peserta...",
+      "Menyiapkan ruang penugasan..."
+    ], 900);
+
+    var nowMs = Date.now();
+    var nowWib = formatWib(new Date());
+    var newSessionKey = uid.replace(/\s+/g, "_") + "_" + nowMs;
+
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "start_session",
+        user_id: uid,
+        user_token: tok,
+        session_key: newSessionKey,
+        start_time_wib: nowWib
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        hideLoading();
+        if (res && res.valid && res.payload) {
+          state.userId = uid;
+          state.userToken = tok;
+          state.sessionKey = res.session_key || newSessionKey;
+          state.startTimeMs = Date.now();
+          state.elapsedOffsetSec = Number(res.elapsed_seconds || 0);
+          state.startTimeWib = res.start_time_wib || nowWib;
+          state.pendingViolations = [];
+          if (res.telemetry) {
+            state.telemetry = res.telemetry;
+          }
+          try { window.history.pushState({ locked: true }, "", window.location.href); } catch (e) {}
+
+          state.activeScene = decodePayload(res.payload);
+          renderStage();
+        } else {
+          showAlert((res && res.message) ? res.message : "Token Akses tidak valid atau belum terdaftar.");
+        }
+      })
+      .catch(function () {
+        hideLoading();
+        showAlert("Gagal menghubungi server panitia. Periksa koneksi internet Anda lalu coba kembali.");
+      });
+  }
+
+  /* 9. Langkah 2 (Prolog): Simpan Sapaan & Nama Karakter lalu Ambil Layar Soal Pertama */
+  function submitProlog(charName, charTitle) {
+    if (state.isSubmitting) return;
+    var safeName = sanitizePlainText(charName, 40);
+    var safeTitle = sanitizePlainText(charTitle, 24);
+    if (!safeName) {
+      showAlert("Harap masukkan Nama Panggilan Karakter terlebih dahulu.");
+      return;
+    }
+
+    state.isSubmitting = true;
+    var btn = document.getElementById("btn-complete-prolog");
+    if (btn) btn.disabled = true;
+    elStageStatus.innerHTML = "";
+
+    showLoading([
+      "Menyimpan profil karakter Anda...",
+      "Menyiapkan skenario pembuka..."
+    ], 850);
+
+    var totalDurationSec = state.elapsedOffsetSec + Math.round((Date.now() - state.startTimeMs) / 1000);
+
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "complete_prolog",
+        session_key: state.sessionKey,
+        user_id: state.userId,
+        user_token: state.userToken,
+        char_name: safeName,
+        char_title: safeTitle,
+        duration_seconds: totalDurationSec
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        state.isSubmitting = false;
+        hideLoading();
+        if (res && res.valid && res.payload) {
+          state.activeScene = null;
+          state.activeScene = decodePayload(res.payload);
+          renderStage();
+        } else {
+          if (btn) btn.disabled = false;
+          showAlert((res && res.message) ? res.message : "Gagal memulai penugasan. Silakan coba lagi.");
+        }
+      })
+      .catch(function () {
+        state.isSubmitting = false;
+        hideLoading();
+        if (btn) btn.disabled = false;
+        showAlert("Koneksi internet terputus. Periksa jaringan Anda lalu klik Mulai Penugasan kembali.");
+      });
+  }
+
+  /* 10. Kirim Pilihan Buta (c0..c3) + Batch Pelanggaran & Muat Layar Berikutnya */
+  function submitChoice(passageId, choiceId, isFinalStep) {
+    if (state.isSubmitting) return;
+    state.isSubmitting = true;
+
+    var enterTime = getPassageEnterTime(passageId);
+    var latencySec = Math.max(1, Math.round((Date.now() - enterTime) / 1000));
+    var totalDurationSec = state.elapsedOffsetSec + Math.round((Date.now() - state.startTimeMs) / 1000);
+
+    var buttons = elStageContainer.querySelectorAll(".opt-btn");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+    }
+    elStageStatus.innerHTML = "";
+
+    var msgs = isFinalStep
+      ? [
+          "Merekap seluruh keputusan penugasan Anda...",
+          "Menyimpan data akhir ke server panitia...",
+          "Menyusun refleksi penutup..."
+        ]
+      : [
+          "Mencatat keputusan Anda...",
+          "Memproses dampak langkah terhadap situasi...",
+          "Menyiapkan skenario berikutnya..."
+        ];
+    showLoading(msgs, 850);
+
+    var violationsBatch = state.pendingViolations.slice();
+
+    fetch(WEBHOOK_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "submit_and_next",
+        session_key: state.sessionKey,
+        user_id: state.userId,
+        user_token: state.userToken,
+        start_time_wib: state.startTimeWib,
+        passage_id: passageId,
+        choice_id: choiceId,
+        latency_sec: latencySec,
+        duration_seconds: totalDurationSec,
+        telemetry: state.telemetry,
+        pending_violations: violationsBatch
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        state.isSubmitting = false;
+        hideLoading();
+        if (res && res.valid && res.payload) {
+          state.pendingViolations.splice(0, violationsBatch.length);
+          state.activeScene = null;
+          state.activeScene = decodePayload(res.payload);
+          renderStage();
+        } else {
+          enableOptionButtons();
+          elStageStatus.innerHTML = "";
+          var errP = document.createElement("p");
+          errP.style.color = "var(--status-err)";
+          errP.textContent = "Gagal memuat layar berikutnya: " + ((res && res.message) ? res.message : "Kesalahan server");
+          elStageStatus.appendChild(errP);
+          appendRetryButton(passageId, choiceId, isFinalStep);
+        }
+      })
+      .catch(function () {
+        state.isSubmitting = false;
+        hideLoading();
+        enableOptionButtons();
+        elStageStatus.innerHTML = "";
+        var warnP = document.createElement("p");
+        warnP.style.color = "var(--status-err)";
+        warnP.style.marginBottom = "8px";
+        warnP.textContent = "Koneksi internet terputus. Periksa jaringan Anda lalu klik tombol di bawah:";
+        elStageStatus.appendChild(warnP);
+        appendRetryButton(passageId, choiceId, isFinalStep);
+      });
+  }
+
+  function enableOptionButtons() {
+    var buttons = elStageContainer.querySelectorAll(".opt-btn");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = false;
+    }
+  }
+
+  function appendRetryButton(passageId, choiceId, isFinalStep) {
+    var retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "btn-retry";
+    retryBtn.textContent = "Coba Lagi";
+    retryBtn.addEventListener("click", function () {
+      submitChoice(passageId, choiceId, isFinalStep);
+    });
+    elStageStatus.appendChild(retryBtn);
+  }
+
+  /* 11. Telemetri Kejujuran (Aktif Khusus pada Layar Soal SJT & Filler) */
+  function isTrackingActive() {
+    return state.currentPassageId !== "Start" &&
+           state.currentPassageId !== "Prolog" &&
+           state.currentPassageId !== "Epilog";
+  }
+
+  function logViolation(vType, vDetail, sendImmediately) {
+    if (!WEBHOOK_URL || WEBHOOK_URL === "URL_GOOGLE_APPS_SCRIPT_ADVANCED_DI_SINI" || !isTrackingActive()) return;
+
+    var t = state.telemetry;
+    var totalViol = t.tab_switches + t.window_blurs + t.reloads + t.devtools_attempts + t.copy_attempts + t.rapid_answers;
+    var entry = {
+      timestamp_wib: formatWib(new Date()),
+      passage: state.currentPassageId,
+      violation_type: vType,
+      violation_detail: vDetail || "-",
+      total_violations: totalViol
+    };
+
+    if (sendImmediately) {
+      try {
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "log_violation",
+            session_key: state.sessionKey || "-",
+            user_id: state.userId || "-",
+            user_token: state.userToken || "-",
+            passage: entry.passage,
+            violation_type: entry.violation_type,
+            violation_detail: entry.violation_detail,
+            total_violations: entry.total_violations
+          })
+        });
+      } catch (e) {}
+      return;
+    }
+
+    if (state.pendingViolations.length < 100) {
+      state.pendingViolations.push(entry);
+    }
+  }
+
+  /* 12. Pengikatan Event Toolbar, Form, & Proteksi Anti-Inspeksi */
+  applyPrefs();
+
+  elBtnFontSm.addEventListener("click", function () { var p = getPrefs(); p.font = "sm"; savePrefs(p); applyPrefs(); });
+  elBtnFontMd.addEventListener("click", function () { var p = getPrefs(); p.font = "md"; savePrefs(p); applyPrefs(); });
+  elBtnFontLg.addEventListener("click", function () { var p = getPrefs(); p.font = "lg"; savePrefs(p); applyPrefs(); });
+  elBtnTheme.addEventListener("click", function () {
+    var p = getPrefs();
+    p.theme = (p.theme === "dark") ? "light" : "dark";
+    savePrefs(p);
+    applyPrefs();
+  });
+  elBtnAnim.addEventListener("click", function () {
+    var p = getPrefs();
+    p.anim = !p.anim;
+    savePrefs(p);
+    if (!p.anim) {
+      var b = elStageContainer.querySelector(".story-body");
+      if (b) b.classList.add("anim-done");
+    }
+    syncToolbarUI();
+  });
+  elBtnAudio.addEventListener("click", toggleAudio);
+  document.getElementById("btn-start-sim").addEventListener("click", startSession);
+  document.getElementById("btn-alert-ok").addEventListener("click", function () {
+    elAlertOverlay.classList.remove("active");
+  });
+
+  window.addEventListener("popstate", function () {
+    if (isTrackingActive()) {
+      try { window.history.pushState({ locked: true }, "", window.location.href); } catch (e) {}
+    }
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden" && isTrackingActive()) {
+      state.telemetry.tab_switches += 1;
+      logViolation("PINDAH_TAB", "Tab peramban disembunyikan atau beralih aplikasi");
+    }
+  });
+
+  window.addEventListener("blur", function () {
+    if (isTrackingActive()) {
+      state.telemetry.window_blurs += 1;
+      logViolation("KELUAR_JENDELA_BLUR", "Fokus kursor keluar dari jendela peramban");
+    }
+  });
+
+  document.addEventListener("copy", function (e) {
+    if (isTrackingActive()) {
+      state.telemetry.copy_attempts += 1;
+      logViolation("PERCOBAAN_COPY_PASTE", "Mencoba menyalin teks soal");
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener("contextmenu", function (e) {
+    if (isTrackingActive()) {
+      state.telemetry.devtools_attempts += 1;
+      logViolation("PERCOBAAN_KLIK_KANAN", "Percobaan klik kanan pada elemen soal");
+    }
+    e.preventDefault();
+    return false;
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toUpperCase();
+    var kc = e.keyCode || 0;
+
+    if (kc === 123 || kc === 116) {
+      if (isTrackingActive()) {
+        if (kc === 123) {
+          state.telemetry.devtools_attempts += 1;
+          logViolation("PERCOBAAN_INSPECT_SHORTCUT", "Menekan tombol F12 (DevTools)");
+        } else {
+          state.telemetry.reloads += 1;
+          logViolation("RELOAD_HALAMAN", "Menekan tombol F5 (Refresh)");
+        }
+      }
+      e.preventDefault();
+      return false;
+    }
+
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (kc === 73 || kc === 74 || kc === 67 || k === "I" || k === "J" || k === "C")) {
+      if (isTrackingActive()) {
+        state.telemetry.devtools_attempts += 1;
+        logViolation("PERCOBAAN_INSPECT_SHORTCUT", "Menekan shortcut inspeksi: Ctrl+Shift+" + k);
+      }
+      e.preventDefault();
+      return false;
+    }
+
+    if ((e.ctrlKey || e.metaKey) && (kc === 85 || kc === 83 || kc === 82 || k === "U" || k === "S" || k === "R")) {
+      if (isTrackingActive()) {
+        if (kc === 82 || k === "R") {
+          state.telemetry.reloads += 1;
+          logViolation("RELOAD_HALAMAN", "Menekan shortcut refresh: Ctrl+R");
+        } else {
+          state.telemetry.devtools_attempts += 1;
+          logViolation("PERCOBAAN_INSPECT_SHORTCUT", "Menekan shortcut sumber/simpan: Ctrl+" + k);
+        }
+      }
+      e.preventDefault();
+      return false;
+    }
+  });
+
+  /* Deteksi pembukaan DevTools via menu peramban */
+  setInterval(function () {
+    var before = performance.now();
+    /* eslint-disable no-debugger */
+    debugger;
+    var after = performance.now();
+    if (after - before > 100) {
+      if (isTrackingActive()) {
+        state.telemetry.devtools_attempts += 1;
+        logViolation("DEVTOOLS_TERBUKA", "Terdeteksi membuka DevTools via menu browser", true);
+      }
+      hideLoading();
+      state.activeScene = null;
+      document.body.innerHTML =
+        '<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:#0F172A;color:#F87171;font-family:system-ui,sans-serif;text-align:center;padding:20px;">' +
+        '<h2>Akses Pengembang Terdeteksi</h2>' +
+        '<p style="color:#94A3B8;max-width:520px;line-height:1.5;">Inspeksi halaman dan konsol dinonaktifkan demi menjaga kerahasiaan instrumen asesmen. Tutup alat pengembang lalu muat ulang halaman dan masukkan kembali ID serta Token Anda untuk melanjutkan sesi.</p>' +
+        '</div>';
+    }
+  }, 1000);
+})();
+</script>
+</body>
+</html>

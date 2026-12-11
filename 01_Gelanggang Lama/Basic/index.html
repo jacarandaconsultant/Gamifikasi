@@ -104,7 +104,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<tw-storydata name="Gelanggang Lama (Basic v1.0)" startnode="3" creator="Twine" creator-version="2.12.0" format="SugarCube" format-version="2.37.3" ifid="4C8F2B1A-7D3E-4A91-B502-8E6F1C9A3D01" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">:root,
+	<tw-storydata name="Gelanggang Lama (Basic v1.0)" startnode="3" creator="Twine" creator-version="2.12.0" format="SugarCube" format-version="2.37.3" ifid="8f3c2d4a-6b1e-49a7-9c5d-2e8f1a4b7c09" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">:root,
 html[data-theme="light"] {
   --bg-page: #F8FAFC;
   --bg-surface: #FFFFFF;
@@ -156,46 +156,55 @@ html[data-theme="dark"] {
 }
 
 html {
-  --story-font-size: 1.05rem;
+  --story-font-size: 1.04rem;
 }
 html[data-font="sm"] {
-  --story-font-size: 0.93rem;
+  --story-font-size: 0.92rem;
 }
 html[data-font="md"] {
-  --story-font-size: 1.05rem;
+  --story-font-size: 1.04rem;
 }
 html[data-font="lg"] {
-  --story-font-size: 1.20rem;
+  --story-font-size: 1.18rem;
 }
 
 #ui-bar {
-  display: none;
+  display: none !important;
+}
+
+html,
+body,
+#story,
+#passages {
+  background-color: var(--bg-page) !important;
+  color: var(--text-main) !important;
 }
 
 html, body {
-  background-color: var(--bg-page) !important;
-  color: var(--text-main) !important;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 #story {
   margin: 0 auto !important;
-  max-width: 740px;
+  max-width: 700px;
   padding: 12px 16px 52px 16px;
 }
 
 #passages {
-  line-height: 1.62;
+  line-height: 1.68;
   font-size: var(--story-font-size);
-  color: var(--text-main);
   user-select: none;
   -webkit-user-select: none;
 }
 
+.passage {
+  transition: none !important;
+}
+
 h2 {
   margin: 8px 0 12px 0;
-  font-size: 1.48em;
+  font-size: 1.44em;
   color: var(--text-heading);
   text-align: center;
   line-height: 1.3;
@@ -211,7 +220,7 @@ hr {
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Bilah Atas: Hanya Judul Cerita & Ikon Kontrol */
+/* Bilah Atas: Judul Cerita & Ikon Kontrol */
 .header-bar {
   display: flex;
   justify-content: space-between;
@@ -233,6 +242,7 @@ hr {
 .toolbar-controls {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -253,7 +263,7 @@ hr {
   border: 1px solid var(--border-strong);
   color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   padding: 0;
   line-height: 1;
 }
@@ -307,6 +317,10 @@ hr {
   opacity: 0.82;
 }
 
+.icon-btn.is-hidden {
+  display: none !important;
+}
+
 /* Penanda Babak & Tanggal Diegetik */
 .time-badge {
   display: inline-block;
@@ -320,19 +334,51 @@ hr {
   margin-bottom: 12px;
 }
 
-/* Banner Ilustrasi */
+/* Penanda Pergantian Babak Eksplisit (Opsional di Awal Babak 2 dst.) */
+.chapter-divider {
+  margin: 4px 0 14px 0;
+  padding: 11px 14px;
+  border-top: 1px solid var(--accent-border);
+  border-bottom: 1px solid var(--accent-border);
+  background: var(--bg-subtle);
+  text-align: center;
+  border-radius: 6px;
+}
+
+.chapter-divider-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-heading);
+  margin-bottom: 4px;
+}
+
+.chapter-divider-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Banner Ilustrasi (Rasio 16:9 Proporsional & Hemat Ruang Vertikal) */
 .scene-banner {
   text-align: center;
   margin-bottom: 12px;
 }
 
+.scene-banner.is-disabled {
+  display: none !important;
+}
+
 .scene-banner img {
   width: 100%;
-  max-height: 340px;
+  aspect-ratio: 16 / 9;
+  max-height: 280px;
   object-fit: cover;
   border-radius: 8px;
   box-shadow: var(--shadow-card);
   display: block;
+  margin: 0 auto;
 }
 
 /* Kartu Form Start & Prolog */
@@ -412,6 +458,35 @@ hr {
   box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
+/* Preferensi Hemat Data pada Layar Start */
+.gate-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  justify-content: center;
+  padding: 10px 12px;
+  margin: 10px 0 4px 0;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.pref-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.pref-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
 .char-preview-box {
   margin-top: 10px;
   padding: 8px 12px;
@@ -431,6 +506,19 @@ hr {
   margin-top: 14px;
 }
 
+.options-list.stagger-opts {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+.options-list.stagger-opts.opts-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
 .options-list a {
   display: block;
   padding: 12px 15px;
@@ -439,8 +527,8 @@ hr {
   border-radius: 7px;
   color: var(--text-main) !important;
   text-decoration: none !important;
-  transition: all 0.15s ease-in-out;
-  line-height: 1.45;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  line-height: 1.48;
 }
 
 .options-list a:hover {
@@ -465,7 +553,7 @@ hr {
   transform: none;
 }
 
-/* Animasi Teks Per Kata Cepat (Default Aktif, Klik untuk Lewati) */
+/* Animasi Teks Per Kata Cepat (Aktif: Fade Ringan; Mati: Instan Tanpa Fade) */
 .story-body {
   cursor: pointer;
 }
@@ -483,6 +571,20 @@ hr {
 @keyframes sjtWordIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+html[data-anim="off"] .w-tok,
+html[data-anim="off"] .options-list.stagger-opts,
+html[data-anim="off"] .options-list.stagger-opts.opts-visible {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+html[data-anim="off"] .story-body {
+  cursor: default;
 }
 
 /* Penyesuaian Dialog Bawaan SugarCube agar Selaras Tema Terang/Gelap */
@@ -506,8 +608,9 @@ hr {
   text-align: center;
 }
 
-/* Loading Overlay Layar Penuh */
-#sjt-loading-overlay {
+/* Loading Overlay & Modal Info (Daftar Tokoh / Bantuan Ikon) */
+#sjt-loading-overlay,
+#sjt-info-overlay {
   position: fixed;
   inset: 0;
   background: var(--overlay-bg);
@@ -516,22 +619,85 @@ hr {
   align-items: center;
   justify-content: center;
   z-index: 99999;
+  padding: 16px;
 }
 
-#sjt-loading-overlay.active {
+#sjt-loading-overlay.active,
+#sjt-info-overlay.active {
   display: flex;
 }
 
-.sjt-loading-box {
+.sjt-loading-box,
+.sjt-info-box {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: 12px;
-  padding: 26px 32px;
-  max-width: 420px;
-  width: 88%;
-  text-align: center;
+  padding: 22px 24px;
+  max-width: 460px;
+  width: 100%;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
   color: var(--text-main);
+}
+
+.sjt-loading-box {
+  text-align: center;
+}
+
+.sjt-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sjt-info-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.sjt-info-close {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sjt-info-close:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--text-heading);
+}
+
+.sjt-info-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+.sjt-info-list li {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.sjt-info-list strong {
+  color: var(--text-heading);
 }
 
 .sjt-spinner {
@@ -563,31 +729,39 @@ hr {
   margin-top: 8px;
   font-size: 0.82rem;
   color: var(--text-muted);
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* 1. Matikan auto-newline parser SugarCube secara global */
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* 1. Matikan auto-newline dan efek transisi fade bawaan SugarCube secara global */
 Config.passages.nobr = true;
+Config.passages.transitionOut = 0;
 
 /* 2. Kunci Navigasi: Nonaktifkan Undo/Back dan Batasi History */
 Config.history.controls = false;
 Config.history.maxStates = 1;
 
-/* 3. Modul Inti: Preferensi UI, Animasi Per Kata, Pratinjau Karakter, Audio Multi-Trek, Skoring 6 Dimensi, & Auto-Resume */
+/* 3. Modul Inti Versi Basic v1.0 */
 window.AppTelemetry = {
   _loadingTimer: null,
+  _revealTimer: null,
   _pendingViolations: [],
   _prefsKey: "jc_sjt_ui_prefs_v1",
+  _audioEl: null,
+  _currentTrackId: "",
+  _desiredTrackId: "",
 
-  /* Ikon SVG inline agar tegas di semua OS dan peramban */
   _icons: {
-    audioOn:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    cast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    imgOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+    imgOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M10.41 6H19a2 2 0 0 1 2 2v8.59"/><path d="M18.66 18.66A2 2 0 0 1 17 19H5a2 2 0 0 1-2-2V5a2 2 0 0 1 .34-1.12"/><polyline points="21 15 16 10 13 13"/></svg>',
+    audioOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
     audioOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
     themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
-    themeDark:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-    animOn:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    animOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M12.41 6.75L13 2l-2.43 2.92"/><path d="M18.57 12.91L21 10h-5.34"/><path d="M8 8l-5 6h9l-1 8 5-6"/></svg>'
+    themeDark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    animOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    animOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M12.41 6.75L13 2l-2.43 2.92"/><path d="M18.57 12.91L21 10h-5.34"/><path d="M8 8l-5 6h9l-1 8 5-6"/></svg>',
+    help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
   },
 
   getPrefs: function () {
-    var def = { theme: "light", font: "md", anim: true };
+    var def = { theme: "light", font: "md", anim: true, images: true, audio: true };
     try {
       var raw = localStorage.getItem(this._prefsKey);
       if (!raw) return def;
@@ -595,7 +769,9 @@ window.AppTelemetry = {
       return {
         theme: parsed.theme === "dark" ? "dark" : "light",
         font: (parsed.font === "sm" || parsed.font === "lg") ? parsed.font : "md",
-        anim: parsed.anim === false ? false : true
+        anim: parsed.anim === false ? false : true,
+        images: parsed.images === false ? false : true,
+        audio: parsed.audio === false ? false : true
       };
     } catch (e) {
       return def;
@@ -612,7 +788,28 @@ window.AppTelemetry = {
     var p = this.getPrefs();
     document.documentElement.setAttribute("data-theme", p.theme);
     document.documentElement.setAttribute("data-font", p.font);
+    document.documentElement.setAttribute("data-anim", p.anim ? "on" : "off");
+    this.applyImages();
     this.syncToolbarUI();
+    this.syncStartPrefInputs();
+  },
+
+  applyImages: function () {
+    var p = this.getPrefs();
+    var banners = document.querySelectorAll(".scene-banner");
+    for (var i = 0; i < banners.length; i++) {
+      var wrap = banners[i];
+      var img = wrap.querySelector("img.lazy-banner");
+      if (!p.images) {
+        wrap.classList.add("is-disabled");
+      } else {
+        wrap.classList.remove("is-disabled");
+        if (img && !img.getAttribute("src")) {
+          var src = img.getAttribute("data-src");
+          if (src) img.setAttribute("src", src);
+        }
+      }
+    }
   },
 
   setFontSize: function (size) {
@@ -634,17 +831,65 @@ window.AppTelemetry = {
     p.anim = !p.anim;
     this.savePrefs(p);
     if (!p.anim) {
-      $(".story-body").addClass("anim-done");
+      this.finishStoryAnim();
+    }
+    this.applyPrefs();
+  },
+
+  setImagesPref: function (enabled) {
+    var p = this.getPrefs();
+    p.images = Boolean(enabled);
+    this.savePrefs(p);
+    this.applyPrefs();
+  },
+
+  toggleImages: function () {
+    var p = this.getPrefs();
+    this.setImagesPref(!p.images);
+  },
+
+  setAudioPref: function (enabled) {
+    var p = this.getPrefs();
+    p.audio = Boolean(enabled);
+    this.savePrefs(p);
+    if (!p.audio) {
+      if (this._audioEl) {
+        try { this._audioEl.pause(); } catch (e) {}
+      }
+    } else if (this._desiredTrackId) {
+      this.playTrack(this._desiredTrackId);
     }
     this.syncToolbarUI();
+    this.syncStartPrefInputs();
+  },
+
+  toggleAudio: function () {
+    var p = this.getPrefs();
+    this.setAudioPref(!p.audio);
+  },
+
+  syncStartPrefInputs: function () {
+    var p = this.getPrefs();
+    var chkImg = document.getElementById("chk-pref-img");
+    var chkAud = document.getElementById("chk-pref-audio");
+    if (chkImg) chkImg.checked = p.images;
+    if (chkAud) chkAud.checked = p.audio;
   },
 
   syncToolbarUI: function () {
     var p = this.getPrefs();
-    var muted = Boolean(State && State.variables && State.variables.audio_muted);
+    var castList = (State && State.variables && Array.isArray(State.variables.cast_list)) ? State.variables.cast_list : [];
 
     $("#btn-font-sm, #btn-font-md, #btn-font-lg").removeClass("is-active");
     $("#btn-font-" + p.font).addClass("is-active");
+
+    var $castBtn = $("#btn-cast-toggle");
+    if ($castBtn.length) {
+      $castBtn
+        .html(this._icons.cast)
+        .toggleClass("is-hidden", castList.length === 0)
+        .toggleClass("is-on", castList.length > 0);
+    }
 
     var $animBtn = $("#btn-anim-toggle");
     if ($animBtn.length) {
@@ -653,6 +898,15 @@ window.AppTelemetry = {
         .toggleClass("is-on", p.anim)
         .toggleClass("is-off", !p.anim)
         .attr("title", p.anim ? "Animasi teks: Aktif (klik untuk matikan)" : "Animasi teks: Mati (klik untuk nyalakan)");
+    }
+
+    var $imgBtn = $("#btn-img-toggle");
+    if ($imgBtn.length) {
+      $imgBtn
+        .html(p.images ? this._icons.imgOn : this._icons.imgOff)
+        .toggleClass("is-on", p.images)
+        .toggleClass("is-off", !p.images)
+        .attr("title", p.images ? "Gambar ilustrasi: Aktif (klik untuk matikan)" : "Gambar ilustrasi: Mati (klik untuk nyalakan)");
     }
 
     var $themeBtn = $("#btn-theme-toggle");
@@ -666,22 +920,116 @@ window.AppTelemetry = {
     var $audioBtn = $("#btn-audio-hud");
     if ($audioBtn.length) {
       $audioBtn
-        .html(muted ? this._icons.audioOff : this._icons.audioOn)
-        .toggleClass("is-on", !muted)
-        .toggleClass("is-off", muted)
-        .attr("aria-pressed", String(!muted))
-        .attr("title", muted ? "Musik mati (klik untuk nyalakan)" : "Musik menyala (klik untuk matikan)");
+        .html(p.audio ? this._icons.audioOn : this._icons.audioOff)
+        .toggleClass("is-on", p.audio)
+        .toggleClass("is-off", !p.audio)
+        .attr("aria-pressed", String(p.audio))
+        .attr("title", p.audio ? "Musik menyala (klik untuk matikan)" : "Musik mati (klik untuk nyalakan)");
+    }
+
+    var $helpBtn = $("#btn-help-toggle");
+    if ($helpBtn.length) {
+      $helpBtn.html(this._icons.help).addClass("is-on");
     }
   },
 
-  /* Animasi keluarnya teks per kata secara cepat (default aktif, klik pada teks untuk langsung tampil penuh) */
+  /* Modal Info Ringkas (Daftar Tokoh & Panduan Tombol Bilah Atas) */
+  _ensureInfoOverlay: function () {
+    var self = this;
+    if ($("#sjt-info-overlay").length === 0) {
+      $("body").append(
+        '<div id="sjt-info-overlay" role="dialog" aria-modal="true">' +
+          '<div class="sjt-info-box">' +
+            '<div class="sjt-info-header">' +
+              '<h3 id="sjt-info-title" class="sjt-info-title"></h3>' +
+              '<button type="button" id="btn-sjt-info-close" class="sjt-info-close">Tutup</button>' +
+            '</div>' +
+            '<ul id="sjt-info-list" class="sjt-info-list"></ul>' +
+          '</div>' +
+        '</div>'
+      );
+      $("#btn-sjt-info-close").on("click", function () { self.closeInfoModal(); });
+      $("#sjt-info-overlay").on("click", function (e) {
+        if (e.target && e.target.id === "sjt-info-overlay") self.closeInfoModal();
+      });
+    }
+  },
+
+  closeInfoModal: function () {
+    $("#sjt-info-overlay").removeClass("active");
+  },
+
+  openCastModal: function () {
+    var castList = (State && State.variables && Array.isArray(State.variables.cast_list)) ? State.variables.cast_list : [];
+    if (castList.length === 0) return;
+    this._ensureInfoOverlay();
+    $("#sjt-info-title").text("Daftar Peran Tokoh");
+    var $list = $("#sjt-info-list").empty();
+    castList.forEach(function (c) {
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = c.name + ": ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(c.role));
+      $list.append(li);
+    });
+    $("#sjt-info-overlay").addClass("active");
+  },
+
+  openHelpModal: function () {
+    var castList = (State && State.variables && Array.isArray(State.variables.cast_list)) ? State.variables.cast_list : [];
+    this._ensureInfoOverlay();
+    $("#sjt-info-title").text("Panduan Tombol Bilah Atas");
+    var items = [
+      { label: "A A A", desc: "Mengatur ukuran huruf bacaan (kecil, sedang, atau besar)." },
+      { label: "Ikon Petir", desc: "Menyalakan atau mematikan animasi teks per kata. Saat aktif, klik teks cerita untuk langsung memunculkan seluruh kalimat dan pilihan." },
+      { label: "Ikon Gambar", desc: "Menampilkan atau menyembunyikan ilustrasi cerita untuk menghemat kuota internet." },
+      { label: "Ikon Matahari / Bulan", desc: "Beralih antara Mode Terang dan Mode Gelap." },
+      { label: "Ikon Speaker", desc: "Menyalakan atau mematikan musik latar." }
+    ];
+    if (castList.length > 0) {
+      items.splice(1, 0, { label: "Ikon Tokoh", desc: "Membuka pengingat singkat peran tokoh yang terlibat dalam cerita." });
+    }
+    var $list = $("#sjt-info-list").empty();
+    items.forEach(function (it) {
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = it.label + ": ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(it.desc));
+      $list.append(li);
+    });
+    $("#sjt-info-overlay").addClass("active");
+  },
+
+  /* Animasi keluarnya teks per kata cepat + opsi jawaban muncul menyusul */
+  finishStoryAnim: function () {
+    if (this._revealTimer) {
+      clearTimeout(this._revealTimer);
+      this._revealTimer = null;
+    }
+    $(".story-body").addClass("anim-done");
+    $(".options-list.stagger-opts").addClass("opts-visible");
+  },
+
   animateStoryBody: function () {
-    var p = this.getPrefs();
+    var self = this;
+    if (self._revealTimer) {
+      clearTimeout(self._revealTimer);
+      self._revealTimer = null;
+    }
+
+    var p = self.getPrefs();
     var $body = $(".story-body");
-    if (!$body.length) return;
+    var $opts = $(".options-list.stagger-opts");
+    if (!$body.length) {
+      $opts.addClass("opts-visible");
+      return;
+    }
 
     if (!p.anim) {
       $body.addClass("anim-done");
+      $opts.addClass("opts-visible");
       return;
     }
 
@@ -721,15 +1069,20 @@ window.AppTelemetry = {
       wrapTextNodes(paras[k]);
     }
 
-    /* Jaga total waktu animasi tetap cepat (~0,6 sampai 1,1 detik berapapun jumlah katanya) */
     var totalWords = tokens.length;
     var stepMs = Math.min(20, Math.max(6, Math.floor(1050 / Math.max(1, totalWords))));
     for (var t = 0; t < totalWords; t++) {
       tokens[t].style.animationDelay = (t * stepMs) + "ms";
     }
 
+    var totalMs = (totalWords * stepMs) + 180;
+    self._revealTimer = setTimeout(function () {
+      $opts.addClass("opts-visible");
+      self._revealTimer = null;
+    }, totalMs);
+
     $body.off("click.skipanim").on("click.skipanim", function () {
-      $body.addClass("anim-done");
+      self.finishStoryAnim();
     });
   },
 
@@ -784,7 +1137,6 @@ window.AppTelemetry = {
     }
   },
 
-  /* Bersihkan karakter markup/HTML dari input bebas peserta (nama & sapaan) */
   sanitizePlainText: function (str, maxLen) {
     var clean = String(str || "")
       .replace(/[<>"'`\\{}\[\]]/g, "")
@@ -804,7 +1156,6 @@ window.AppTelemetry = {
     return t ? (t + " " + n) : n;
   },
 
-  /* Pasang placeholder input dan pratinjau sapaan real-time di Start & Prolog */
   setupFormsUI: function () {
     var self = this;
     var pName = passage();
@@ -812,6 +1163,13 @@ window.AppTelemetry = {
     if (pName === "Start") {
       $("#wrap-user-id input").attr("placeholder", "Masukkan ID atau Nama Peserta");
       $("#wrap-user-token input").attr("placeholder", "Masukkan Token dari pengawas");
+      self.syncStartPrefInputs();
+      $("#chk-pref-img").off("change.pref").on("change.pref", function () {
+        self.setImagesPref(this.checked);
+      });
+      $("#chk-pref-audio").off("change.pref").on("change.pref", function () {
+        self.setAudioPref(this.checked);
+      });
     }
 
     if (pName === "Prolog") {
@@ -873,7 +1231,6 @@ window.AppTelemetry = {
     $("#sjt-loading-overlay").removeClass("active");
   },
 
-  /* Kalkulasi Skor 6 Dimensi (0-15) & Total (0-90), aman untuk skor bernilai 0 */
   computeScores: function () {
     var v = State.variables;
     var items = v.items || {};
@@ -898,7 +1255,6 @@ window.AppTelemetry = {
     return result;
   },
 
-  /* Penentuan Dimensi Dominan Epilog dengan Prioritas Tetap: SO > TL > ING > ACH > TW > CSO */
   getDominantDimension: function () {
     var s = this.computeScores();
     var priority = ["SO", "TL", "ING", "ACH", "TW", "CSO"];
@@ -913,7 +1269,6 @@ window.AppTelemetry = {
     return bestDim;
   },
 
-  /* Langkah 1 (dari layar Start): Verifikasi ID & Token -> Masuk Prolog (baru) atau Auto-Resume */
   startOrResumeSession: function (uid, tok) {
     var self = this;
     var v = State.variables;
@@ -1004,7 +1359,6 @@ window.AppTelemetry = {
       });
   },
 
-  /* Langkah 2 (dari layar Prolog): Simpan Sapaan & Nama Karakter lalu masuk ke layar soal pertama */
   completeProlog: function (charName, charTitle) {
     var v = State.variables;
     var safeName = this.sanitizePlainText(charName, 40);
@@ -1022,7 +1376,6 @@ window.AppTelemetry = {
     Engine.play(firstPassageId);
   },
 
-  /* Kirim Progres Real-Time + Flush Batch Pelanggaran ke Code_Basic.gs */
   syncToSheet: function (stepNum, passageId, isFinal, onSuccess, onError) {
     var self = this;
     var v = State.variables;
@@ -1083,7 +1436,6 @@ window.AppTelemetry = {
       })
       .catch(function (err) {
         if (isFinal) {
-          /* Pada Epilog dilarang memakai fallback no-cors agar tombol Kirim Ulang bekerja akurat */
           if (onError) onError(err);
           return;
         }
@@ -1101,7 +1453,6 @@ window.AppTelemetry = {
       });
   },
 
-  /* Penampung Batch Log Pelanggaran (sendImmediately=true hanya untuk insiden kritis) */
   logViolation: function (vType, vDetail, sendImmediately) {
     var self = this;
     var v = State.variables;
@@ -1146,52 +1497,47 @@ window.AppTelemetry = {
     }
   },
 
-  /* Pengelola Audio Multi-Trek Antarbabak (aman dipanggil di setiap layar untuk mendukung Auto-Resume) */
+  /* Pemutar HTML5 Audio Lazy Load (Bebas unduhan jika audio mati; berlanjut mulus dalam satu babak) */
   playTrack: function (trackId) {
     try {
-      var v = State.variables;
       if (!trackId) return;
-      if (v.current_bgm === trackId) {
-        var activeTrk = SimpleAudio.tracks.get(trackId);
-        if (activeTrk && !v.audio_muted && !activeTrk.isPlaying()) {
-          activeTrk.volume(0.35);
-          activeTrk.loop(true);
-          activeTrk.play();
+      this._desiredTrackId = trackId;
+      var p = this.getPrefs();
+      var tracks = (State && State.variables && State.variables.audio_tracks) ? State.variables.audio_tracks : {};
+      var url = tracks[trackId];
+
+      if (!p.audio) {
+        if (this._audioEl) {
+          try { this._audioEl.pause(); } catch (e) {}
         }
         this.syncToolbarUI();
         return;
       }
-      if (v.current_bgm) {
-        var oldTrk = SimpleAudio.tracks.get(v.current_bgm);
-        if (oldTrk) oldTrk.stop();
-      }
-      v.current_bgm = trackId;
-      this.syncToolbarUI();
-      if (v.audio_muted) return;
-      var newTrk = SimpleAudio.tracks.get(trackId);
-      if (newTrk) {
-        newTrk.volume(0.35);
-        newTrk.loop(true);
-        newTrk.play();
-      }
-    } catch (e) {}
-  },
 
-  toggleAudio: function () {
-    try {
-      var v = State.variables;
-      var track = v.current_bgm ? SimpleAudio.tracks.get(v.current_bgm) : null;
-      if (v.audio_muted) {
-        v.audio_muted = false;
-        if (track) {
-          track.volume(0.35);
-          track.loop(true);
-          track.play();
+      if (!url) return;
+
+      if (this._currentTrackId === trackId && this._audioEl) {
+        if (this._audioEl.paused) {
+          this._audioEl.volume = 0.35;
+          this._audioEl.play().catch(function () {});
         }
-      } else {
-        v.audio_muted = true;
-        if (track) track.pause();
+        this.syncToolbarUI();
+        return;
       }
+
+      if (this._audioEl) {
+        try {
+          this._audioEl.pause();
+          this._audioEl.src = "";
+        } catch (e) {}
+      }
+
+      var audio = new Audio(url);
+      audio.loop = true;
+      audio.volume = 0.35;
+      this._audioEl = audio;
+      this._currentTrackId = trackId;
+      audio.play().catch(function () {});
       this.syncToolbarUI();
     } catch (e) {}
   }
@@ -1285,17 +1631,18 @@ setInterval(function () {
   }
 }, 1000);
 
-/* 6. Lifecycle Passage: Terapkan Tema/Font, Catat Waktu Masuk, Setup Form, & Jalankan Animasi Kata */
+/* 6. Lifecycle Passage: Terapkan Preferensi, Catat Waktu Masuk, Muat Gambar Lazy, Setup Form, & Animasi */
 window.AppTelemetry.applyPrefs();
 
 $(document).on(":passagestart", function () {
   window.AppTelemetry.init();
+  window.AppTelemetry.closeInfoModal();
   State.variables.current_passage_id = passage();
   State.temporary.passage_enter_time = window.AppTelemetry.getPassageEnterTime(passage());
 });
 
 $(document).on(":passageend", function () {
-  window.AppTelemetry.syncToolbarUI();
+  window.AppTelemetry.applyPrefs();
   window.AppTelemetry.setupFormsUI();
   window.AppTelemetry.animateStoryBody();
 });</script><tw-passagedata pid="1" name="StoryInit" tags="" position="25,25" size="100,100">/* 1. Identitas, Sesi, &amp; Character Setup */
@@ -1314,21 +1661,30 @@ $(document).on(":passageend", function () {
 /* 2. URL Web App Google Apps Script */
 &lt;&lt;set $spreadsheet_webhook_url to &quot;https://script.google.com/macros/s/AKfycbz9WiMa_VjgB9hVs4YZCtxS-1Qtdj_3_6_2E_Wma2AxIelcHYCKSpJCPSJmUC33qWF6_A/exec&quot;&gt;&gt;
 
-/* 3. Konfigurasi Struktur Paket Cerita 01: Gelanggang Lama */
+/* 3. Konfigurasi Struktur Paket Cerita (Paket 01: Gelanggang Lama) */
 &lt;&lt;set $first_passage_id to &quot;N01_01&quot;&gt;&gt;
 &lt;&lt;set $total_steps to 34&gt;&gt;
 &lt;&lt;set $final_filler_key to &quot;f04&quot;&gt;&gt;
 
-/* 4. Cache Audio Multi-Trek (CDN jsDelivr) */
-&lt;&lt;cacheaudio &quot;bgm_1&quot; &quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM1.mp3&quot;&gt;&gt;
-&lt;&lt;cacheaudio &quot;bgm_2&quot; &quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM2.mp3&quot;&gt;&gt;
-&lt;&lt;cacheaudio &quot;bgm_3&quot; &quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM3.mp3&quot;&gt;&gt;
-&lt;&lt;cacheaudio &quot;bgm_4&quot; &quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM4.mp3&quot;&gt;&gt;
-&lt;&lt;cacheaudio &quot;bgm_final&quot; &quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM_Epilog.mp3&quot;&gt;&gt;
-&lt;&lt;set $current_bgm to &quot;&quot;&gt;&gt;
-&lt;&lt;set $audio_muted to false&gt;&gt;
+/* 4. Daftar Tokoh Kunci */
+&lt;&lt;set $cast_list to [
+  { name: &quot;Pak Hendra&quot;, role: &quot;Kepala teknisi dari dinas yang menguasai pipa, kelistrikan, dan atap stadion sejak awal berdiri.&quot; },
+  { name: &quot;Nadia&quot;, role: &quot;Koordinator administrasi dan loket dari PT Cakra Arena yang menangani jadwal sewa dan retribusi.&quot; },
+  { name: &quot;Bima&quot;, role: &quot;Mantan atlet lempar lembing daerah yang memimpin sepuluh petugas kebersihan dan logistik lapangan.&quot; },
+  { name: &quot;Bu Ratna&quot;, role: &quot;Penghubung komite dinas yang mengawal persiapan inspeksi, sponsor, dan penyelenggaraan kejuaraan.&quot; },
+  { name: &quot;Pak Darman&quot;, role: &quot;Pelatih klub atletik pelajar yang sudah sepuluh tahun melatih di lintasan stadion.&quot; }
+]&gt;&gt;
 
-/* 5. Pemetaan 6 Dimensi ke 5 Kunci SJT Kanonis (s01..s30) Sesuai Naskah 01 */
+/* 5. Peta Audio Multi-Trek Lazy Load (Raw GitHub) */
+&lt;&lt;set $audio_tracks to {
+  bgm_1: &quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM1.mp3&quot;,
+  bgm_2: &quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM2.mp3&quot;,
+  bgm_3: &quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM3.mp3&quot;,
+  bgm_4: &quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM4.mp3&quot;,
+  bgm_final: &quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM_Epilog.mp3&quot;
+}&gt;&gt;
+
+/* 6. Pemetaan 6 Dimensi ke 5 Kunci SJT Kanonis (s01..s30) */
 &lt;&lt;set $dim_map to {
   CSO: [&quot;s02&quot;, &quot;s04&quot;, &quot;s17&quot;, &quot;s21&quot;, &quot;s27&quot;],
   ACH: [&quot;s05&quot;, &quot;s08&quot;, &quot;s12&quot;, &quot;s18&quot;, &quot;s24&quot;],
@@ -1338,7 +1694,7 @@ $(document).on(":passageend", function () {
   SO:  [&quot;s10&quot;, &quot;s15&quot;, &quot;s25&quot;, &quot;s28&quot;, &quot;s29&quot;]
 }&gt;&gt;
 
-/* 6. Penyimpanan Skor Mentah 30 SJT + 5 Filler (WAJIB null agar aman bagi skor 0) */
+/* 7. Penyimpanan Skor Mentah 30 SJT + 5 Slot Filler */
 &lt;&lt;set $items to {
   s01: null, s02: null, s03: null, s04: null, s05: null,
   s06: null, s07: null, s08: null, s09: null, s10: null,
@@ -1349,7 +1705,7 @@ $(document).on(":passageend", function () {
   f01: null, f02: null, f03: null, f04: null, f05: null
 }&gt;&gt;
 
-/* 7. Variabel Latensi (Detik) &amp; Telemetri Kejujuran */
+/* 8. Variabel Latensi (Detik) &amp; Telemetri Kejujuran */
 &lt;&lt;set $latency to {}&gt;&gt;
 &lt;&lt;set $telemetry to {
   tab_switches: 0,
@@ -1366,11 +1722,15 @@ $(document).on(":passageend", function () {
       &lt;button type=&quot;button&quot; id=&quot;btn-font-md&quot; class=&quot;ctrl-btn font-btn font-md&quot; title=&quot;Ukuran teks sedang (default)&quot; onclick=&quot;window.AppTelemetry.setFontSize(&#39;md&#39;)&quot;&gt;A&lt;/button&gt;
       &lt;button type=&quot;button&quot; id=&quot;btn-font-lg&quot; class=&quot;ctrl-btn font-btn font-lg&quot; title=&quot;Ukuran teks besar&quot; onclick=&quot;window.AppTelemetry.setFontSize(&#39;lg&#39;)&quot;&gt;A&lt;/button&gt;
     &lt;/div&gt;
+    &lt;button type=&quot;button&quot; id=&quot;btn-cast-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Daftar peran tokoh&quot; aria-label=&quot;Daftar peran tokoh&quot; onclick=&quot;window.AppTelemetry.openCastModal()&quot;&gt;&lt;/button&gt;
     &lt;button type=&quot;button&quot; id=&quot;btn-anim-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Animasi teks per kata&quot; aria-label=&quot;Sakelar animasi teks&quot; onclick=&quot;window.AppTelemetry.toggleAnim()&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; id=&quot;btn-img-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Tampilkan atau sembunyikan gambar&quot; aria-label=&quot;Kontrol gambar ilustrasi&quot; onclick=&quot;window.AppTelemetry.toggleImages()&quot;&gt;&lt;/button&gt;
     &lt;button type=&quot;button&quot; id=&quot;btn-theme-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Ganti tema terang atau gelap&quot; aria-label=&quot;Ganti tema tampilan&quot; onclick=&quot;window.AppTelemetry.toggleTheme()&quot;&gt;&lt;/button&gt;
     &lt;button type=&quot;button&quot; id=&quot;btn-audio-hud&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Nyalakan atau matikan musik&quot; aria-label=&quot;Kontrol musik latar&quot; onclick=&quot;window.AppTelemetry.toggleAudio()&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; id=&quot;btn-help-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Panduan fungsi tombol&quot; aria-label=&quot;Panduan fungsi tombol&quot; onclick=&quot;window.AppTelemetry.openHelpModal()&quot;&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="275,25" size="100,100">&lt;div class=&quot;gate-card&quot;&gt;
+  &lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_START.webp&quot; alt=&quot;Ilustrasi Sampul Gelanggang Lama&quot;&gt;&lt;/div&gt;
   &lt;h2&gt;Gelanggang Lama&lt;/h2&gt;
   &lt;p class=&quot;gate-lead&quot;&gt;Masukkan ID Peserta dan Token Akses dari pengawas untuk memverifikasi sesi Anda sebelum memasuki ruang simulasi.&lt;/p&gt;
 
@@ -1383,6 +1743,11 @@ $(document).on(":passageend", function () {
       &lt;label&gt;Token Akses (Wajib):&lt;/label&gt;
       &lt;&lt;textbox &quot;$user_token&quot; &quot;&quot;&gt;&gt;
     &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;gate-prefs&quot; role=&quot;group&quot; aria-label=&quot;Pengaturan Media Sebelum Mulai&quot;&gt;
+    &lt;label class=&quot;pref-check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;chk-pref-img&quot; checked&gt; Muat ilustrasi cerita&lt;/label&gt;
+    &lt;label class=&quot;pref-check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;chk-pref-audio&quot; checked&gt; Putar musik latar&lt;/label&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;options-list primary-action&quot;&gt;
@@ -1399,14 +1764,14 @@ $(document).on(":passageend", function () {
   &lt;&lt;/link&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Prolog" tags="" position="400,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_START.webp&quot; alt=&quot;Ilustrasi Prolog&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_PROLOG.webp&quot; alt=&quot;Ilustrasi Prolog&quot;&gt;&lt;/div&gt;
 &lt;h2&gt;Gelanggang Lama&lt;/h2&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Selasa, 1 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
-  &lt;p&gt;Gelanggang Lama berdiri dua puluh tahun di pinggir kota, memayungi lintasan lari karet, lapangan basket luar ruang, dan gedung olahraga tertutup. Setiap hari kompleks ini ramai oleh klub pelajar, komunitas warga, dan pengurus cabang olahraga, meski perawatannya sudah lama tertunda. Tahun ini kompleks tersebut ditunjuk menjadi tuan rumah Kejuaraan Olahraga Regional, sehingga lampu menara, saluran air, permukaan lintasan, dan ruang ganti harus segera memenuhi syarat inspeksi.&lt;/p&gt;
-  &lt;p&gt;Anda ditugaskan PT Cakra Arena sebagai Manajer Operasional Lapangan berdasarkan kontrak konsesi bersama Pemerintah Daerah melalui Dinas Pemuda dan Olahraga. Tugas Anda membentang dari masa pembenahan awal, mengejar kelayakan inspeksi, mengawal pekan puncak kejuaraan, hingga menata operasional harian agar berjalan mandiri sebelum serah terima. Anggaran perbaikan dibatasi ketat, sementara gerbang kompleks tetap harus dibuka bagi latihan rutin warga. Apabila kelayakan arena gagal dicapai atau gesekan dengan pengguna harian meluas, kontrak konsesi perusahaan akan ditinjau ulang.&lt;/p&gt;
-  &lt;p&gt;Di lapangan, Anda bekerja bersama beberapa orang kunci. Pak Hendra adalah kepala teknisi utilitas dari dinas yang menjaga pipa, panel lampu, dan atap gedung sejak stadion ini dibangun; tiap pukul enam pagi ia berkeliling sambil mengepit gulungan denah cetak biru lamanya. Nadia dipindahkan dari unit pengelola gedung PT Cakra Arena untuk menangani jadwal sewa, retribusi, dan komunikasi loket. Bima, mantan atlet lempar lembing daerah yang namanya pernah tercatat di papan rekor lama stadion, memimpin sepuluh petugas kebersihan dan logistik dari regu lama maupun pekerja kontrak baru. Menjelang kejuaraan, Anda juga banyak berkoordinasi dengan Bu Ratna selaku penghubung komite dinas serta Pak Darman yang sudah sepuluh tahun melatih klub atletik pelajar di lintasan ini.&lt;/p&gt;
+  &lt;p&gt;Gelanggang Lama sudah berdiri dua puluh tahun di pinggir kota, memayungi lintasan lari karet, lapangan basket outdoor, dan gedung olahraga tertutup. Setiap hari kompleks ini ramai oleh klub-klub pelajar, komunitas warga, dan pengurus berbagai cabang olahraga, meski perawatannya sudah lama tertunda. Tahun ini kompleks tersebut ditunjuk menjadi tuan rumah Kejuaraan Olahraga Daerah, sehingga seluruh fasilitas seperti lampu menara, saluran air, permukaan lintasan, dan ruang ganti harus segera memenuhi syarat inspeksi.&lt;/p&gt;
+  &lt;p&gt;Anda ditugaskan PT Cakra Arena sebagai Manajer Operasional Lapangan berdasarkan kontrak konsesi bersama Pemerintah Daerah melalui Dinas Pemuda dan Olahraga. Tugas Anda dimulai dari masa pembenahan awal, mengejar kelayakan inspeksi, mengawal pekan puncak kejuaraan, hingga menata operasional harian agar dapat berjalan mandiri sebelum serah terima nanti. Anggaran perbaikan dibatasi cukup ketat, sementara gerbang kompleks tetap harus dibuka bagi latihan rutin warga. Apabila kelayakan arena gagal dicapai atau terjadi banyak gesekan dengan pengguna sehari-hari, kontrak perusahaan dapat ditinjau ulang.&lt;/p&gt;
+  &lt;p&gt;Di lapangan, Anda bekerja bersama beberapa orang yang memiliki peran kunci. Pak Hendra adalah kepala teknisi dari dinas yang menjaga pipa, panel lampu, dan atap gedung sejak awal stadion ini dibangun; tiap pukul enam pagi ia berkeliling sambil mengepit gulungan denah cetak biru lamanya. Nadia dipindahkan dari unit pengelola gedung PT Cakra Arena untuk menangani jadwal sewa, retribusi, dan komunikasi loket. Bima, mantan atlet lempar lembing daerah yang namanya pernah tercatat di papan rekor stadion, memimpin sepuluh petugas kebersihan dan logistik dari regu lama maupun pekerja kontrak baru. Menjelang kejuaraan, Anda juga banyak berkoordinasi dengan Bu Ratna selaku penghubung komite dinas serta Pak Darman yang sudah sepuluh tahun melatih klub atletik pelajar di gelanggang ini.&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;setup-card&quot;&gt;
@@ -1431,7 +1796,7 @@ $(document).on(":passageend", function () {
   &lt;&lt;/link&gt;&gt;
   &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="N01_01" tags="" position="525,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_01.webp&quot; alt=&quot;Ilustrasi N01_01&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_01.webp&quot; alt=&quot;Ilustrasi N01_01&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Selasa, 1 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
@@ -1446,7 +1811,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Menentukan langsung urutan pekerjaan tiap petugas di lapangan agar tidak ada waktu terbuang.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1463,29 +1828,31 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="N01_02" tags="" position="650,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_02.webp&quot; alt=&quot;Ilustrasi N01_02&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_02.webp&quot; alt=&quot;Ilustrasi N01_02&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Selasa, 1 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
-  &lt;&lt;if $items[&quot;s01&quot;] is 3&gt;&gt;
-    &lt;p&gt;Pasangan kru lama dan pekerja baru langsung bergerak berbarengan, membuat para staf kontrak cepat memahami letak panel dan gudang alat. Menjelang siang, keramaian terdengar dari tepi lintasan lari.&lt;/p&gt;
-  &lt;&lt;elseif $items[&quot;s01&quot;] is 2&gt;&gt;
-    &lt;p&gt;Rapat singkat bersama Pak Hendra dan Bima menyatukan prioritas hari pertama, sehingga seluruh regu langsung menyebar ke titik kerja masing-masing. Menjelang siang, suara tinggi terdengar dari tepi lintasan lari.&lt;/p&gt;
-  &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Pembagian kerja langsung membuat seluruh petugas segera menempati pos masing-masing sejak pagi tanpa rapat berkepanjangan. Menjelang siang, suara tinggi terdengar dari tepi lintasan lari.&lt;/p&gt;
-  &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Sekitar pukul dua siang, suara peluit dan langkah terhenti terdengar dari lintasan karet sisi selatan. Pak Darman berdiri di depan pita pembatas proyek bersama dua belas pelari pelajarnya. Tahun ini, ia sedang mematangkan kuartet estafet tuan rumah demi memutus delapan tahun puasa medali daerah. Separuh lintasan baru saja ditutup pekerja untuk penambalan lubang, padahal klubnya sudah menjadwalkan uji catatan waktu sore ini. Di sampingnya, Nadia tampak kewalahan menjelaskan. &quot;&lt;&lt;print $char_call&gt;&gt;, kami latihan di sini tiap Selasa dan Kamis. Kenapa penutupan tidak diumumkan sejak minggu lalu?&quot; tanya Pak Darman.&lt;/p&gt;
+  &lt;&lt;switch $items[&quot;s01&quot;]&gt;&gt;
+    &lt;&lt;case 3&gt;&gt;
+      &lt;p&gt;Pasangan kru lama dan pekerja baru langsung bergerak bersama-sama. Para staf kontrak cepat memahami letak panel dan gudang alat. Menjelang siang, keramaian terdengar dari tepi lintasan lari.&lt;/p&gt;
+    &lt;&lt;case 2&gt;&gt;
+      &lt;p&gt;Rapat singkat bersama Pak Hendra dan Bima menyatukan prioritas hari pertama, sehingga seluruh regu langsung menyebar ke titik kerja masing-masing. Menjelang siang, suara tinggi terdengar dari tepi lintasan lari.&lt;/p&gt;
+    &lt;&lt;default&gt;&gt;
+      &lt;p&gt;Pembagian kerja langsung membuat seluruh petugas segera menempati pos masing-masing sejak pagi tanpa rapat berkepanjangan. Menjelang siang, suara tinggi terdengar dari tepi lintasan lari.&lt;/p&gt;
+  &lt;&lt;/switch&gt;&gt;
+
+  &lt;p&gt;Sekitar pukul dua siang, suara peluit dan langkah terhenti terdengar dari lintasan karet sisi selatan. Pak Darman berdiri di depan pita pembatas proyek bersama dua belas pelari pelajarnya. Tahun ini, ia sedang mematangkan kuartet estafet tuan rumah demi memutus delapan tahun puasa medali daerah ini. Separuh lintasan baru saja ditutup pekerja untuk penambalan lubang, padahal klubnya sudah menjadwalkan uji &lt;em&gt;time trial&lt;/em&gt; sore ini. Di sampingnya, Nadia tampak kewalahan menjelaskan. Melihat Anda mendekat, Pak Darman langsung beralih bertanya, &quot;&lt;&lt;print $char_call&gt;&gt;, kami latihan di sini tiap Selasa dan Kamis. Kenapa penutupan tidak diumumkan sejak minggu lalu?&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda menanggapi keluhan Pak Darman di pinggir lintasan?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Membuka dua jalur aman hari ini dan menyusun jadwal perbaikan selaras kalender latihan klub.&quot;, score: 3 },
+  { text: &quot;Membuka dua jalur aman hari ini dan menyelaraskan jadwal perbaikan dengan kalender latihan klub.&quot;, score: 3 },
   { text: &quot;Menggeser area penambalan sementara agar atlet tetap dapat menyelesaikan uji waktu pada jalur dalam.&quot;, score: 2 },
   { text: &quot;Meminta maaf atas keterlambatan kabar lalu menjadwalkan penggantian jam sewa lintasan pada pekan depan.&quot;, score: 1 },
-  { text: &quot;Menjelaskan bahwa perbaikan prakejuaraan menjadi prioritas sehingga klub diminta mencari tempat latihan sementara sendiri.&quot;, score: 0 }
+  { text: &quot;Menjelaskan bahwa perbaikan gelanggang menjadi prioritas sehingga klub diminta mencari tempat latihan sementara sendiri.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1502,28 +1869,29 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="N01_03" tags="" position="775,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_03.webp&quot; alt=&quot;Ilustrasi N01_03&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_03.webp&quot; alt=&quot;Ilustrasi N01_03&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Selasa, 1 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s02&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Uji catatan waktu anak-anak asuh Pak Darman berjalan lancar di jalur dalam, sementara penambalan tetap jalan di sisi luar. Sore pukul lima, udara mulai teduh saat Anda masuk ke ruang posko di bawah tribun barat.&lt;/p&gt;
+    &lt;p&gt;Uji &lt;em&gt;time trial&lt;/em&gt; anak-anak asuh Pak Darman berjalan lancar menggunakan jalur dalam, sementara penambalan tetap berjalan di sisi luar. Sore pukul lima, udara mulai teduh saat Anda masuk ke ruang posko di bawah tribun barat.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s02&quot;] is 1&gt;&gt;
     &lt;p&gt;Pak Darman mencatat jadwal pengganti pekan depan bersama Nadia sebelum membubarkan latihan, sehingga lintasan kosong dan penambalan tuntas sebelum sore. Pukul lima sore, Anda menyusul Nadia dan Bima ke ruang posko di bawah tribun barat.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Seluruh jalur karet kosong sejak pukul tiga, membuat tim perbaikan menuntaskan tambalan lubang jauh lebih cepat dari rencana awal. Pukul lima sore, Anda melangkah ke ruang posko di bawah tribun barat bersama Nadia dan Bima.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;p&gt;Ruang posko operasional di bawah tribun barat masih lapang, menyisakan meja kayu panjang, tumpukan berkas lama, dan satu dinding semen polos tepat menghadap pintu. Di sudut ruangan, Bima menggeser kotak perkakas sambil melirik jam dinding yang sudah mati. Ia bertanya benda utama apa yang paling pas dipasang di dinding tengah sebagai penanda pusat kendali baru Gelanggang Lama.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Penanda ruang mana yang Anda pilih untuk dipasang di tengah posko operasional?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Memasang papan jadwal magnetik besar bekas kantor stadion untuk memetakan semua bagian arena.&quot;, val: 1 },
+  { text: &quot;Memasang papan jadwal magnetik berukuran besar bekas dari kantor stadion untuk memetakan semua bagian arena.&quot;, val: 1 },
   { text: &quot;Memajang rak kayu berisi foto dan plakat lawas atlet daerah dari gudang arsip.&quot;, val: 2 },
-  { text: &quot;Menata sudut termos kopi dan papan tulis kecil tempat kru menempel catatan giliran.&quot;, val: 3 }
+  { text: &quot;Menata termos kopi dan papan tulis kecil tempat kru menempel catatan bersama.&quot;, val: 3 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1536,18 +1904,19 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="N01_04" tags="" position="900,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_04.webp&quot; alt=&quot;Ilustrasi N01_04&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_04.webp&quot; alt=&quot;Ilustrasi N01_04&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Kamis, 3 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;f01&quot;] is 1&gt;&gt;
     &lt;p&gt;Pukul delapan pagi di posko, papan jadwal magnetik yang dua hari lalu dipasang sudah dipenuhi kartu jadwal kuning milik Nadia, sebelum suara pintu besi berdebam dari koridor sebelah.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;f01&quot;] is 2&gt;&gt;
-    &lt;p&gt;Pukul delapan pagi, Nadia baru saja merapikan map sewa di bawah rak plakat atlet lawas ketika bunyi pintu besi dan gembok terdengar nyaring dari koridor sebelah.&lt;/p&gt;
+    &lt;p&gt;Pukul delapan pagi, Nadia baru saja merapikan map sewa di bawah rak plakat ketika bunyi pintu besi dan gembok terdengar nyaring dari koridor sebelah.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Pukul delapan pagi, uap kopi hangat dari termos di sudut posko baru saja mengepul ketika langkah cepat Nadia masuk dan meminta Anda segera keluar ke koridor sebelah.&lt;/p&gt;
+    &lt;p&gt;Pukul delapan pagi, uap kopi hangat dari termos baru saja mengepul ketika langkah cepat Nadia masuk dan meminta Anda segera keluar ke koridor sebelah.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Di koridor depan ruang genset, sepuluh gulungan spanduk dan empat tenda lipat milik loket teronggok berjajar di lantai semen. Pak Hendra baru saja menggembok pintu mesin dan mengeluarkan semua barang itu. Nadia langsung memprotes karena kain tenda bisa basah terkena tampias hujan, padahal besok dipakai turnamen pelajar. Pak Hendra berdiri tenang sambil mengepit gulungan denah kelistrikan lawasnya. &quot;Ruang mesin tidak boleh berisi bahan mudah terbakar, &lt;&lt;print $char_call&gt;&gt;. Kalau ada percikan, satu stadion ikut padam,&quot; katanya datar.&lt;/p&gt;
+
+  &lt;p&gt;Di koridor depan ruang genset, sepuluh gulungan spanduk dan empat tenda lipat milik loket teronggok berjajar di lantai semen. Pak Hendra baru saja menggembok pintu mesin dan mengeluarkan semua barang itu. Nadia langsung memprotes karena kain tenda bisa basah jika terkena tampias hujan, padahal besok akan dipakai turnamen pelajar. Pak Hendra berdiri tenang sambil mengepit gulungan denah kelistrikan lawasnya. &quot;Ruang mesin tidak boleh berisi bahan yang mudah terbakar, &lt;&lt;print $char_call&gt;&gt;. Kalau ada percikan, satu stadion ikut padam,&quot; katanya datar.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda menengahi perselisihan Pak Hendra dan Nadia soal ruang penyimpanan itu?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -1558,7 +1927,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Meminta kantor pusat menegur pihak loket agar standar keselamatan ruang genset segera dipatuhi penuh.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1575,17 +1944,19 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="N01_05" tags="" position="1025,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_05.webp&quot; alt=&quot;Ilustrasi N01_05&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_05.webp&quot; alt=&quot;Ilustrasi N01_05&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Jumat, 4 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
-  &lt;&lt;if $items[&quot;s03&quot;] is 3&gt;&gt;
-    &lt;p&gt;Gudang bawah tribun timur dipilih bersama sebagai tempat simpan peralatan loket lengkap dengan kunci ganda yang dipegang kedua belah pihak. Esok subuhnya, langkah kaki ramai sudah terdengar dari arah pagar timur stadion.&lt;/p&gt;
-  &lt;&lt;elseif $items[&quot;s03&quot;] is 2&gt;&gt;
-    &lt;p&gt;Seluruh tenda lipat dan spanduk tersusun rapi di sudut ruang rapat yang kering, sehingga pintu ruang genset kembali bersih sebelum siang. Esok subuhnya, kerumunan warga sudah menunggu di depan pagar timur stadion.&lt;/p&gt;
-  &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Ruang genset langsung kosong dan steril hari itu juga, sehingga Pak Hendra bisa melanjutkan pemeriksaan panel cadangan tanpa hambatan. Esok subuhnya, suara bincang warga terdengar dari depan pagar timur stadion.&lt;/p&gt;
-  &lt;&lt;/if&gt;&gt;
+  &lt;&lt;switch $items[&quot;s03&quot;]&gt;&gt;
+    &lt;&lt;case 3&gt;&gt;
+      &lt;p&gt;Gudang bawah tribun timur akhirnya dipilih bersama sebagai tempat simpan peralatan loket lengkap dengan kunci ganda yang dipegang kedua belah pihak. Esok subuhnya, langkah kaki ramai sudah terdengar dari arah pagar timur stadion.&lt;/p&gt;
+    &lt;&lt;case 2&gt;&gt;
+      &lt;p&gt;Seluruh tenda lipat dan spanduk tersusun rapi di sudut ruang rapat yang kering, sehingga pintu ruang genset kembali bersih sebelum siang. Esok subuhnya, kerumunan warga sudah menunggu di depan pagar timur stadion.&lt;/p&gt;
+    &lt;&lt;default&gt;&gt;
+      &lt;p&gt;Ruang genset langsung kosong dan steril hari itu juga, sehingga Pak Hendra bisa melanjutkan pemeriksaan panel cadangan tanpa hambatan. Esok subuhnya, suara bincang warga terdengar dari depan pagar timur stadion.&lt;/p&gt;
+  &lt;&lt;/switch&gt;&gt;
+
   &lt;p&gt;Pukul setengah enam pagi di gerbang timur kompleks, sekitar empat puluh ibu-ibu komunitas senam lansia berdiri rapi mengenakan kaus olahraga seragam. Ketua rombongan, Bu Marni, menghampiri Anda karena gerbang besi masih digembok untuk jalur truk pasir perbaikan saluran air. Jika harus memutar lewat gerbang utama, jalurnya menanjak hampir tiga ratus meter. Sambil menenteng pelantang kecil, Bu Marni berkata, &quot;&lt;&lt;print $char_call&gt;&gt;, kami sudah sepuluh tahun senam Jumat pagi di pelataran ini. Tolong bukakan gerbangnya sebentar saja.&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Tindakan mana yang Anda ambil menghadapi permintaan komunitas senam pagi tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
@@ -1597,7 +1968,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Menolak pembukaan gerbang timur karena area tersebut sudah ditetapkan khusus bagi kendaraan proyek.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1614,7 +1985,7 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="N01_06" tags="" position="1150,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_06.webp&quot; alt=&quot;Ilustrasi N01_06&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_06.webp&quot; alt=&quot;Ilustrasi N01_06&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Jumat, 4 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
@@ -1623,18 +1994,19 @@ $(document).on(":passageend", function () {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Jalur gerbang timur tetap bersih bagi kendaraan berat, sehingga dua truk pasir proyek langsung masuk dan menuntaskan bongkar muat tepat pukul tujuh pagi. Menjelang tengah hari, Nadia datang ke meja kerja Anda di posko membawa tumpukan buku tulis.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Di meja kerja posko yang penuh denah terlipat, Nadia menjejerkan tiga buku catatan tulis tangan yang formatnya saling berbeda. Direksi PT Cakra Arena meminta daftar kerusakan seluruh fasilitas kompleks, mulai dari lintasan karet, ruang ganti, panel lampu menara, tribun, saluran air, lapangan luar, hingga aula GOR, dalam dua hari untuk mengunci anggaran perbaikan. Pencatatan tersendat karena kru listrik, regu kebersihan, dan loket mencatat terpisah, lalu Nadia harus menyalin ulang semuanya ke laptop. Bima mengusulkan menyewa pekerja harian, padahal anggaran administrasi sedang dibekukan.&lt;/p&gt;
+
+  &lt;p&gt;Di meja kerja posko yang penuh denah terlipat, Nadia menjejerkan tiga buku catatan tulis tangan yang formatnya saling berbeda. Direksi PT Cakra Arena meminta daftar kerusakan seluruh fasilitas kompleks, mulai dari lintasan karet, ruang ganti, panel lampu menara, tribun, saluran air, lapangan outdoor, hingga aula GOR, dalam dua hari untuk mengunci anggaran perbaikan. Pencatatan tersendat karena kru listrik, regu kebersihan, dan loket mencatat terpisah, lalu Nadia harus menyalin ulang semuanya ke laptop. Bima yang ikut memeriksa berkas di samping meja mengusulkan menyewa pekerja harian, padahal anggaran administrasi sedang dibekukan.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Cara mana yang Anda pilih agar pendataan seluruh fasilitas kompleks selesai tepat waktu?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Menguji satu lembar cek berkode lokasi untuk memangkas waktu rekap sebelum dipakai semua regu.&quot;, score: 3 },
+  { text: &quot;Menguji satu format checklist seragam per area untuk memangkas waktu rekap sebelum dipakai semua regu.&quot;, score: 3 },
   { text: &quot;Mengatur jam setor buku catatan tiap empat jam agar Nadia dapat merekap secara bertahap.&quot;, score: 2 },
   { text: &quot;Mengajukan persetujuan anggaran tambahan ke pusat untuk menyewa tenaga entri data selama dua hari.&quot;, score: 1 },
-  { text: &quot;Mendata separuh fasilitas terpenting saja agar berkas kerusakan segera terkirim sebelum tenggat direksi berakhir.&quot;, score: 0 }
+  { text: &quot;Mendata cukup separuh fasilitas terpenting agar berkas kerusakan segera terkirim sebelum tenggat direksi berakhir.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1651,18 +2023,19 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="N01_07" tags="" position="25,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_07.webp&quot; alt=&quot;Ilustrasi N01_07&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_07.webp&quot; alt=&quot;Ilustrasi N01_07&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Senin, 7 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s05&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Rekap kerusakan seluruh fasilitas kompleks masuk tepat waktu pada Minggu sore, sehingga direksi langsung menyetujui pencairan tahap pertama anggaran perbaikan. Senin pukul setengah sembilan pagi, kru mulai turun ke lapangan basket luar ruang.&lt;/p&gt;
+    &lt;p&gt;Rekap kerusakan seluruh fasilitas kompleks masuk tepat waktu pada Minggu sore, sehingga direksi langsung menyetujui pencairan tahap pertama anggaran perbaikan. Senin pukul setengah sembilan pagi, kru mulai turun ke lapangan basket outdoor.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s05&quot;] is 1&gt;&gt;
-    &lt;p&gt;Surat pengajuan tenaga bantu administrasi terkirim resmi ke bagian keuangan pusat, sehingga tim lapangan dapat langsung beristirahat di akhir pekan sesuai jadwal. Senin pukul setengah sembilan pagi, pekerjaan berlanjut di lapangan basket luar ruang.&lt;/p&gt;
+    &lt;p&gt;Surat pengajuan tenaga bantu administrasi terkirim resmi ke bagian keuangan pusat, sehingga tim lapangan dapat langsung beristirahat di akhir pekan sesuai jadwal. Senin pukul setengah sembilan pagi, pekerjaan berlanjut di lapangan basket outdoor.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Daftar fasilitas prioritas terkirim lebih cepat dari batas waktu tanpa menahan kru bekerja lembur di akhir pekan. Senin pukul setengah sembilan pagi, regu teknis dan kebersihan kembali mulai bekerja di lapangan basket luar ruang.&lt;/p&gt;
+    &lt;p&gt;Daftar fasilitas prioritas terkirim lebih cepat dari batas waktu tanpa menahan kru bekerja lembur di akhir pekan. Senin pukul setengah sembilan pagi, regu teknis dan kebersihan kembali mulai bekerja di lapangan basket outdoor.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Matahari sudah meninggi di lapangan basket luar ruang ketika Pak Hendra menyiapkan tangga panjang untuk mengganti dua lampu tiang yang mati. Di bawah tiang itu, enam bangku besi pemain cadangan menghalangi kaki tangga. Pak Hendra meminta tolong dua petugas kebersihan yang sedang duduk beristirahat, tetapi Bima langsung menengahi dengan nada datar. &quot;Tenaga kami sudah ditarik sejak subuh buat menyapu tribun, &lt;&lt;print $char_call&gt;&gt;. Kalau anak-anak ikut angkut besi terus, jadwal bersih-bersih kami bisa tertinggal,&quot; kata Bima sambil memegang gagang sapu.&lt;/p&gt;
+
+  &lt;p&gt;Matahari sudah meninggi di lapangan basket outdoor ketika Pak Hendra menyiapkan tangga panjang untuk mengganti dua lampu tiang yang mati. Di bawah tiang itu, enam bangku besi pemain cadangan menghalangi kaki tangga. Pak Hendra meminta tolong dua petugas kebersihan yang sedang duduk beristirahat, tetapi Bima langsung menengahi dengan nada datar. &quot;Tenaga kami sudah ditarik sejak subuh buat menyapu tribun, &lt;&lt;print $char_call&gt;&gt;. Kalau anak-anak ikut angkut besi terus, jadwal bersih-bersih kami bisa tertinggal,&quot; kata Bima sambil memegang gagang sapu.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda menyikapi penolakan Bima saat kru listrik membutuhkan tenaga angkut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -1673,7 +2046,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Menegaskan bahwa urusan bangku menjadi tanggung jawab teknisi agar jadwal regu kebersihan tidak terganggu.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1690,18 +2063,19 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="12" name="N01_08" tags="" position="150,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_08.webp&quot; alt=&quot;Ilustrasi N01_08&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_08.webp&quot; alt=&quot;Ilustrasi N01_08&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Selasa, 8 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s06&quot;] &gt;= 2&gt;&gt;
     &lt;p&gt;Enam bangku besi cepat bergeser dengan tenaga bersama, dan kedua lampu tiang lapangan basket langsung menyala sebelum sore. Selasa pukul empat sore, sebuah mobil bak berhenti di dekat halaman dan seorang pemasok cat mendatangi Anda di teras posko.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s06&quot;] is 1&gt;&gt;
-    &lt;p&gt;Jadwal pinjam tenaga tercatat rapi untuk giliran esok pagi, sehingga regu Bima dapat menuntaskan seluruh sudut tribun tanpa gangguan. Selasa pukul empat sore, seorang pemasok cat lapangan menghampiri Anda di teras posko sambil membawa buku contoh warna.&lt;/p&gt;
+    &lt;p&gt;Jadwal pinjam tenaga telah tercatat rapi untuk giliran selanjutnya, sehingga regu Bima dapat menuntaskan seluruh sudut tribun tanpa gangguan. Selasa pukul empat sore, seorang pemasok cat lapangan menghampiri Anda di teras posko sambil membawa buku contoh warna.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Regu kebersihan menuntaskan seluruh tribun jauh lebih cepat karena konsentrasinya tidak terpecah oleh pekerjaan angkut. Selasa pukul empat sore, seorang pemasok cat lapangan turun dari mobil bak lalu menyapa Anda di teras posko.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Di teras posko yang teduh, pemasok cat lapangan luar ruang membuka katalog warna di hadapan Anda. Ia menjelaskan harga stok cat tahan cuaca sesuai spesifikasi kontrak sedang naik tajam bulan ini. Sebagai jalan hemat, ia mengusulkan mencampur separuh kaleng dengan cat lantai biasa yang warnanya persis sama. Ia juga menawarkan lima galon cat tembok gratis untuk memperbarui dinding posko yang sudah kusam. &quot;&lt;&lt;print $char_call&gt;&gt;, dari atas tribun warnanya tidak akan terlihat beda. Anggaran stadion aman, posko juga ikut rapi,&quot; bisiknya pelan.&lt;/p&gt;
+
+  &lt;p&gt;Di teras posko yang teduh, pemasok cat lapangan outdoor membuka katalog warna di hadapan Anda. Ia menjelaskan harga stok cat tahan cuaca sesuai spesifikasi kontrak sedang naik tajam bulan ini. Sebagai jalan hemat, ia mengusulkan mencampur separuh kaleng dengan cat lantai biasa yang warnanya persis sama. Ia juga menawarkan lima galon cat tembok gratis untuk memperbarui dinding posko yang sudah kusam. &quot;&lt;&lt;print $char_call&gt;&gt;, dari atas tribun warnanya tidak akan terlihat beda. Anggaran stadion aman, posko juga ikut rapi,&quot; bisiknya pelan.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Keputusan apa yang Anda ambil atas tawaran pemasok cat tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -1712,7 +2086,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Menerima campuran cat agar anggaran tidak jebol dan dinding posko ikut rapi sebelum inspeksi.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1729,18 +2103,24 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="13" name="N01_09" tags="" position="275,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_09.webp&quot; alt=&quot;Ilustrasi N01_09&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Senin, 28 September&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_09.webp&quot; alt=&quot;Ilustrasi N01_09&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Jumat, 11 September&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;
+  &lt;div class=&quot;chapter-divider-title&quot;&gt;KEJAR KELAYAKAN INSPEKSI&lt;/div&gt;
+  &lt;p class=&quot;chapter-divider-note&quot;&gt;Tahap pembenahan awal telah tuntas; kini seluruh regu berpacu dengan waktu memenuhi syarat inspeksi kelayakan arena.&lt;/p&gt;
+&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s07&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Kaleng cat tahan cuaca tersegel tiba sesuai kontrak, sehingga garis lapangan basket luar menempel rapi dan siap dipakai latihan sore. Tiga pekan berselang, fokus pekerjaan beralih ke area saluran air tribun selatan.&lt;/p&gt;
+    &lt;p&gt;Kaleng cat tahan cuaca tersegel tiba sesuai kontrak, sehingga garis lapangan basket outdoor menempel rapi dan siap dipakai latihan sore. Tiga hari berselang, fokus pekerjaan beralih ke area saluran air tribun selatan.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s07&quot;] is 1&gt;&gt;
-    &lt;p&gt;Pengembalian berkas memicu pengadaan ulang ke pemasok lain, sehingga pengecatan lapangan luar rampung mengikuti alur resmi kantor pusat. Tiga pekan berselang, pekerjaan besar bergeser ke saluran air tribun selatan.&lt;/p&gt;
+    &lt;p&gt;Pengembalian berkas memicu pengadaan ulang ke pemasok lain, sehingga pengecatan lapangan outdoor rampung mengikuti alur resmi kantor pusat. Tiga hari berselang, pekerjaan besar bergeser ke saluran air tribun selatan.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Paket hemat membuat pengecatan lapangan basket selesai lebih cepat dari jadwal, sekaligus menyegarkan warna dinding ruang posko sebelum akhir pekan. Tiga pekan berselang, pekerjaan lapangan beralih ke saluran air tribun selatan.&lt;/p&gt;
+    &lt;p&gt;Paket hemat membuat pengecatan lapangan basket selesai lebih cepat dari jadwal, sekaligus menyegarkan warna dinding ruang posko. Tiga hari berselang, pekerjaan lapangan beralih ke saluran air tribun selatan.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Pagi mendung pukul delapan di pinggir tribun selatan, parit beton masih digenangi lumpur pekat dan pinggiran rumput tumbuh setinggi betis. Kabar keikutsertaan empat belas kontingen kabupaten dan kota mulai ramai dibicarakan warga sekitar, membuat tenggat inspeksi makin dekat. Bima melapor pekerjaan di sisi selatan meleset tiga hari karena satu pompa lumpur dan dua mesin potong dipakai bergantian di tiga sudut stadion yang berjauhan, sehingga waktu kru habis mengangkut alat bolak-balik. Sewa alat tambahan terbentur batas biaya bulanan. &quot;&lt;&lt;print $char_call&gt;&gt;, kalau begini terus, tribun selatan belum kering saat tim inspeksi datang,&quot; keluh Bima.&lt;/p&gt;
+
+  &lt;p&gt;Pagi mendung pukul delapan di pinggir tribun selatan, parit beton masih digenangi lumpur pekat dan pinggiran rumput tumbuh setinggi betis. Kabar keikutsertaan empat belas kontingen kabupaten dan kota mulai ramai dibicarakan warga sekitar, membuat tenggat inspeksi makin dekat. Bima melapor pekerjaan di sisi selatan meleset dua hari karena satu pompa lumpur dan dua mesin potong dipakai bergantian di tiga sudut stadion yang berjauhan, sehingga waktu kru habis untuk mengangkut alat bolak-balik. Sewa alat tambahan terbentur batas biaya bulanan. &quot;&lt;&lt;print $char_call&gt;&gt;, kalau begini terus, tribun selatan belum kering saat tim inspeksi datang,&quot; keluh Bima.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Langkah mana yang Anda pilih untuk mengejar ketertinggalan pekerjaan di tribun selatan?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -1751,7 +2131,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Memotong rumput bagian depan tribun saja agar area terlihat rapi saat inspeksi tiba.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1768,32 +2148,33 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="14" name="N01_10" tags="" position="400,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_10.webp&quot; alt=&quot;Ilustrasi N01_10&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Jumat, 2 Oktober&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_10.webp&quot; alt=&quot;Ilustrasi N01_10&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Senin, 14 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;switch $items[&quot;s08&quot;]&gt;&gt;
     &lt;&lt;case 3&gt;&gt;
-      &lt;p&gt;Penghitungan ulang urutan kerja per blok berdekatan memangkas waktu angkut alat, sehingga parit tribun selatan surut dan rumput rapi sebelum akhir pekan. Jumat pukul satu siang, seorang tamu senior menghampiri loket GOR.&lt;/p&gt;
+      &lt;p&gt;Penghitungan ulang urutan kerja per blok berdekatan memangkas waktu angkut alat, sehingga parit tribun selatan surut dan rumput rapi sebelum akhir pekan. Senin pukul satu siang, seorang tamu senior menghampiri loket GOR.&lt;/p&gt;
     &lt;&lt;case 2&gt;&gt;
-      &lt;p&gt;Regu selatan yang mulai satu jam lebih pagi langsung memaksimalkan pemakaian pompa dan mesin potong hingga seluruh area tribun kering sebelum akhir pekan. Jumat pukul satu siang, seorang tamu senior menghampiri loket GOR.&lt;/p&gt;
+      &lt;p&gt;Regu selatan yang mulai satu jam lebih pagi langsung memaksimalkan pemakaian pompa dan mesin potong hingga seluruh area tribun kering sebelum akhir pekan. Senin pukul satu siang, seorang tamu senior menghampiri loket GOR.&lt;/p&gt;
     &lt;&lt;case 1&gt;&gt;
-      &lt;p&gt;Pengajuan sewa mesin tambahan masuk ke antrean bagian keuangan pusat sesuai prosedur bulanan, sementara kru tetap bekerja mengikuti jam normal. Jumat pukul satu siang, seorang tamu senior tiba di depan loket GOR.&lt;/p&gt;
+      &lt;p&gt;Pengajuan sewa mesin tambahan masuk ke antrean bagian keuangan pusat sesuai prosedur bulanan, sementara kru tetap bekerja mengikuti jam normal. Senin pukul satu siang, seorang tamu senior tiba di depan loket GOR.&lt;/p&gt;
     &lt;&lt;default&gt;&gt;
-      &lt;p&gt;Pemangkasan bagian depan tribun selesai cepat sehingga kru bisa segera beralih merapikan sudut lapangan lain yang lebih mencolok. Jumat pukul satu siang, seorang tamu senior datang menghampiri loket GOR.&lt;/p&gt;
+      &lt;p&gt;Pemangkasan bagian depan tribun selesai cepat sehingga kru bisa segera beralih merapikan sudut lapangan lain yang lebih mencolok. Senin pukul satu siang, seorang tamu senior datang menghampiri loket GOR.&lt;/p&gt;
   &lt;&lt;/switch&gt;&gt;
-  &lt;p&gt;Di lobi gedung olahraga yang terang oleh cahaya siang, Pak Kusno berdiri di depan meja loket kayu sambil berbincang santai. Ia pengurus senior cabang bulu tangkis yang dikenal dekat dengan beberapa pejabat dinas. Sambil menunjuk jadwal cetak di tangan Nadia, ia meminta dua lapangan utama GOR dipakai gratis pada Sabtu dan Minggu besok untuk latihan tertutup klubnya, padahal jam tersebut sudah dipesan warga sejak dua pekan lalu. Pak Kusno tersenyum lalu berkata, &quot;&lt;&lt;print $char_call&gt;&gt;, kasih kelonggaran saja. Nanti urusan perizinan renovasi di dinas saya bantu lancarkan.&quot;&lt;/p&gt;
+
+  &lt;p&gt;Di lobi gedung olahraga yang terang oleh cahaya siang, Pak Kusno berdiri di depan meja loket kayu sambil berbincang santai. Ia pengurus senior cabang bulu tangkis yang dikenal dekat dengan beberapa pejabat dinas. Sambil menunjuk jadwal di tangan Nadia, ia meminta dua lapangan utama GOR dipakai gratis pada Rabu dan Kamis besok untuk latihan tertutup klubnya, padahal jam tersebut sudah dipesan warga sejak dua pekan lalu. Pak Kusno tersenyum lalu berkata, &quot;&lt;&lt;print $char_call&gt;&gt;, kasih kelonggaran saja. Nanti urusan perizinan renovasi di dinas saya bantu lancarkan.&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Sikap apa yang Anda ambil atas permintaan penggunaan lapangan dari Pak Kusno?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Mempertahankan hak pemesan warga serta mengusulkan aturan tertulis pembebasan biaya resmi bagi cabang olahraga.&quot;, score: 3 },
+  { text: &quot;Mempertahankan jadwal warga dan mengusulkan aturan tertulis resmi untuk syarat peminjaman lapangan cabang olahraga.&quot;, score: 3 },
   { text: &quot;Menjelaskan secara terbuka bahwa jadwal warga tidak dapat digeser lalu menawarkan jam kosong lain.&quot;, score: 2 },
   { text: &quot;Menyampaikan tarif sewa resmi loket dan mengarahkan Pak Kusno mengisi formulir antrean jadwal biasa.&quot;, score: 1 },
   { text: &quot;Menggeser jadwal warga dengan alasan perawatan mendadak demi menjaga dukungan Pak Kusno di dinas.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1810,17 +2191,18 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="N01_11" tags="" position="525,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_11.webp&quot; alt=&quot;Ilustrasi N01_11&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Selasa, 6 Oktober&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_11.webp&quot; alt=&quot;Ilustrasi N01_11&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Selasa, 15 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s09&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Pemesan warga tetap bermain di GOR sepanjang akhir pekan, dan aturan antrean loket makin dipercaya para penyewa rutin. Selasa pukul sembilan pagi, Nadia menyusul Anda ke pos gerbang parkir utama sambil membawa surat edaran berstempel kota.&lt;/p&gt;
+    &lt;p&gt;Hak pemesan warga tetap terjaga di daftar sewa GOR, dan aturan antrean loket makin dipercaya para penyewa rutin. Keesokan paginya pukul sembilan, Nadia menyusul Anda ke pos gerbang parkir utama sambil membawa surat edaran berstempel kota.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s09&quot;] is 1&gt;&gt;
-    &lt;p&gt;Pak Kusno menerima lembar tarif resmi dari loket dan warga tetap bermain sesuai jadwal akhir pekan tanpa perubahan. Selasa pukul sembilan pagi, Nadia menemui Anda di gerbang parkir utama sambil membawa surat edaran dari pemerintah kota.&lt;/p&gt;
+    &lt;p&gt;Pak Kusno menerima lembar tarif resmi dari loket dan jadwal warga tetap berjalan tanpa perubahan. Keesokan paginya pukul sembilan, Nadia menemui Anda di gerbang parkir utama sambil membawa surat edaran dari pemerintah kota.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Klub bulu tangkis memakai lapangan utama sepanjang akhir pekan, dan Senin paginya Pak Kusno langsung membantu memperlancar tanda tangan berkas di dinas. Selasa pukul sembilan pagi, Nadia menemui Anda di gerbang parkir utama membawa surat edaran kota.&lt;/p&gt;
+    &lt;p&gt;Klub bulu tangkis mendapat jatah lapangan utama, dan pagi harinya Pak Kusno langsung membantu memperlancar tanda tangan berkas di dinas. Pukul sembilan pagi, Nadia menemui Anda di gerbang parkir utama membawa surat edaran kota.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;p&gt;Di samping palang kayu gerbang parkir utama, deretan motor terparkir rapi sementara setumpuk karcis sobek bertumpuk di meja pos jaga. Nadia membentangkan surat edaran baru dari pemerintah kota yang mewajibkan retribusi nontunai di seluruh fasilitas publik mulai empat bulan mendatang. Saat ini parkir dan loket Gelanggang Lama sepenuhnya memakai karcis kertas serta kas tunai. Petugas gerbang khawatir sinyal di sisi jalan sering putus, ditambah banyak warga lansia yang belum terbiasa memindai kode pembayaran. Nadia bertanya, &quot;&lt;&lt;print $char_call&gt;&gt;, batasnya masih empat bulan. Kita tunggu petunjuk teknis dinas dulu?&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Langkah mana yang Anda ambil menyikapi aturan retribusi nontunai tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
@@ -1832,7 +2214,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Menunda seluruh persiapan nontunai agar fokus kru loket tidak terpecah selama masa perbaikan stadion.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1849,20 +2231,21 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="16" name="N01_12" tags="" position="650,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_12.webp&quot; alt=&quot;Ilustrasi N01_12&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Rabu, 14 Oktober&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_12.webp&quot; alt=&quot;Ilustrasi N01_12&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Rabu, 16 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;switch $items[&quot;s10&quot;]&gt;&gt;
     &lt;&lt;case 3&gt;&gt;
-      &lt;p&gt;Pembicaraan awal dengan bank daerah menghasilkan jadwal uji perangkat berjaringan cadangan beserta pendampingan warga lansia, sehingga kru loket siap menyambut aturan baru. Sepekan kemudian, seluruh regu turun lembur memasang kursi baru di tribun utara.&lt;/p&gt;
+      &lt;p&gt;Pembicaraan awal dengan bank daerah menghasilkan jadwal uji perangkat berjaringan cadangan beserta pendampingan warga lansia, sehingga kru loket siap menyambut aturan baru. Esok malamnya, seluruh regu turun lembur memasang kursi baru di tribun utara.&lt;/p&gt;
     &lt;&lt;case 2&gt;&gt;
-      &lt;p&gt;Pemetaan titik sinyal gerbang dan jalur antrean kode pindai segera tersusun rapi, membuat kru loket punya gambaran jelas jauh sebelum tenggat kota. Sepekan kemudian, seluruh regu turun lembur memasang kursi baru di tribun utara.&lt;/p&gt;
+      &lt;p&gt;Pemetaan titik sinyal gerbang dan jalur antrean kode pindai segera tersusun rapi, membuat kru loket punya gambaran jelas jauh sebelum tenggat pemerintah kota. Esok malamnya, seluruh regu turun lembur memasang kursi baru di tribun utara.&lt;/p&gt;
     &lt;&lt;case 1&gt;&gt;
-      &lt;p&gt;Surat edaran kota tersimpan rapi di arsip posko bersama catatan kebutuhan perangkat untuk pembahasan bagian keuangan pusat. Sepekan kemudian, seluruh kru lapangan bekerja lembur memasang deretan kursi baru di tribun utara.&lt;/p&gt;
+      &lt;p&gt;Surat edaran kota tersimpan rapi di arsip posko bersama catatan kebutuhan perangkat untuk pembahasan bagian keuangan pusat. Esok malamnya, seluruh kru lapangan bekerja lembur memasang deretan kursi baru di tribun utara.&lt;/p&gt;
     &lt;&lt;default&gt;&gt;
-      &lt;p&gt;Petugas loket langsung kembali fokus mengurus retribusi harian tanpa tambahan rapat teknis sepanjang pekan itu. Memasuki pertengahan Oktober, seluruh regu turun lembur memasang kursi penonton baru di tribun utara.&lt;/p&gt;
+      &lt;p&gt;Petugas loket langsung kembali fokus mengurus retribusi harian tanpa tambahan rapat teknis. Esok malamnya, seluruh regu turun lembur memasang kursi penonton baru di tribun utara.&lt;/p&gt;
   &lt;&lt;/switch&gt;&gt;
+
   &lt;p&gt;Pukul sepuluh malam di bawah lampu kerja portabel, baut kursi terakhir di tribun utara akhirnya terpasang kencang. Di sudut lorong, Bima sempat merapikan papan rekor lama tempat catatan lempar lembing miliknya dulu terpampang, sebelum menyusul ke teras posko. Sambil menyeka dahi dan menunjuk amplop kas makan lembur di meja, ia meminta Anda memilih suguhan malam yang akan menjadi tradisi lembur kru Gelanggang Lama.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bekal lembur malam mana yang Anda pilih untuk dinikmati bersama kru di teras posko?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
@@ -1873,7 +2256,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Memasak mi goreng wajan besar bersama-sama di dapur kecil belakang ruang posko.&quot;, val: 3 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1886,8 +2269,8 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="17" name="N01_13" tags="" position="775,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_13.webp&quot; alt=&quot;Ilustrasi N01_13&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Kamis, 15 Oktober&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_13.webp&quot; alt=&quot;Ilustrasi N01_13&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Kamis, 17 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;f02&quot;] is 1&gt;&gt;
@@ -1897,7 +2280,8 @@ $(document).on(":passageend", function () {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Keesokan paginya pukul delapan, aroma bawang dari wajan mi lembur semalam masih tercium samar di teras saat mobil panitia dinas tiba di halaman.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Di belakang gawang timur, truk bak terbuka sudah menurunkan rangka besi panggung tepat melintasi gulungan kabel listrik hitam dari menara lampu. Bu Ratna berjalan cepat menemui Anda sambil menunjuk truk tersebut. Panitia pusat memajukan jadwal uji keamanan panggung, sementara vendor hanya punya jendela angkut hari ini. Ia meminta area belakang gawang dikosongkan segera agar rangka langsung berdiri. Pak Hendra menolak karena kru listriknya belum tuntas menarik kabel menara di jalur yang sama. &quot;&lt;&lt;print $char_call&gt;&gt;, kalau besi panggung diturunkan sekarang, kabel kami bisa terjepit,&quot; seru Pak Hendra.&lt;/p&gt;
+
+  &lt;p&gt;Di belakang gawang timur, truk bak terbuka sudah menurunkan rangka besi panggung tepat melintasi gulungan kabel listrik hitam dari menara lampu. Bu Ratna, penghubung komite dinas, berjalan cepat menemui Anda sambil menunjuk truk tersebut. Panitia pusat memajukan jadwal uji keamanan panggung, sementara vendor hanya punya jendela angkut hari ini. Ia meminta area belakang gawang dikosongkan segera agar rangka langsung berdiri. Pak Hendra menolak karena kru listriknya belum tuntas menarik kabel menara di jalur yang sama. &quot;&lt;&lt;print $char_call&gt;&gt;, kalau besi panggung diturunkan sekarang, kabel kami bisa terjepit,&quot; seru Pak Hendra.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda menengahi benturan jadwal antara tim Bu Ratna dan kru Pak Hendra?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -1908,7 +2292,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Mengizinkan vendor masuk lebih dulu lalu melaporkan hambatan kabel Pak Hendra kepada kepala dinas.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1925,25 +2309,27 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="N01_14" tags="" position="900,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_14.webp&quot; alt=&quot;Ilustrasi N01_14&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Senin, 19 Oktober&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_14.webp&quot; alt=&quot;Ilustrasi N01_14&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Jumat, 18 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s11&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Rangka panggung mulai berdiri di sisi aman tanpa menyentuh jalur kabel menara, dan Bu Ratna memuji keteraturan koordinasi lapangan. Empat hari berselang, menjelang pukul lima sore, Nadia mengetuk pintu ruang posko dengan map tagihan di tangan.&lt;/p&gt;
+    &lt;p&gt;Rangka panggung mulai berdiri di sisi aman tanpa menyentuh jalur kabel menara, dan Bu Ratna memuji keteraturan koordinasi lapangan. Keesokan harinya menjelang pukul lima sore, Nadia mengetuk pintu ruang posko dengan map tagihan di tangan.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s11&quot;] is 1&gt;&gt;
-    &lt;p&gt;Kedua pihak kembali berpegang pada jadwal awal bulan yang sudah diteken bersama, sehingga sengketa lapangan mereda siang itu juga. Empat hari berselang, menjelang pukul lima sore, Nadia masuk ke ruang posko membawa map tagihan.&lt;/p&gt;
+    &lt;p&gt;Kedua pihak kembali berpegang pada jadwal awal bulan yang sudah diteken bersama, sehingga sengketa lapangan mereda siang itu juga. Keesokan harinya menjelang pukul lima sore, Nadia masuk ke ruang posko membawa map tagihan.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Truk vendor langsung menurunkan rangka panggung pada hari yang sama sehingga jadwal uji panitia pusat tidak meleset. Empat hari berselang, menjelang pukul lima sore, Nadia melangkah masuk ke ruang posko membawa map tagihan.&lt;/p&gt;
+    &lt;p&gt;Truk vendor langsung menurunkan rangka panggung pada hari yang sama sehingga jadwal uji panitia pusat tidak meleset. Keesokan harinya menjelang pukul lima sore, Nadia melangkah masuk ke ruang posko membawa map tagihan.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;&lt;if $items[&quot;f01&quot;] is 1&gt;&gt;
     &lt;p&gt;Sambil menunjuk deretan kartu jadwal latihan malam pada papan magnetik di dinding, ia meletakkan lembar tagihan di meja Anda.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;f01&quot;] is 2&gt;&gt;
     &lt;p&gt;Berdiri di samping rak plakat atlet daerah, ia menyodorkan map tagihan listrik bulan ini ke meja Anda.&lt;/p&gt;
-  &lt;&lt;else&gt;&gt;
+  &lt;&lt;elseif $items[&quot;f01&quot;] is 3&gt;&gt;
     &lt;p&gt;Tanpa sempat menyeduh kopi di sudut ruangan seperti biasa, ia langsung membentangkan lembar tagihan listrik di meja Anda.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Dari jendela tinggi posko, empat menara lampu sorot stadion sudah menyala terang meski langit senja belum gelap benar. Di atas meja kayu, Nadia meletakkan kalkulator di samping rincian tagihan listrik yang melonjak empat puluh persen melampaui anggaran triwulan. Selain menara lampu, pendingin ruangan GOR ternyata sering menyala penuh sejak pukul lima sore hingga sebelas malam, termasuk saat hanya satu regu kecil berlatih. Nadia menatap angka di layar laptopnya lalu mengingatkan, &quot;&lt;&lt;print $char_call&gt;&gt;, kalau beban listrik tetap setinggi ini, dana perawatan bulan depan pasti habis.&quot;&lt;/p&gt;
+
+  &lt;p&gt;Dari jendela tinggi posko, empat menara lampu sorot stadion sudah menyala terang meski langit senja belum gelap benar. Di atas meja kayu, Nadia meletakkan kalkulator di samping rincian tagihan listrik yang melonjak empat puluh persen melampaui anggaran bulanan. Selain menara lampu, pendingin ruangan GOR ternyata sering menyala penuh sejak pukul lima sore hingga sebelas malam, termasuk saat hanya satu regu kecil berlatih. Nadia menatap angka di layar laptopnya lalu mengingatkan, &quot;&lt;&lt;print $char_call&gt;&gt;, kalau beban listrik tetap setinggi ini, dana perawatan bulan depan pasti habis.&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Langkah mana yang Anda ambil untuk menekan biaya listrik tanpa menghentikan layanan malam?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -1954,7 +2340,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Menutup seluruh layanan latihan malam stadion sampai pekan kejuaraan tiba agar tagihan turun.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -1971,29 +2357,30 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="19" name="N01_15" tags="" position="1025,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_15.webp&quot; alt=&quot;Ilustrasi N01_15&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Rabu, 21 Oktober&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_15.webp&quot; alt=&quot;Ilustrasi N01_15&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Sabtu, 19 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s12&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Pemakaian daya malam langsung terkendali tanpa menghentikan latihan warga, sehingga sisa anggaran perawatan aman menjelang inspeksi. Dua malam kemudian pukul delapan, Pak Hendra memanggil Anda ke kaki menara lampu barat.&lt;/p&gt;
+    &lt;p&gt;Pemakaian daya malam langsung terkendali tanpa menghentikan latihan warga, sehingga sisa anggaran perawatan aman menjelang inspeksi. Esok malamnya pukul delapan, Pak Hendra memanggil Anda ke kaki menara lampu barat.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s12&quot;] is 1&gt;&gt;
-    &lt;p&gt;Usulan tambahan anggaran listrik terkirim lengkap ke kantor pusat, sementara jadwal latihan malam tetap berjalan seperti biasa sepanjang pekan. Dua malam kemudian pukul delapan, Pak Hendra memanggil Anda ke kaki menara lampu barat.&lt;/p&gt;
+    &lt;p&gt;Usulan tambahan anggaran listrik terkirim lengkap ke kantor pusat, sementara jadwal latihan malam tetap berjalan seperti biasa. Esok malamnya pukul delapan, Pak Hendra memanggil Anda ke kaki menara lampu barat.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Penutupan latihan malam langsung menurunkan pemakaian listrik secara drastis sebelum tagihan berikutnya tercetak. Dua malam kemudian pukul delapan, Pak Hendra memanggil Anda ke kaki menara lampu barat untuk uji nyala akhir.&lt;/p&gt;
+    &lt;p&gt;Penutupan latihan malam langsung menurunkan pemakaian listrik secara drastis. Esok malamnya pukul delapan, Pak Hendra memanggil Anda ke kaki menara lampu barat untuk uji nyala akhir.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Malam berangin di dasar menara lampu barat, cahaya lentera kerja Pak Hendra menyorot pintu kotak panel baja yang terbuka. Saat uji nyala penuh dilakukan untuk persiapan inspeksi kelayakan besok pagi, satu pemutus arus utama memercik kecil dengan selubung kabel menghitam karena aus. Suku cadang pengganti dari pemasok baru tiba empat hari lagi. Seorang teknisi lapangan yang ikut mengecek menoleh pelan ke arah Anda. &quot;&lt;&lt;print $char_call&gt;&gt;, jangan ditulis di berkas uji besok dulu supaya izin keluar. Begitu barang tiba, langsung kita ganti,&quot; bisiknya.&lt;/p&gt;
+
+  &lt;p&gt;Malam berangin di dasar menara lampu bagian barat, cahaya lentera kerja Pak Hendra menyorot pintu kotak panel baja yang terbuka. Saat uji nyala penuh dilakukan untuk persiapan inspeksi kelayakan besok pagi, satu pemutus arus utama memercik kecil dengan selubung kabel menghitam karena aus. Suku cadang pengganti dari pemasok baru tiba tiga hari lagi. Seorang teknisi lapangan yang ikut mengecek menoleh pelan ke arah Anda. &quot;&lt;&lt;print $char_call&gt;&gt;, jangan ditulis di berkas uji besok dulu supaya izin keluar. Begitu barang tiba, langsung kita ganti,&quot; bisiknya.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Keputusan apa yang Anda ambil terkait temuan pemutus arus yang aus tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
   { text: &quot;Mencatat kerusakan pada berkas inspeksi disertai kunci isolasi menara dan jadwal uji ulang wajib.&quot;, score: 3 },
   { text: &quot;Mengakui kerusakan pemutus arus di depan tim inspeksi sambil meminta perpanjangan waktu perbaikan tertulis.&quot;, score: 2 },
-  { text: &quot;Menulis status kerusakan pada formulir log harian teknisi sesuai format baku pemeriksaan alat.&quot;, score: 1 },
+  { text: &quot;Menulis status kerusakan pada buku log internal teknisi sesuai format baku pemeriksaan alat harian.&quot;, score: 1 },
   { text: &quot;Mengosongkan catatan sementara agar sertifikat kelayakan terbit tepat waktu lalu segera mengganti komponen.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2010,29 +2397,30 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="20" name="N01_16" tags="" position="1150,150" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_16.webp&quot; alt=&quot;Ilustrasi N01_16&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Jumat, 23 Oktober&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_16.webp&quot; alt=&quot;Ilustrasi N01_16&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Senin, 21 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s13&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Tim inspeksi kelayakan kemarin menghargai keterbukaan laporan menara barat dan menerbitkan izin bersyarat sambil menunggu komponen pengganti terpasang. Jumat pukul setengah dua siang, simulasi peralatan pertandingan mulai digelar di dalam gedung olahraga.&lt;/p&gt;
+    &lt;p&gt;Tim inspeksi kelayakan menghargai keterbukaan laporan menara barat dan menerbitkan izin bersyarat sambil menunggu komponen pengganti terpasang. Senin pukul setengah dua siang, simulasi peralatan baru kiriman panitia mulai digelar di dalam gedung olahraga.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s13&quot;] is 1&gt;&gt;
-    &lt;p&gt;Kerusakan pemutus arus tercatat rapi di buku log teknisi, dan seluruh pemeriksaan zona lain berjalan lancar sesuai jadwal inspeksi kemarin. Jumat pukul setengah dua siang, kru mulai menggelar simulasi peralatan di dalam gedung olahraga.&lt;/p&gt;
+    &lt;p&gt;Kerusakan pemutus arus tercatat rapi di buku log internal teknisi, dan pemeriksaan zona lain berjalan lancar sesuai jadwal inspeksi. Senin pukul setengah dua siang, kru mulai menggelar simulasi peralatan baru kiriman panitia di dalam gedung olahraga.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Pemeriksaan kelayakan kemarin tuntas cepat dan dokumen izin awal langsung ditandatangani tanpa catatan penundaan. Jumat pukul setengah dua siang, seluruh regu bergeser ke gedung olahraga untuk simulasi pemasangan peralatan pertandingan.&lt;/p&gt;
+    &lt;p&gt;Pemeriksaan kelayakan tuntas cepat dan dokumen izin awal langsung ditandatangani tanpa catatan penundaan. Senin pukul setengah dua siang, seluruh regu bergeser ke gedung olahraga untuk simulasi peralatan baru kiriman panitia.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Di dalam ruang peralatan GOR, tumpukan matras biru, gulungan jaring lapangan, dan papan skor digital portabel dengan kabel kusut masih berserakan di lantai. Dua staf kontrak baru berdiri canggung di dekat papan skor setelah tiga kali keliru memasang sambungan kabel dan urutan matras selama simulasi. Beberapa kru senior berdiri bersedekap di sudut ruangan dengan wajah jengkel karena terus membetulkan kerja mereka dan mulai melontarkan sindiran. Bima menghampiri Anda lalu berujar pelan, &quot;&lt;&lt;print $char_call&gt;&gt;, anak baru itu dipindah jaga gerbang saja biar simulasi tidak terhambat.&quot;&lt;/p&gt;
+
+  &lt;p&gt;Di dalam ruang peralatan GOR, tumpukan matras biru, gulungan jaring lapangan, dan papan skor digital portabel baru kiriman panitia masih berserakan di lantai. Dua staf kontrak baru berdiri canggung di dekat papan skor setelah tiga kali keliru memasang sambungan kabel dan urutan matras selama simulasi. Beberapa kru senior berdiri bersedekap di sudut ruangan dengan wajah jengkel karena terus membetulkan kerja mereka dan mulai melontarkan sindiran. Bima menghampiri Anda lalu berujar pelan, &quot;&lt;&lt;print $char_call&gt;&gt;, anak baru itu dipindah ke jaga gerbang saja biar simulasi tidak terhambat.&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda mengarahkan pembinaan kedua staf baru bersama Bima dan kru senior?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Menugaskan kru senior membimbing langsung praktik alat sebelum memberi tanggung jawab mandiri bertahap.&quot;, score: 3 },
+  { text: &quot;Mengurai titik salah mereka lalu memberi latihan praktik bertahap sambil meluruskan sikap kru senior.&quot;, score: 3 },
   { text: &quot;Mengajak Bima menyepakati target latihan singkat bersama staf baru sesuai kesulitan tiap peralatan.&quot;, score: 2 },
   { text: &quot;Memberikan buku panduan pemasangan alat resmi dan mengecek hasil kerja mereka tiap akhir giliran.&quot;, score: 1 },
   { text: &quot;Mengambil alih langsung pengaturan papan skor dan matras setiap sesi simulasi supaya kesalahan berhenti.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2049,29 +2437,30 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="21" name="N01_17" tags="" position="25,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_2&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_17.webp&quot; alt=&quot;Ilustrasi N01_17&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Selasa, 27 Oktober&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_17.webp&quot; alt=&quot;Ilustrasi N01_17&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Kejar Kelayakan Inspeksi · Selasa, 22 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s14&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Pendampingan singkat di ruang alat mencairkan suasana, dan kedua staf baru mulai cekatan merakit papan skor digital dengan benar. Selasa pukul empat sore, perwakilan produsen minuman isotonik lokal datang menemui Anda dan Bu Ratna.&lt;/p&gt;
+    &lt;p&gt;Latihan terarah di ruang alat mencairkan suasana, dan kedua staf baru mulai cekatan merakit papan skor digital dengan benar. Selasa pukul empat sore, perwakilan produsen minuman isotonik lokal datang menemui Anda dan Bu Ratna.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s14&quot;] is 1&gt;&gt;
     &lt;p&gt;Buku panduan alat dan pemeriksaan di akhir giliran membuat urutan pemasangan matras di ruang alat mulai mengikuti daftar baku. Selasa pukul empat sore, perwakilan produsen minuman isotonik lokal datang menemui Anda dan Bu Ratna.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Penanganan langsung di setiap sesi membuat seluruh jadwal simulasi papan skor dan matras tuntas tepat waktu tanpa kendala teknis. Selasa pukul empat sore, perwakilan produsen minuman isotonik lokal tiba menemui Anda dan Bu Ratna.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Cahaya sore jatuh di area kebugaran terbuka sisi barat stadion, tempat palang besi berkarat dan jalur beton retak lama dibiarkan terbengkalai. Perwakilan produsen minuman isotonik lokal membuka map proposalnya di depan Anda, Bu Ratna, dan Nadia. Mereka menawarkan pasokan minuman gratis selama pekan kejuaraan untuk keempat belas kontingen daerah dengan syarat hak reklame dua tahun, sekaligus bersedia membiayai pembenahan area kebugaran warga ini. Bu Ratna khawatir skema tersebut menyita fokus jelang pembukaan, sedangkan Nadia melihat peluang pemasukan rutin. &quot;Menurut &lt;&lt;print $char_call&gt;&gt;, tawaran ini kita apakan?&quot; tanya Bu Ratna.&lt;/p&gt;
+
+  &lt;p&gt;Cahaya sore jatuh di area kebugaran outdoor sisi barat stadion, tempat palang besi berkarat dan jalur beton retak lama dibiarkan terbengkalai. Perwakilan produsen minuman isotonik lokal membuka map proposalnya di depan Anda, Bu Ratna, dan Nadia. Mereka menawarkan pasokan minuman gratis selama pekan kejuaraan untuk keempat belas kontingen daerah dengan syarat hak reklame dua tahun, sekaligus bersedia membiayai pembenahan area kebugaran warga ini. Bu Ratna khawatir skema tersebut menyita fokus jelang pembukaan, sedangkan Nadia melihat peluang pemasukan rutin. &quot;Menurut &lt;&lt;print $char_call&gt;&gt;, tawaran ini kita apakan?&quot; tanya Bu Ratna.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda menyikapi tawaran kerja sama dari produsen minuman lokal tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Merancang kerja sama bertahap berisi kajian risiko hak reklame dan pembagian rawat fasilitas.&quot;, score: 3 },
+  { text: &quot;Menyusun kesepakatan bertahap yang mengatur batas hak iklan dua tahun dan tanggung jawab rawat fasilitas.&quot;, score: 3 },
   { text: &quot;Menerima dukungan minuman untuk kejuaraan sambil menyelaraskan jadwal pembahasan perbaikan area kebugaran bulan depan.&quot;, score: 2 },
   { text: &quot;Mencatat seluruh isi proposal sponsor lalu meneruskannya ke direksi perusahaan untuk diputuskan kemudian.&quot;, score: 1 },
   { text: &quot;Menolak tawaran kontrak dua tahun agar tim fokus mengurus persiapan teknis kejuaraan saja.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2088,29 +2477,35 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="22" name="N01_18" tags="" position="150,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_18.webp&quot; alt=&quot;Ilustrasi N01_18&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Kamis, 5 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_18.webp&quot; alt=&quot;Ilustrasi N01_18&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Kamis, 24 September&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;
+  &lt;div class=&quot;chapter-divider-title&quot;&gt;PEKAN PUNCAK KEJUARAAN&lt;/div&gt;
+  &lt;p class=&quot;chapter-divider-note&quot;&gt;Masa persiapan dan kelayakan telah selesai; besok pagi Gelanggang Lama resmi membuka Pekan Puncak Kejuaraan Daerah.&lt;/p&gt;
+&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s15&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Kesepakatan dengan produsen minuman lokal mengamankan pasokan hidrasi bagi seluruh kontingen, sekaligus membuka jadwal pembahasan perbaikan area kebugaran seusai acara. Sepekan berselang, hujan badai mengguyur Gelanggang Lama sejak petang menjelang pembukaan.&lt;/p&gt;
+    &lt;p&gt;Kesepakatan dengan produsen minuman lokal mengamankan pasokan hidrasi bagi seluruh kontingen, sekaligus membuka jadwal pembenahan area kebugaran seusai acara. Dua hari berselang, malam menjelang pembukaan, seluruh kepala regu berkumpul di posko.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s15&quot;] is 1&gt;&gt;
-    &lt;p&gt;Rincian proposal sponsor diteruskan lengkap ke direksi untuk dikaji, sehingga tim lapangan langsung kembali merampungkan persiapan teknis pembukaan. Sepekan berselang, hujan badai mengguyur Gelanggang Lama sejak petang menjelang hari pertama.&lt;/p&gt;
+    &lt;p&gt;Rincian proposal sponsor diteruskan lengkap ke direksi untuk dikaji, sehingga tim lapangan langsung kembali merampungkan persiapan teknis pembukaan. Dua hari berselang, malam menjelang pembukaan, seluruh kepala regu berkumpul di posko.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Penolakan kontrak dua tahun menghemat waktu rapat kru sehingga seluruh pemasangan panggung pembukaan rampung sebelum batas waktu. Sepekan berselang, hujan badai mengguyur Gelanggang Lama sejak petang menjelang pembukaan.&lt;/p&gt;
+    &lt;p&gt;Penolakan kontrak dua tahun menghemat waktu rapat kru sehingga seluruh pemasangan panggung pembukaan rampung sebelum batas waktu. Dua hari berselang, malam menjelang pembukaan, seluruh kepala regu berkumpul di posko.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Pukul sembilan malam menjelang hari pembukaan, hujan badai mengguyur Gelanggang Lama sejak petang. Air mulai menggenangi lantai beton lorong atlet, sementara atap sisi timur GOR merembes tepat di dekat garis lapangan. Di bawah cahaya lampu kerja darurat, belasan pekerja berlarian membawa ember dan pompa kecil dengan arah simpang siur karena Pak Hendra, Bima, dan panitia saling meneriakkan perintah yang bertabrakan. Bima berteriak sambil menunjuk genangan, &quot;&lt;&lt;print $char_call&gt;&gt;, mereka bingung harus menguras lorong dulu atau mengamankan lantai GOR!&quot;&lt;/p&gt;
-  &lt;p&gt;&lt;strong&gt;Langkah kepemimpinan apa yang Anda ambil di tengah situasi darurat malam itu?&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;p&gt;Pukul delapan malam menjelang hari pembukaan, peta zona kejuaraan dan daftar &lt;em&gt;shift&lt;/em&gt; terbentang di meja posko. Empat belas kontingen akan tiba serentak besok pagi, sementara tiga titik utama yaitu gerbang utama, ruang ganti kontingen, dan area panggung membutuhkan pengawasan bersamaan. Pak Hendra, Bima, dan Nadia masih saling tarik-menarik soal pembagian regu serta wewenang keputusan jika terjadi kendala mendadak di lapangan. Bima menatap peta zona lalu bertanya, &quot;&lt;&lt;print $char_call&gt;&gt;, besok pembagian kendali lapangan dan batas keputusan tiap regu enaknya diatur seperti apa?&quot;&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Pola kepemimpinan mana yang Anda terapkan untuk mengatur kesiapan seluruh regu besok?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Menetapkan prioritas penanganan darurat dengan mendelegasikan kendali tiap area kepada Pak Hendra dan Bima.&quot;, score: 3 },
-  { text: &quot;Menghentikan pekerjaan sebentar untuk menyepakati urutan penanganan genangan dan rembesan bersama seluruh kepala regu.&quot;, score: 2 },
-  { text: &quot;Membacakan prosedur penanganan cuaca buruk tertulis lalu meminta tiap regu bekerja sesuai jabatan masing-masing.&quot;, score: 1 },
-  { text: &quot;Mengarahkan langsung setiap gerakan pekerja di lorong dan GOR agar penanganan tidak meleset lagi.&quot;, score: 0 }
+  { text: &quot;Mendelegasikan kendali penuh tiap zona ke masing-masing kepala regu dengan titik koordinasi singkat tiap dua jam.&quot;, score: 3 },
+  { text: &quot;Menyepakati pembagian pos dan daftar tugas prioritas bersama Pak Hendra, Bima, dan Nadia malam ini.&quot;, score: 2 },
+  { text: &quot;Membagikan dokumen jadwal &lt;em&gt;shift&lt;/em&gt; tertulis sesuai struktur jabatan lalu meminta laporan lewat buku piket.&quot;, score: 1 },
+  { text: &quot;Meminta semua kendala teknis sekecil apa pun menunggu persetujuan langsung Anda agar tidak ada kesalahan.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2127,32 +2522,33 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="23" name="N01_19" tags="" position="275,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_19.webp&quot; alt=&quot;Ilustrasi N01_19&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Jumat, 6 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_19.webp&quot; alt=&quot;Ilustrasi N01_19&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Jumat, 25 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;switch $items[&quot;s16&quot;]&gt;&gt;
     &lt;&lt;case 3&gt;&gt;
-      &lt;p&gt;Delegasi kendali area kepada Pak Hendra dan Bima mempercepat penyedotan lorong dan pengamanan atap, sehingga lantai GOR kering jauh sebelum matahari terbit. Jumat pukul setengah delapan pagi, bus kontingen pertama mulai memasuki halaman stadion.&lt;/p&gt;
+      &lt;p&gt;Pembagian kendali zona kepada Pak Hendra, Bima, dan Nadia membuat seluruh pos siap rapi sejak subuh tanpa saling tunggu. Jumat pukul setengah delapan pagi, bus kontingen pertama mulai memasuki halaman stadion.&lt;/p&gt;
     &lt;&lt;case 2&gt;&gt;
-      &lt;p&gt;Kesepakatan urutan penanganan bersama seluruh kepala regu menghentikan kesimpangsiuran di lapangan hingga lorong dan lantai GOR kering sebelum pagi. Jumat pukul setengah delapan pagi, bus kontingen pertama mulai memasuki halaman stadion.&lt;/p&gt;
+      &lt;p&gt;Kesepakatan pembagian pos dan prioritas bersama para kepala regu membuat persiapan pagi berjalan tertib di tiap pintu masuk. Jumat pukul setengah delapan pagi, bus kontingen pertama mulai memasuki halaman stadion.&lt;/p&gt;
     &lt;&lt;case 1&gt;&gt;
-      &lt;p&gt;Setiap regu menjalankan daftar prosedur cuaca buruk pada pos masing-masing hingga genangan utama surut menjelang subuh. Jumat pukul setengah delapan pagi, bus kontingen pertama mulai memasuki halaman stadion.&lt;/p&gt;
+      &lt;p&gt;Setiap regu menempati pos sesuai dokumen jadwal &lt;em&gt;shift&lt;/em&gt; tertulis dan mulai mencatat laporan awal di buku piket. Jumat pukul setengah delapan pagi, bus kontingen pertama mulai memasuki halaman stadion.&lt;/p&gt;
     &lt;&lt;default&gt;&gt;
-      &lt;p&gt;Satu arah komando langsung dari Anda mempercepat pengurasan lorong utama sehingga genangan besar selesai sebelum pagi. Jumat pukul setengah delapan pagi, rombongan kontingen pertama mulai memasuki halaman stadion.&lt;/p&gt;
+      &lt;p&gt;Seluruh kepala regu rutin melapor ke Anda sejak subuh sehingga setiap detail pembukaan pintu berada dalam pantauan langsung. Jumat pukul setengah delapan pagi, rombongan kontingen pertama mulai memasuki halaman stadion.&lt;/p&gt;
   &lt;&lt;/switch&gt;&gt;
-  &lt;p&gt;Tiga jam sebelum upacara pembukaan di selasar ruang ganti timur, manajer kontingen tamu mendatangi Anda dengan wajah merah padam. Ia menunjuk pintu ruang ganti yang terbuka dengan udara masih pengap karena kipas hisap mati, tiga pintu loker besi patah, serta jalur kursi roda menuju tribun utama yang terhalang tumpukan pagar lipat sisa penanganan banjir semalam. &quot;Atlet dan pendamping kami butuh ruang layak, &lt;&lt;print $char_call&gt;&gt;. Ini kejuaraan resmi,&quot; ujarnya ketus sambil memegang papan jadwal pertandingan.&lt;/p&gt;
+
+  &lt;p&gt;Tiga jam sebelum upacara pembukaan di selasar ruang ganti timur, manajer kontingen tamu mendatangi Anda dengan wajah merah padam. Ia menunjuk ruang ganti yang masih pengap karena kipas hisap mati, tiga pintu loker besi patah, serta jalur kursi roda menuju tribun utama yang terhalang tumpukan pagar lipat sisa bongkar muat panggung semalam, padahal salah satu pelatih pendamping timnya menggunakan kursi roda. &quot;Atlet dan pendamping kami butuh ruang layak dan akses aman, &lt;&lt;print $char_call&gt;&gt;. Ini kejuaraan resmi,&quot; ujarnya ketus sambil memegang papan jadwal.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Tindakan mana yang Anda ambil menghadapi keluhan manajer kontingen tamu tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Membebaskan jalur kursi roda segera sekaligus memeriksa kelayakan seluruh ruang ganti kontingen secara berkala.&quot;, score: 3 },
-  { text: &quot;Mengirim kru menggeser pagar darurat dan memindahkan kontingen ke ruang ganti cadangan yang kering.&quot;, score: 2 },
+  { text: &quot;Membebaskan jalur kursi roda, memindahkan rombongan ke ruang layak, lalu mengecek seluruh ruang ganti lain.&quot;, score: 3 },
+  { text: &quot;Mengirim kru menggeser pagar darurat dan memindahkan kontingen ke ruang ganti cadangan yang lebih nyaman.&quot;, score: 2 },
   { text: &quot;Menyampaikan permohonan maaf resmi lalu mencatat seluruh kerusakan ruang ganti ke daftar perbaikan teknisi.&quot;, score: 1 },
-  { text: &quot;Meminta kontingen bersabar menggunakan ruang sementara karena kerusakan timbul akibat badai semalam di luar rencana.&quot;, score: 0 }
+  { text: &quot;Meminta kontingen bersabar menggunakan ruang sementara karena persiapan panggung baru selesai dini hari tadi.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2169,21 +2565,22 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="24" name="N01_20" tags="" position="400,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_20.webp&quot; alt=&quot;Ilustrasi N01_20&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Jumat, 6 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_20.webp&quot; alt=&quot;Ilustrasi N01_20&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Jumat, 25 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;switch $items[&quot;s17&quot;]&gt;&gt;
     &lt;&lt;case 3&gt;&gt;
-      &lt;p&gt;Jalur kursi roda langsung terbuka lega dan pengecekan berkala di seluruh ruang ganti kontingen mendapat apresiasi langsung dari ofisial tamu. Satu jam kemudian, panggilan radio mendesak masuk dari Pak Hendra di gerbang akses selatan.&lt;/p&gt;
+      &lt;p&gt;Jalur kursi roda langsung terbuka lega, rombongan pindah ke ruang layak, dan pengecekan menyeluruh di ruang ganti lain mendapat apresiasi ofisial tamu. Satu jam kemudian, panggilan mendesak masuk dari Pak Hendra di gerbang akses selatan.&lt;/p&gt;
     &lt;&lt;case 2&gt;&gt;
-      &lt;p&gt;Pagar darurat cepat digeser dan pemindahan ke ruang ganti cadangan yang kering membuat rombongan kontingen tamu segera bersiap dengan nyaman. Satu jam kemudian, panggilan radio mendesak masuk dari Pak Hendra di gerbang akses selatan.&lt;/p&gt;
+      &lt;p&gt;Pagar darurat cepat digeser dan pemindahan ke ruang ganti cadangan membuat rombongan kontingen tamu segera bersiap dengan nyaman. Satu jam kemudian, panggilan mendesak masuk dari Pak Hendra di gerbang akses selatan.&lt;/p&gt;
     &lt;&lt;case 1&gt;&gt;
-      &lt;p&gt;Permohonan maaf tersampaikan sopan dan daftar kerusakan ruang ganti langsung masuk ke antrean kerja teknisi hari itu. Satu jam kemudian, Pak Hendra memanggil Anda lewat radio dari gerbang akses selatan.&lt;/p&gt;
+      &lt;p&gt;Permohonan maaf tersampaikan sopan dan daftar kerusakan ruang ganti langsung masuk ke antrean kerja teknisi hari itu. Satu jam kemudian, Pak Hendra memanggil Anda dari gerbang akses selatan.&lt;/p&gt;
     &lt;&lt;default&gt;&gt;
-      &lt;p&gt;Kru lapangan dapat tetap berfokus menata karpet panggung pembukaan tanpa pemindahan tugas mendadak pagi itu. Satu jam kemudian, panggilan mendesak masuk dari Pak Hendra lewat radio di gerbang selatan.&lt;/p&gt;
+      &lt;p&gt;Kru lapangan dapat tetap berfokus menata karpet panggung pembukaan tanpa pemindahan tugas mendadak pagi itu. Satu jam kemudian, panggilan mendesak masuk dari Pak Hendra di gerbang selatan.&lt;/p&gt;
   &lt;&lt;/switch&gt;&gt;
-  &lt;p&gt;Pukul setengah sembilan pagi di gerbang akses selatan, dua jam menjelang pembukaan, genangan setinggi mata kaki masih menutup jalur masuk ambulans akibat saluran kota meluap. Di balik pagar luar, satu unit ambulans sudah menunggu. Dua pompa merah kecil milik stadion tidak cukup cepat menyedot air, sedangkan sewa pompa berkapasitas besar dari vendor luar kota menelan biaya dua kali lipat dari sisa dana darurat. Pak Hendra mengecek permukaan air lalu menggeleng, &quot;&lt;&lt;print $char_call&gt;&gt;, kalau air tidak surut, regu medis tidak bisa masuk.&quot;&lt;/p&gt;
+
+  &lt;p&gt;Pukul setengah sembilan pagi di gerbang akses selatan, dua jam menjelang pembukaan, genangan setinggi mata kaki menutup jalur masuk ambulans akibat saluran kota meluap seusai hujan deras dini hari. Di balik pagar luar, satu unit ambulans sudah menunggu. Dua pompa merah kecil milik stadion tidak cukup cepat menyedot air, sedangkan sewa pompa berkapasitas besar dari vendor luar kota menelan biaya dua kali lipat dari sisa dana darurat. Pak Hendra mengecek permukaan air lalu menggeleng, &quot;&lt;&lt;print $char_call&gt;&gt;, kalau air tidak surut, regu medis tidak bisa masuk.&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Solusi mana yang Anda pilih agar jalur ambulans kering sebelum acara dimulai?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -2194,7 +2591,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Memindahkan parkir ambulans ke bahu jalan luar gerbang agar kru tidak perlu menguras genangan lagi.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2211,8 +2608,8 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="25" name="N01_21" tags="" position="525,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_21.webp&quot; alt=&quot;Ilustrasi N01_21&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Sabtu, 7 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_21.webp&quot; alt=&quot;Ilustrasi N01_21&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Sabtu, 26 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s18&quot;] &gt;= 2&gt;&gt;
@@ -2222,6 +2619,7 @@ $(document).on(":passageend", function () {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Ambulans langsung bersiaga di bahu jalan luar gerbang sehingga seluruh kru dapat kembali mengawal persiapan panggung pembukaan tepat waktu. Memasuki hari kedua pertandingan pada Sabtu siang, halaman depan gedung olahraga mulai dipenuhi kerumunan.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;p&gt;Pukul sebelas siang di pintu masuk tribun utara GOR, suasana memanas menjelang final bola voli beregu. Secara mengejutkan, tim voli tuan rumah lolos ke partai puncak seusai menyingkirkan juara bertahan kemarin malam, membuat antusiasme warga membludak. Seluruh dua ribu kursi tribun sudah terisi penuh. Di luar pintu kaca, sekitar dua ratus penonton bertiket susulan masih berdesakan. Promotor tiket mendatangi Anda bersama perwakilan sponsor dan mendesak pintu dibuka agar mereka menonton sambil berdiri di tangga darurat. &quot;&lt;&lt;print $char_call&gt;&gt;, kalau mereka dipulangkan, sponsor marah dan target tiket meleset,&quot; desaknya.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Keputusan apa yang Anda ambil atas desakan promotor tiket menjelang pertandingan final itu?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
@@ -2233,7 +2631,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Mengizinkan penonton masuk berdiri di tepi tangga selama pertandingan final demi menjaga pemasukan acara.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2250,8 +2648,8 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="26" name="N01_22" tags="" position="650,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_22.webp&quot; alt=&quot;Ilustrasi N01_22&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Sabtu, 7 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_22.webp&quot; alt=&quot;Ilustrasi N01_22&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Sabtu, 26 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s19&quot;] &gt;= 2&gt;&gt;
@@ -2261,17 +2659,18 @@ $(document).on(":passageend", function () {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Seluruh penonton bertiket susulan dapat masuk menonton final dan promotor langsung melunak di lobi saat tim tuan rumah memastikan kemenangan. Saat jeda siang pukul satu, riuh perayaan masih menggema di mulut lorong pemain.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Di mulut lorong pemain yang teduh, papan kapur, tumpukan rompi warna, bendera saku, dan radio genggam tersusun di atas meja lipat besi. Deru pengeras suara dan tepuk tangan tribun seusai kemenangan voli membuat pesan lisan antarpetugas kerap tenggelam, padahal semifinal atletik segera dimulai. Sambil menyeka peluh, Bima dan Nadia meminta Anda memilih sarana komunikasi cepat bagi seluruh regu selama sisa kejuaraan.&lt;/p&gt;
+
+  &lt;p&gt;Di mulut lorong pemain yang teduh, papan kapur, tumpukan rompi warna, bendera saku, dan &lt;em&gt;handy talky&lt;/em&gt; (HT) tersusun di atas meja lipat besi. Deru pengeras suara dan tepuk tangan tribun seusai kemenangan voli membuat pesan lisan antarpetugas kerap tenggelam, padahal semifinal atletik segera dimulai. Sambil menyeka peluh, Bima dan Nadia meminta Anda memilih sarana komunikasi cepat bagi seluruh regu selama sisa kejuaraan.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Sarana koordinasi cepat mana yang Anda tetapkan untuk seluruh regu selama sisa kejuaraan?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Memasang papan kapur besar di mulut lorong pemain untuk menulis pembaruan jadwal tiap setengah jam.&quot;, val: 1 },
+  { text: &quot;Memasang papan tulis besar menggunakan kapur di lorong pemain untuk menulis pembaruan jadwal tiap setengah jam.&quot;, val: 1 },
   { text: &quot;Membagikan rompi berwarna berbeda dan bendera saku kecil sebagai penanda darurat antarpetugas di lapangan.&quot;, val: 2 },
-  { text: &quot;Menetapkan sandi singkat saluran radio per zona yang dibacakan ulang setiap pergantian sesi pertandingan.&quot;, val: 3 }
+  { text: &quot;Menetapkan sandi singkat saluran &lt;em&gt;handy talky&lt;/em&gt; per zona yang dibacakan ulang setiap pergantian sesi pertandingan.&quot;, val: 3 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2284,8 +2683,8 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="27" name="N01_23" tags="" position="775,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_23.webp&quot; alt=&quot;Ilustrasi N01_23&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Sabtu, 7 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_23.webp&quot; alt=&quot;Ilustrasi N01_23&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Sabtu, 26 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;f03&quot;] is 1&gt;&gt;
@@ -2293,9 +2692,10 @@ $(document).on(":passageend", function () {
   &lt;&lt;elseif $items[&quot;f03&quot;] is 2&gt;&gt;
     &lt;p&gt;Pukul setengah tiga sore, dua petugas berompi melambaikan bendera saku kuning dari sudut lapangan, memanggil Anda segera ke pintu masuk atlet sektor timur.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Pukul setengah tiga sore, sandi darurat pada saluran radio sektor timur berbunyi tajam, meminta kehadiran Anda segera di pintu masuk atlet.&lt;/p&gt;
+    &lt;p&gt;Pukul setengah tiga sore, sandi darurat pada saluran &lt;em&gt;handy talky&lt;/em&gt; sektor timur berbunyi tajam, meminta kehadiran Anda segera di pintu masuk atlet.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Di pintu masuk atlet sektor timur, lintasan atletik sedang padat menjelang semifinal lari pelajar. Seorang pelari tamu mengalami kram berat di tikungan akhir, tetapi dua petugas medis yang membawa tandu lipat tertahan tiga menit karena jalur keluar tertutup antrean penonton yang bersandar di pagar pembatas sambil menunggu foto bersama kontingen. Di depan para ofisial lomba, koordinator medis dan kepala keamanan lapangan saling menyalahkan soal kelalaian menjaga batas steril. Kepala keamanan menoleh ke arah Anda. &quot;&lt;&lt;print $char_call&gt;&gt;, jalur itu seharusnya sudah disterilkan panitia sejak pagi!&quot; serunya.&lt;/p&gt;
+
+  &lt;p&gt;Di pintu masuk atlet sektor timur gelanggang, lintasan atletik sedang padat menjelang babak semifinal cabang lari pelajar. Seorang pelari dari tim tamu mengalami kram berat di tikungan akhir, tetapi dua petugas medis yang membawa tandu lipat tertahan tiga menit karena jalur keluar tertutup antrean penonton yang bersandar di pagar pembatas sambil menunggu foto bersama kontingen. Di depan para ofisial lomba, koordinator medis dan kepala keamanan lapangan saling menyalahkan soal kelalaian menjaga batas steril. Kepala keamanan menoleh ke arah Anda. &quot;&lt;&lt;print $char_call&gt;&gt;, jalur itu seharusnya sudah disterilkan panitia sejak pagi!&quot; serunya.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda menangani benturan antara kru medis dan petugas keamanan tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -2306,7 +2706,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Melaporkan kelalaian petugas keamanan langsung kepada Bu Ratna agar segera diganti sebelum laga final.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2323,8 +2723,8 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="28" name="N01_24" tags="" position="900,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_24.webp&quot; alt=&quot;Ilustrasi N01_24&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Sabtu, 7 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_24.webp&quot; alt=&quot;Ilustrasi N01_24&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Sabtu, 26 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s20&quot;] &gt;= 2&gt;&gt;
@@ -2334,18 +2734,19 @@ $(document).on(":passageend", function () {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Pengawas panitia langsung turun mengganti posisi penjaga pagar sehingga jalur tandu terbuka cepat sebelum babak berikutnya dimulai. Satu jam kemudian, hujan deras tiba-tiba mengguyur seluruh area lintasan luar.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Pukul empat sore di selasar bawah tribun utama, hujan miring membasahi lintasan karet yang mendadak kosong. Dua nomor lomba, lompat jauh dan penyisihan estafet 4x100 meter tempat regu binaan Pak Darman sedang unggul catatan waktu, terpaksa dihentikan. Ratusan atlet pelajar beserta orang tua mereka berdesakan di bawah atap selasar sempit tanpa kejelasan apakah lomba dilanjutkan sore ini atau digeser besok pagi. Pak Darman menghampiri Anda dengan jaket basah kuyup sambil menunjuk pengeras suara tiang yang bisu. &quot;&lt;&lt;print $char_call&gt;&gt;, anak-anak mulai kedinginan dan belum ada kabar pasti dari panitia,&quot; keluhnya.&lt;/p&gt;
+
+  &lt;p&gt;Pukul empat sore di selasar bawah tribun utama, hujan miring membasahi lintasan karet yang mendadak kosong. Dua nomor lomba, lompat jauh dan penyisihan estafet 4x100 meter tempat regu binaan Pak Darman sedang unggul secara catatan waktu, terpaksa dihentikan. Ratusan atlet pelajar beserta orang tua mereka berdesakan di bawah atap selasar sempit tanpa kejelasan apakah lomba dilanjutkan sore ini atau digeser besok pagi. Pak Darman menghampiri Anda dengan jaket basah kuyup sambil menunjuk pengeras suara tiang yang bisu. &quot;&lt;&lt;print $char_call&gt;&gt;, anak-anak mulai kedinginan dan belum ada kabar pasti dari panitia,&quot; keluhnya.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda menanggapi keluhan Pak Darman serta para orang tua atlet di selasar?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Menyediakan ruang berteduh di tribun dengan pengumuman status jadwal berkala tiap setengah jam.&quot;, score: 3 },
+  { text: &quot;Membuka ruang tribun kering sambil memastikan jam tunda dan alur kabar rutin ke panitia.&quot;, score: 3 },
   { text: &quot;Mendatangi panitia lomba segera untuk mengonfirmasi jam tunda lalu mengumumkannya langsung ke rombongan atlet.&quot;, score: 2 },
   { text: &quot;Menenangkan para orang tua secara sopan sambil menunggu keputusan resmi dari meja juri lomba.&quot;, score: 1 },
-  { text: &quot;Menjelaskan bahwa keputusan tunda menjadi wewenang penuh panitia cabang sehingga pengelola tidak bisa berkomentar.&quot;, score: 0 }
+  { text: &quot;Menjelaskan bahwa keputusan tunda menjadi wewenang panitia cabang sehingga pengelola tidak dapat berkomentar.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2362,13 +2763,13 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="29" name="N01_25" tags="" position="1025,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_25.webp&quot; alt=&quot;Ilustrasi N01_25&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Minggu, 8 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_25.webp&quot; alt=&quot;Ilustrasi N01_25&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Minggu, 27 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;switch $items[&quot;s21&quot;]&gt;&gt;
     &lt;&lt;case 3&gt;&gt;
-      &lt;p&gt;Para atlet pelajar bisa menghangatkan badan di ruang tribun kering, sementara pengumuman rutin tiap setengah jam membuat orang tua tenang hingga penggeseran final ke Minggu pagi diumumkan. Keesokan paginya pukul sembilan, insiden mendadak terjadi di tepi lintasan utama.&lt;/p&gt;
+      &lt;p&gt;Para atlet pelajar bisa menghangatkan badan di ruang tribun kering, sementara kabar tunda dari panitia membuat orang tua tenang bersiap untuk Minggu pagi. Keesokan paginya pukul sembilan, insiden mendadak terjadi di tepi lintasan utama.&lt;/p&gt;
     &lt;&lt;case 2&gt;&gt;
       &lt;p&gt;Kepastian jadwal tunda yang langsung Anda konfirmasi ke panitia dan sampaikan ke rombongan membuat atlet serta orang tua segera pulang bersiap untuk Minggu pagi. Keesokan paginya pukul sembilan, insiden mendadak terjadi di tepi lintasan utama.&lt;/p&gt;
     &lt;&lt;case 1&gt;&gt;
@@ -2376,18 +2777,19 @@ $(document).on(":passageend", function () {
     &lt;&lt;default&gt;&gt;
       &lt;p&gt;Seluruh ruang tribun dalam tetap kering dan kru lapangan tidak perlu membuka area pengamanan tambahan sepanjang hujan deras. Keesokan paginya pukul sembilan, insiden mendadak terjadi di tepi lintasan utama.&lt;/p&gt;
   &lt;&lt;/switch&gt;&gt;
-  &lt;p&gt;Minggu pagi hari terakhir kejuaraan, cuaca cerah menyambut rangkaian babak final atletik di tepi lintasan utama. Di sela persiapan lomba, papan skor digital portabel tiba-tiba roboh tersenggol kabel kru kamera siaran dan nyaris menimpa seorang ofisial. Tidak ada korban luka, tetapi kaki besinya bengkok dan layar tergores. Koordinator acara dari panitia langsung merapat ke samping Anda sambil melirik papan catatan di tangan Anda. &quot;&lt;&lt;print $char_call&gt;&gt;, untung tidak ada yang terluka. Tolong jangan masukkan ke laporan keselamatan resmi supaya evaluasi dinas tetap mulus,&quot; bisiknya pelan.&lt;/p&gt;
+
+  &lt;p&gt;Minggu pagi, hari terakhir kejuaraan, cuaca cerah menyambut rangkaian babak final atletik di tepi lintasan utama. Di sela persiapan lomba, papan skor digital portabel tiba-tiba roboh tersenggol kabel kru kamera siaran dan nyaris menimpa seorang ofisial. Tidak ada korban luka, tetapi kaki besinya bengkok dan layar tergores. Koordinator acara dari panitia langsung merapat ke samping Anda sambil melirik papan catatan di tangan Anda. &quot;&lt;&lt;print $char_call&gt;&gt;, untung tidak ada yang terluka. Tolong ya jangan masukkan ini ke laporan keselamatan resmi supaya evaluasi dinas tetap mulus,&quot; bisiknya pelan.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana sikap Anda terhadap permintaan koordinator acara mengenai laporan insiden papan skor itu?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Melaporkan insiden secara utuh disertai kewajiban pemberat kaki papan dan batas jarak kru kamera.&quot;, score: 3 },
+  { text: &quot;Melaporkan insiden secara utuh disertai saran pemberat kaki papan dan batas jarak kru kamera.&quot;, score: 3 },
   { text: &quot;Menyertakan kejadian tersebut dalam laporan keselamatan resmi sambil menjelaskan dampaknya kepada koordinator acara panitia.&quot;, score: 2 },
   { text: &quot;Mengisi formulir kejadian harian sesuai aturan pelaporan keselamatan gedung yang berlaku selama masa sewa.&quot;, score: 1 },
-  { text: &quot;Mencatat kejadian di buku internal posko saja agar nilai keselamatan kejuaraan daerah tidak turun.&quot;, score: 0 }
+  { text: &quot;Mencatat kejadian dan rencana perbaikan di buku internal posko agar nilai keselamatan daerah aman.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2404,36 +2806,38 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="30" name="N01_26" tags="" position="1150,275" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_26.webp&quot; alt=&quot;Ilustrasi N01_26&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Minggu, 8 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_26.webp&quot; alt=&quot;Ilustrasi N01_26&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Minggu, 27 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s22&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Laporan keselamatan diterima terbuka oleh pengawas dinas dan dudukan papan skor langsung diperkuat sebelum final estafet, yang sore itu akhirnya dimenangkan kuartet pelajar Pak Darman di bawah sorak tribun. Pukul lima sore, seluruh pertandingan resmi berakhir.&lt;/p&gt;
+    &lt;p&gt;Laporan keselamatan diterima terbuka oleh pengawas dinas dan dudukan papan skor langsung diperkuat sebelum final estafet, yang sore itu akhirnya dimenangkan kuartet pelajar Pak Darman di bawah sorak tribun pendukung. Pukul lima sore, seluruh pertandingan resmi berakhir.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s22&quot;] is 1&gt;&gt;
     &lt;p&gt;Formulir kejadian harian tercatat sesuai prosedur gedung, dan sisa laga final berjalan lancar hingga kuartet pelajar Pak Darman merebut emas estafet sore itu. Pukul lima sore, seluruh rangkaian pertandingan resmi ditutup.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Berkas evaluasi panitia langsung ditandatangani tanpa catatan insiden sehingga penutupan acara berjalan ringkas, diiringi sorak kemenangan emas estafet kuartet pelajar Pak Darman. Pukul lima sore, seluruh pertandingan cabang resmi ditutup.&lt;/p&gt;
+    &lt;p&gt;Berkas evaluasi panitia langsung ditandatangani tanpa catatan insiden sehingga penutupan acara berjalan ringkas, diiringi sorak kemenangan dari pendukung berkat emas estafet kuartet pelajar Pak Darman. Pukul lima sore, seluruh pertandingan cabang resmi ditutup.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;&lt;if $items[&quot;f02&quot;] is 1&gt;&gt;
     &lt;p&gt;Sebelum merapikan kas di loket, Nadia sempat bertanya apakah malam ini kru logistik perlu dibelikan lagi nasi bungkus warung tenda gerbang utama seperti saat lembur pemasangan kursi lalu.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;f02&quot;] is 2&gt;&gt;
     &lt;p&gt;Sebelum merapikan kas di loket, Nadia sempat bertanya apakah malam ini kru logistik perlu dibelikan lagi bubur kacang hijau dan jahe hangat seperti saat lembur pemasangan kursi lalu.&lt;/p&gt;
-  &lt;&lt;else&gt;&gt;
+  &lt;&lt;elseif $items[&quot;f02&quot;] is 3&gt;&gt;
     &lt;p&gt;Sebelum merapikan kas di loket, Nadia sempat bertanya apakah dapur posko perlu disiapkan lagi untuk memasak mi goreng wajan besar seperti saat lembur pemasangan kursi lalu.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;p&gt;Pukul lima lewat seperempat sore, sorak upacara penutupan baru saja mereda di dalam aula GOR yang mulai sepi. Sesuai jadwal vendor, lantai aula harus kosong pukul delapan malam untuk pembongkaran panggung. Regu logistik Bima yang sudah bekerja sejak subuh masih berhadapan dengan tumpukan tinggi matras biru, gulungan jaring, dan papan pembatas. Melalui pintu kaca lebar di depan, terlihat empat petugas loket Nadia sudah menggendong tas ransel karena jam tugas mereka selesai. Bima duduk sebentar di tepi tumpukan matras lalu menghela napas panjang tanpa berkata apa-apa.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Tindakan mana yang Anda ambil melihat kelelahan regu Bima dan selesainya tugas kru loket?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Mengundang kru loket membantu tugas ringan Bima dengan pengakuan terbuka serta penggantian jam istirahat.&quot;, score: 3 },
+  { text: &quot;Mengajak kru loket membantu tugas ringan Bima dengan ganti jam istirahat dan apresiasi di tim.&quot;, score: 3 },
   { text: &quot;Berdiskusi dengan Nadia menanyakan kesediaan staf loket membantu melipat jaring sebelum mereka pulang.&quot;, score: 2 },
   { text: &quot;Mempersilakan kru loket pulang sesuai jadwal kerja dan mengecek daftar barang tersisa bersama Bima.&quot;, score: 1 },
   { text: &quot;Menjaga batas tugas dengan memulangkan kru loket supaya regu Bima menyelesaikan porsi bongkaran sendiri.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2450,8 +2854,8 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="31" name="N01_27" tags="" position="25,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_3&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_27.webp&quot; alt=&quot;Ilustrasi N01_27&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Senin, 9 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_27.webp&quot; alt=&quot;Ilustrasi N01_27&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Pekan Puncak Kejuaraan · Senin, 28 September&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s23&quot;] &gt;= 2&gt;&gt;
@@ -2459,6 +2863,7 @@ $(document).on(":passageend", function () {
   &lt;&lt;else&gt;&gt;
     &lt;p&gt;Kru loket pulang tepat waktu tanpa tambahan catatan lembur pada laporan keuangan pekan itu, sementara regu Bima menuntaskan bongkaran aula sebelum larut. Senin pukul sembilan pagi, Bu Ratna hadir di posko untuk rapat evaluasi.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;p&gt;Di atas meja kayu posko yang terang oleh cahaya pagi, Bu Ratna membentangkan denah gerbang utama dengan coretan panah pensil merah di titik antrean. Ia mengapresiasi suksesnya kejuaraan, termasuk gelar juara voli dan emas estafet tuan rumah yang ramai diberitakan koran lokal pagi ini. Meski begitu, laporan sponsor menyoroti satu kendala selama tiga hari berturut-turut: antrean masuk dan pengecekan tas di gerbang utama selalu macet hingga empat puluh menit di jam puncak. &quot;&lt;&lt;print $char_call&gt;&gt;, sponsor ragu memperpanjang dukungan tahun depan kalau alur gerbang tetap lambat tanpa menambah biaya tenaga pengamanan,&quot; tegas Bu Ratna.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Pendekatan mana yang Anda tawarkan untuk membenahi kemacetan gerbang pada agenda besar mendatang?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
@@ -2470,7 +2875,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Melonggarkan pemeriksaan tas pada jam puncak pertandingan agar antrean di gerbang cepat bergerak maju.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2487,32 +2892,38 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="32" name="N01_28" tags="" position="150,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_4&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_28.webp&quot; alt=&quot;Ilustrasi N01_28&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Senin, 23 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_28.webp&quot; alt=&quot;Ilustrasi N01_28&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Kamis, 1 Oktober&lt;/div&gt;
+
+&lt;div class=&quot;chapter-divider&quot;&gt;
+  &lt;div class=&quot;chapter-divider-title&quot;&gt;MENATA LANGKAH MANDIRI&lt;/div&gt;
+  &lt;p class=&quot;chapter-divider-note&quot;&gt;Pekan kejuaraan resmi berakhir; kini fokus bergeser pada kemandirian operasional dan keberlanjutan arena menjelang serah terima.&lt;/p&gt;
+&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;switch $items[&quot;s24&quot;]&gt;&gt;
     &lt;&lt;case 3&gt;&gt;
-      &lt;p&gt;Skema pemisahan jalur tanpa tas dan uji tata meja periksa disambut antusias oleh Bu Ratna serta perwakilan sponsor sebagai acuan agenda besar tahun depan. Dua pekan setelah panggung dibongkar, suasana pagi di kompleks kembali lengang.&lt;/p&gt;
+      &lt;p&gt;Skema pemisahan jalur tanpa tas dan uji tata meja periksa disambut antusias oleh Bu Ratna serta perwakilan sponsor sebagai acuan agenda besar tahun depan. Tiga hari setelah panggung dibongkar, suasana pagi di kompleks kembali lengang.&lt;/p&gt;
     &lt;&lt;case 2&gt;&gt;
-      &lt;p&gt;Usulan membuka pintu stadion satu jam lebih awal langsung dicatat Bu Ratna dan sponsor sebagai langkah praktis mengurai kepadatan puncak tahun depan. Dua pekan setelah panggung dibongkar, suasana pagi di kompleks kembali lengang.&lt;/p&gt;
+      &lt;p&gt;Usulan membuka pintu stadion satu jam lebih awal langsung dicatat Bu Ratna dan sponsor sebagai langkah praktis mengurai kepadatan puncak tahun depan. Tiga hari setelah panggung dibongkar, suasana pagi di kompleks kembali lengang.&lt;/p&gt;
     &lt;&lt;case 1&gt;&gt;
-      &lt;p&gt;Rincian penambahan personel pemeriksa tas masuk ke draf anggaran acara tahun depan sesuai rasio pengunjung yang dicatat panitia. Dua pekan setelah panggung dibongkar, suasana pagi di kompleks kembali lengang.&lt;/p&gt;
+      &lt;p&gt;Rincian penambahan personel pemeriksa tas masuk ke draf anggaran acara tahun depan sesuai rasio pengunjung yang dicatat panitia. Tiga hari setelah panggung dibongkar, suasana pagi di kompleks kembali lengang.&lt;/p&gt;
     &lt;&lt;default&gt;&gt;
-      &lt;p&gt;Rapat evaluasi bersama Bu Ratna berakhir ringkas tanpa perubahan tata ruang gerbang utama yang menyita anggaran operasional. Dua pekan setelah panggung dibongkar, suasana pagi di kompleks kembali lengang.&lt;/p&gt;
+      &lt;p&gt;Rapat evaluasi bersama Bu Ratna berakhir ringkas tanpa perubahan tata ruang gerbang utama yang menyita anggaran operasional. Tiga hari setelah panggung dibongkar, suasana pagi di kompleks kembali lengang.&lt;/p&gt;
   &lt;&lt;/switch&gt;&gt;
-  &lt;p&gt;Pukul sembilan pagi di ruang posko, jendela tinggi menghadap ke lapangan hijau dan tribun yang sepi. Papan catatan loket menunjukkan arena hanya terisi penuh saat akhir pekan, padahal nama Gelanggang Lama sedang naik daun di kalangan sekolah dan kantor lokal sejak kemenangan tuan rumah di kejuaraan lalu. Hari kerja dari pagi hingga sore nyaris kosong. Direksi PT Cakra Arena mengirim surat evaluasi agar unit mulai menutup biaya perawatan rutin dari pemasukan harian. Nadia menatap grafik okupansi di layar laptopnya lalu bertanya, &quot;&lt;&lt;print $char_call&gt;&gt;, arah pemanfaatan hari kerja seperti apa yang kita ajukan ke pusat?&quot;&lt;/p&gt;
+
+  &lt;p&gt;Pukul sembilan pagi di ruang posko, dari jendela tinggi terlihat lapangan hijau dan tribun yang sepi. Papan catatan loket menunjukkan arena hanya terisi penuh saat akhir pekan, padahal nama Gelanggang Lama sedang naik daun di kalangan sekolah dan kantor lokal sejak kemenangan tuan rumah di kejuaraan lalu. Hari kerja dari pagi hingga sore nyaris kosong. Direksi PT Cakra Arena mengirim surat evaluasi agar unit mulai menutup biaya perawatan rutin dari pemasukan harian. Nadia menatap grafik okupansi di layar laptopnya lalu bertanya, &quot;&lt;&lt;print $char_call&gt;&gt;, arah pemanfaatan hari kerja seperti apa yang kita ajukan ke pusat?&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Strategi mana yang Anda pilih untuk menjaga pemasukan Gelanggang Lama di hari kerja?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Menyusun aliansi sewa berkala sekolah dan kantor berdasarkan kajian permintaan olahraga hari kerja.&quot;, score: 3 },
+  { text: &quot;Menjajaki kerja sama sewa rutin dengan sekolah dan kantor sekitar sesuai jam olahraga mereka.&quot;, score: 3 },
   { text: &quot;Menyesuaikan potongan tarif siang bagi klub lama yang sudah terdaftar di buku loket.&quot;, score: 2 },
   { text: &quot;Merangkum angka kekosongan lapangan hari kerja dalam laporan bulanan sebagai bahan pertimbangan direksi.&quot;, score: 1 },
   { text: &quot;Mempertahankan pola sewa akhir pekan saja karena pengenalan layanan baru menambah biaya operasional.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2529,36 +2940,38 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="33" name="N01_29" tags="" position="275,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_4&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_29.webp&quot; alt=&quot;Ilustrasi N01_29&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Senin, 30 November&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_29.webp&quot; alt=&quot;Ilustrasi N01_29&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Senin, 5 Oktober&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s25&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Usulan pemanfaatan hari kerja disetujui direksi dan mulai mendatangkan permintaan sewa rutin di luar akhir pekan. Sepekan berselang, memasuki masa akhir penugasan, ponsel Anda mulai berdering sejak pukul tujuh pagi.&lt;/p&gt;
+    &lt;p&gt;Usulan pemanfaatan hari kerja disetujui direksi dan mulai mendatangkan permintaan sewa rutin di luar akhir pekan. Empat hari berselang, memasuki masa akhir penugasan, ponsel Anda mulai berdering sejak pukul tujuh pagi.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s25&quot;] is 1&gt;&gt;
-    &lt;p&gt;Laporan bulanan kekosongan hari kerja tersimpan rapi di meja direksi sebagai bahan rapat evaluasi akhir tahun. Sepekan berselang, memasuki masa akhir penugasan, ponsel Anda mulai berdering sejak pukul tujuh pagi.&lt;/p&gt;
+    &lt;p&gt;Laporan bulanan kekosongan hari kerja tersimpan rapi di meja direksi sebagai bahan rapat evaluasi akhir bulan. Empat hari berselang, memasuki masa akhir penugasan, ponsel Anda mulai berdering sejak pukul tujuh pagi.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Ritme pelayanan di loket tetap ringkas mengikuti jadwal akhir pekan tanpa tambahan beban promosi baru sepanjang pekan lalu. Sepekan berselang, memasuki masa akhir penugasan, ponsel Anda berdering sejak pukul tujuh pagi.&lt;/p&gt;
+    &lt;p&gt;Ritme pelayanan di loket tetap ringkas mengikuti jadwal akhir pekan tanpa tambahan beban promosi baru. Empat hari berselang, memasuki masa akhir penugasan, ponsel Anda mulai berdering sejak pukul tujuh pagi.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;&lt;if $items[&quot;f03&quot;] is 1&gt;&gt;
     &lt;p&gt;Di ujung koridor ruang piket, papan kapur bekas lorong pemain kini menempel rapi memuat daftar giliran kru, dan di sampingnya Bima menunggu panggilan telepon Anda tersambung.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;f03&quot;] is 2&gt;&gt;
     &lt;p&gt;Di ujung koridor ruang piket, Bima baru saja merapikan tumpukan rompi warna dan bendera saku sisa kejuaraan ke lemari sebelum kembali menghubungi ponsel Anda.&lt;/p&gt;
-  &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Di ujung koridor ruang piket, pesawat radio darurat kejuaraan sudah lama disimpan di rak pengisi daya, namun Bima tetap memilih menelepon ponsel Anda pagi ini.&lt;/p&gt;
+  &lt;&lt;elseif $items[&quot;f03&quot;] is 3&gt;&gt;
+    &lt;p&gt;Di ujung koridor ruang piket, &lt;em&gt;handy talky&lt;/em&gt; darurat kejuaraan sudah lama disimpan di rak pengisi daya, namun Bima tetap memilih menelepon ponsel Anda pagi ini.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Sinar pagi jatuh di koridor ruang piket ketika Anda mengangkat panggilan tersebut. Masa penugasan Anda di Gelanggang Lama tinggal dua pekan lagi sebelum ditarik kembali ke kantor pusat. Meski begitu, untuk perkara rutin seperti menukar jadwal libur dua pekerja, memesan sekotak bola lampu pengganti yang sedang dipegangnya, atau mengizinkan penggeseran latihan selama satu jam, Bima dan para pengawas lapangan masih terus meminta persetujuan Anda. Suara Bima terdengar ragu di ujung telepon, &quot;&lt;&lt;print $char_call&gt;&gt;, saya takut salah langkah kalau memutus sendiri.&quot;&lt;/p&gt;
+
+  &lt;p&gt;Sinar pagi jatuh di koridor ruang piket ketika Anda mengangkat panggilan tersebut. Masa penugasan Anda di Gelanggang Lama tinggal sepekan lagi sebelum ditarik kembali ke kantor pusat. Meski begitu, untuk perkara rutin seperti menukar jadwal libur dua pekerja, memesan sekotak bola lampu pengganti yang sedang dipegangnya, atau mengizinkan penggeseran latihan selama satu jam, Bima dan para pengawas lapangan masih terus meminta persetujuan Anda. Suara Bima terdengar ragu di ujung telepon, &quot;&lt;&lt;print $char_call&gt;&gt;, saya takut salah langkah kalau memutus sendiri.&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda membangun kemandirian para pengawas regu menjelang akhir masa penugasan?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Menyusun batas wewenang harian agar pengawas berlatih memutus perkara rutin secara mandiri bertahap.&quot;, score: 3 },
+  { text: &quot;Menetapkan batas wewenang harian agar pengawas praktik memutus perkara rutin lalu mengevaluasinya tiap sore.&quot;, score: 3 },
   { text: &quot;Membahas kriteria masalah rutin bersama para pengawas supaya mereka lebih percaya diri mengambil keputusan.&quot;, score: 2 },
   { text: &quot;Menerbitkan daftar prosedur pengajuan izin tertulis agar setiap keputusan harian tetap tercatat rapi.&quot;, score: 1 },
   { text: &quot;Meminta pengawas tetap menelepon setiap hari supaya tidak muncul kesalahan menjelang masa serah terima.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2575,29 +2988,30 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="34" name="N01_30" tags="" position="400,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_4&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_30.webp&quot; alt=&quot;Ilustrasi N01_30&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Kamis, 3 Desember&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_30.webp&quot; alt=&quot;Ilustrasi N01_30&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Rabu, 7 Oktober&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s26&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Bima dan para pengawas lapangan mulai berani memutus tukar jadwal serta belanja perlengkapan kecil secara mandiri sepanjang awal pekan. Kamis pukul empat sore, Pak Darman mengetuk pintu ruang posko sambil membawa amplop cokelat.&lt;/p&gt;
+    &lt;p&gt;Bima dan para pengawas lapangan mulai berani memutus tukar jadwal serta belanja perlengkapan kecil secara mandiri sepanjang awal pekan. Rabu pukul empat sore, Pak Darman mengetuk pintu ruang posko sambil membawa amplop cokelat.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s26&quot;] is 1&gt;&gt;
-    &lt;p&gt;Daftar prosedur pengajuan izin tertulis mulai diterapkan rapi sehingga setiap catatan harian regu terdokumentasi di ruang piket. Kamis pukul empat sore, Pak Darman datang ke ruang posko membawa sebuah amplop cokelat.&lt;/p&gt;
+    &lt;p&gt;Daftar prosedur pengajuan izin tertulis mulai diterapkan rapi sehingga setiap catatan harian regu terdokumentasi di ruang piket. Rabu pukul empat sore, Pak Darman datang ke ruang posko membawa sebuah amplop cokelat.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Seluruh keputusan lapangan tetap terpantau lewat laporan telepon harian sehingga tidak ada kekeliruan teknis selama tiga hari terakhir. Kamis pukul empat sore, Pak Darman datang ke posko membawa amplop cokelat.&lt;/p&gt;
+    &lt;p&gt;Seluruh keputusan lapangan tetap terpantau lewat laporan telepon harian sehingga tidak ada kekeliruan teknis selama dua hari terakhir. Rabu pukul empat sore, Pak Darman datang ke posko membawa amplop cokelat.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
-  &lt;p&gt;Cahaya sore menembus jendela ruang posko, memperlihatkan para pelari pelajar yang sedang pemanasan di lintasan karet. Di meja kerja Anda, Pak Darman meletakkan amplop surat pengunduran jadwal. Walau baru merayakan emas estafet bulan lalu, tiga klub pelajar berencana pindah permanen ke gelanggang swasta di timur kota. Selama dua bulan terakhir, jadwal latihan mereka empat kali tergeser mendadak oleh penyewa komersial kiriman kantor pusat. Di tempat baru tarifnya lebih mahal, tetapi jam latihan mereka diikat kontrak tetap. &quot;&lt;&lt;print $char_call&gt;&gt;, anak-anak butuh kepastian jadwal menjelang musim seleksi,&quot; ucap Pak Darman pelan.&lt;/p&gt;
+
+  &lt;p&gt;Cahaya sore menembus jendela ruang posko, memperlihatkan para pelari pelajar yang sedang pemanasan di lintasan karet. Di meja kerja Anda, Pak Darman meletakkan amplop surat pengunduran jadwal. Walau baru merayakan emas estafet pekan lalu, tiga klub pelajar berencana pindah permanen ke gelanggang swasta di timur kota. Selama sebulan terakhir, jadwal latihan mereka empat kali tergeser mendadak oleh penyewa komersial kiriman kantor pusat. Di tempat baru tarifnya lebih mahal, tetapi jam latihan mereka diikat kontrak tetap. &quot;&lt;&lt;print $char_call&gt;&gt;, anak-anak butuh kepastian jadwal menjelang musim seleksi,&quot; ucap Pak Darman pelan.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Langkah mana yang Anda ambil menghadapi rencana kepindahan klub pelajar tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Merancang kesepakatan blok jam lindung klub pelajar dan evaluasi kepuasan jadwal setiap akhir bulan.&quot;, score: 3 },
+  { text: &quot;Menyepakati jam latihan tetap klub pelajar yang tidak digeser acara komersial lalu mengeceknya berkala.&quot;, score: 3 },
   { text: &quot;Menemui para pelatih klub untuk menjaga sisa jadwal bulan ini tidak digeser acara lain.&quot;, score: 2 },
   { text: &quot;Menjelaskan ketentuan prioritas penyewa acara komersial secara sopan sambil menawarkan diskon jam sewa pengganti.&quot;, score: 1 },
   { text: &quot;Mempertahankan hak pengelola menggeser latihan rutin karena penyewa komersial memberi pendapatan jauh lebih besar.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2614,29 +3028,30 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="35" name="N01_31" tags="" position="525,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_4&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_31.webp&quot; alt=&quot;Ilustrasi N01_31&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Senin, 7 Desember&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_31.webp&quot; alt=&quot;Ilustrasi N01_31&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Jumat, 9 Oktober&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;if $items[&quot;s27&quot;] &gt;= 2&gt;&gt;
-    &lt;p&gt;Pak Darman menarik kembali amplop pengunduran jadwal sehingga tiga klub pelajar tetap berlatih di lintasan utama menjelang musim seleksi. Senin pukul setengah dua belas siang, dua tamu dari lembaga pendidikan lokal mengunjungi area bawah tribun timur.&lt;/p&gt;
+    &lt;p&gt;Pak Darman menarik kembali amplop pengunduran jadwal sehingga tiga klub pelajar tetap berlatih di lintasan utama menjelang musim seleksi. Jumat pukul setengah dua belas siang, dua tamu dari lembaga pendidikan lokal mengunjungi area bawah tribun timur.&lt;/p&gt;
   &lt;&lt;elseif $items[&quot;s27&quot;] is 1&gt;&gt;
-    &lt;p&gt;Pak Darman menerima penjelasan ketentuan prioritas beserta penawaran potongan jam sewa pengganti dengan tenang sebelum berpamitan dari posko. Senin pukul setengah dua belas siang, tamu dari sekolah kejuruan dan kampus lokal tiba di tribun timur.&lt;/p&gt;
+    &lt;p&gt;Pak Darman menerima penjelasan ketentuan prioritas beserta penawaran potongan jam sewa pengganti dengan tenang sebelum berpamitan dari posko. Jumat pukul setengah dua belas siang, tamu dari sekolah kejuruan dan kampus lokal tiba di tribun timur.&lt;/p&gt;
   &lt;&lt;else&gt;&gt;
-    &lt;p&gt;Slot utama akhir pekan tetap terbuka bagi penyewa komersial sehingga target pemasukan jangka pendek perusahaan bulan ini langsung terpenuhi. Senin pukul setengah dua belas siang, tamu dari kampus dan sekolah kejuruan datang ke tribun timur.&lt;/p&gt;
+    &lt;p&gt;Slot utama akhir pekan tetap terbuka bagi penyewa komersial sehingga target pemasukan jangka pendek perusahaan bulan ini langsung terpenuhi. Jumat pukul setengah dua belas siang, tamu dari kampus dan sekolah kejuruan datang ke tribun timur.&lt;/p&gt;
   &lt;&lt;/if&gt;&gt;
+
   &lt;p&gt;Di bawah tribun sisi timur yang diterangi matahari siang, dua ruangan beton lapang selama ini hanya menumpuk kursi lipat tua. Ramainya pemberitaan gelar juara tuan rumah menarik perhatian perwakilan SMK teknik lokal dan dosen fakultas ilmu keolahragaan untuk membuka kemitraan bersama. Siswa teknik magang akan membantu perawatan rutin listrik serta pompa, sementara mahasiswa olahraga membuka klinik pemulihan cedera bagi atlet dan warga pengunjung stadion. Pak Hendra memperhatikan denah ruangan sambil mengerutkan kening, ragu mengawasi peserta magang di tengah jadwal perawatan. &quot;&lt;&lt;print $char_call&gt;&gt;, apa kita siap menanggung risikonya?&quot; tanya Pak Hendra.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Keputusan apa yang Anda ambil atas tawaran kemitraan dari sekolah dan perguruan tinggi tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
 &lt;&lt;set _opts to [
-  { text: &quot;Membangun kemitraan bersama berbekal perjanjian batas tugas magang dan kajian risiko layanan klinik cedera.&quot;, score: 3 },
-  { text: &quot;Menjajaki uji coba klinik pemulihan cedera di satu ruang timur selama tiga bulan pertama.&quot;, score: 2 },
-  { text: &quot;Mengumpulkan rincian program magang dan klinik dari kedua lembaga untuk dilaporkan kepada pimpinan perusahaan.&quot;, score: 1 },
-  { text: &quot;Menyewakan ruang timur untuk kedai makanan saja agar staf tidak repot mengawasi peserta magang.&quot;, score: 0 }
+  { text: &quot;Merancang kerja sama bertahap bersama keduanya beserta batas tugas magang dan tanggung jawab klinik.&quot;, score: 3 },
+  { text: &quot;Memulai kerja sama dengan satu pihak dulu selama satu semester untuk mengukur beban pengawasan.&quot;, score: 2 },
+  { text: &quot;Mengumpulkan rincian program dan kebutuhan ruang kedua lembaga untuk diputuskan direksi di rapat bulanan.&quot;, score: 1 },
+  { text: &quot;Menunda kemitraan pendidikan dan menyewakan kedua ruang secara komersial demi pemasukan tetap tanpa pengawasan.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2653,21 +3068,22 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="36" name="N01_32" tags="" position="650,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_4&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_32.webp&quot; alt=&quot;Ilustrasi N01_32&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Rabu, 9 Desember&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_32.webp&quot; alt=&quot;Ilustrasi N01_32&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Sabtu, 10 Oktober&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;switch $items[&quot;s28&quot;]&gt;&gt;
     &lt;&lt;case 3&gt;&gt;
-      &lt;p&gt;Kemitraan bersama SMK dan kampus beserta kajian risikonya disambut hangat oleh Bu Ratna karena memperluas manfaat kompleks bagi warga. Rabu pukul sembilan pagi, tim teknologi kantor pusat datang ke loket utama membawa perangkat tablet baru.&lt;/p&gt;
+      &lt;p&gt;Kerja sama bertahap bersama SMK dan kampus disambut hangat oleh Bu Ratna karena memperluas manfaat kompleks bagi warga. Keesokan paginya pukul sembilan, tim teknologi kantor pusat datang ke loket utama membawa perangkat tablet baru.&lt;/p&gt;
     &lt;&lt;case 2&gt;&gt;
-      &lt;p&gt;Rencana uji coba klinik pemulihan cedera selama tiga bulan di satu ruang timur langsung disetujui sebagai langkah awal pemanfaatan ruang kosong. Rabu pukul sembilan pagi, tim teknologi kantor pusat datang ke loket utama membawa perangkat tablet baru.&lt;/p&gt;
+      &lt;p&gt;Rencana memulai kerja sama satu pihak selama satu semester langsung disetujui sebagai langkah awal yang terukur untuk memanfaatkan ruang kosong. Keesokan paginya pukul sembilan, tim teknologi kantor pusat datang ke loket utama membawa perangkat tablet baru.&lt;/p&gt;
     &lt;&lt;case 1&gt;&gt;
-      &lt;p&gt;Rincian proposal magang dan klinik pemulihan terhimpun lengkap untuk diserahkan ke kantor pusat dalam laporan penutupan bulan. Rabu pukul sembilan pagi, tim teknologi kantor pusat datang ke loket utama membawa perangkat tablet baru.&lt;/p&gt;
+      &lt;p&gt;Rincian program magang dan klinik pemulihan terhimpun lengkap untuk diserahkan ke kantor pusat pada rapat bulanan. Keesokan paginya pukul sembilan, tim teknologi kantor pusat datang ke loket utama membawa perangkat tablet baru.&lt;/p&gt;
     &lt;&lt;default&gt;&gt;
-      &lt;p&gt;Penawaran sewa kedai langsung menarik minat dua pedagang lokal tanpa menambah beban pengawasan bagi kru teknis Pak Hendra. Rabu pukul sembilan pagi, tim teknologi kantor pusat tiba di loket utama membawa perangkat tablet baru.&lt;/p&gt;
+      &lt;p&gt;Penawaran sewa komersial ruang timur langsung menarik minat dua penyewa lokal tanpa menambah beban pengawasan bagi kru Pak Hendra. Keesokan paginya pukul sembilan, tim teknologi kantor pusat tiba di loket utama membawa perangkat tablet baru.&lt;/p&gt;
   &lt;&lt;/switch&gt;&gt;
-  &lt;p&gt;Di meja loket utama Gelanggang Lama, buku jadwal tulis tangan bersampul tebal kini bersanding dengan layar tablet yang menampilkan petak lapangan digital. Kantor pusat berencana meluncurkan aplikasi pemesanan daring bagi seluruh kompleks kelolaan PT Cakra Arena agar tingkat okupansi terpantau langsung. Nadia khawatir sistem daring memicu jadwal ganda dengan warga lama yang terbiasa memesan langsung di loket. Di sebelahnya, Pak Hendra mencermati layar tablet dengan hati-hati karena takut agenda perawatan mendadak tidak terbaca aplikasi. Nadia melirik Anda, &quot;&lt;&lt;print $char_call&gt;&gt;, kalau sistemnya bentrok di awal, loket yang kena marah.&quot;&lt;/p&gt;
+
+  &lt;p&gt;Di meja loket utama Gelanggang Lama, buku jadwal tulis tangan bersampul tebal kini bersanding dengan layar tablet yang menampilkan petak lapangan digital. Kantor pusat berencana meluncurkan aplikasi pemesanan daring bagi seluruh kompleks kelolaan PT Cakra Arena agar tingkat okupansi terpantau langsung. Nadia khawatir sistem daring memicu jadwal ganda dengan warga lama yang terbiasa memesan langsung di loket. Di sebelahnya, Pak Hendra mencermati layar tablet dengan hati-hati karena takut agenda perawatan mendadak tidak terbaca aplikasi. Nadia melirik Anda, &quot;&lt;&lt;print $char_call&gt;&gt;, kalau sistemnya bentrok di awal, bagian loket yang bakal kena marah.&quot;&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Pendekatan mana yang Anda ambil menghadapi rencana penerapan aplikasi pemesanan daring tersebut?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -2678,7 +3094,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Menjalankan pencatatan buku loket seperti biasa karena warga sekitar lebih nyaman memesan secara langsung.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2695,21 +3111,22 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="37" name="N01_33" tags="" position="775,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_4&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_33.webp&quot; alt=&quot;Ilustrasi N01_33&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Jumat, 11 Desember&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_33.webp&quot; alt=&quot;Ilustrasi N01_33&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Minggu, 11 Oktober&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;&lt;switch $items[&quot;s29&quot;]&gt;&gt;
     &lt;&lt;case 3&gt;&gt;
-      &lt;p&gt;Uji coba aplikasi pada dua lapangan beserta pemetaan risiko jadwal ganda berjalan terkendali di loket selama dua hari pertama. Jumat pukul setengah lima sore, Anda mengundang Pak Hendra dan Nadia duduk bersama di teras posko.&lt;/p&gt;
+      &lt;p&gt;Uji coba aplikasi pada dua lapangan beserta pemetaan risiko jadwal ganda berjalan terkendali di loket sejak hari pertama. Minggu pukul setengah lima sore, Anda mengundang Pak Hendra dan Nadia duduk bersama di teras posko.&lt;/p&gt;
     &lt;&lt;case 2&gt;&gt;
-      &lt;p&gt;Penyelarasan kalender perawatan Pak Hendra ke dalam jadwal daring tuntas sebelum sistem dibuka umum, sehingga loket langsung siap melayani pemesanan. Jumat pukul setengah lima sore, Anda mengundang Pak Hendra dan Nadia duduk bersama di teras posko.&lt;/p&gt;
+      &lt;p&gt;Penyelarasan kalender perawatan Pak Hendra ke dalam jadwal daring tuntas sebelum sistem dibuka umum, sehingga loket langsung siap melayani pemesanan. Minggu pukul setengah lima sore, Anda mengundang Pak Hendra dan Nadia duduk bersama di teras posko.&lt;/p&gt;
     &lt;&lt;case 1&gt;&gt;
-      &lt;p&gt;Catatan keberatan petugas loket dan teknisi langsung diterima tim teknologi pusat sebagai masukan perbaikan sebelum peluncuran serentak. Jumat pukul setengah lima sore, Anda mengajak Pak Hendra dan Nadia berbincang di teras posko.&lt;/p&gt;
+      &lt;p&gt;Catatan keberatan petugas loket dan teknisi langsung diterima tim teknologi pusat sebagai masukan perbaikan sebelum peluncuran serentak. Minggu pukul setengah lima sore, Anda mengajak Pak Hendra dan Nadia berbincang di teras posko.&lt;/p&gt;
     &lt;&lt;default&gt;&gt;
-      &lt;p&gt;Layanan pemesanan di loket tetap berjalan mulus memakai buku jadwal lama tanpa membebani staf mempelajari sistem baru di pekan akhir. Jumat pukul setengah lima sore, Anda mengundang Pak Hendra dan Nadia duduk di teras posko.&lt;/p&gt;
+      &lt;p&gt;Layanan pemesanan di loket tetap berjalan mulus memakai buku jadwal lama tanpa membebani staf mempelajari sistem baru di pekan akhir. Minggu pukul setengah lima sore, Anda mengundang Pak Hendra dan Nadia duduk di teras posko.&lt;/p&gt;
   &lt;&lt;/switch&gt;&gt;
-  &lt;p&gt;Sinar sore yang hangat menyapu lapangan hijau dari tepi teras posko. Di hadapan Anda, Pak Hendra duduk membawa gulungan denah kelistrikannya, sedangkan Nadia memegang buku catatan loket. Selasa depan Anda akan ditarik ke proyek baru, sehingga direksi meminta penyiapan pemimpin operasional tetap di Gelanggang Lama. Dua kandidat terkuatnya duduk tepat di depan mata Anda: Pak Hendra menguasai penuh kondisi fisik kompleks dan disegani kru lapangan, sementara Nadia kuat dalam keuangan, layanan pelanggan, serta sistem jadwal. Direksi hanya menyetujui satu jabatan kepala unit, dan keduanya merasa belum siap memikul semua sisi sendirian.&lt;/p&gt;
+
+  &lt;p&gt;Sinar sore yang hangat menyapu lapangan hijau dari tepi teras posko. Di hadapan Anda, Pak Hendra duduk membawa gulungan denah kelistrikannya, sedangkan Nadia memegang buku catatan loket. Selasa lusa Anda akan ditarik ke proyek baru, sehingga direksi meminta penyiapan pemimpin operasional tetap di Gelanggang Lama. Dua kandidat terkuatnya duduk tepat di depan mata Anda: Pak Hendra menguasai penuh kondisi fisik kompleks dan disegani kru lapangan, sementara Nadia kuat dalam keuangan, layanan pelanggan, serta sistem jadwal. Direksi hanya menyetujui satu jabatan kepala unit, dan keduanya merasa belum siap memikul semua sisi sendirian.&lt;/p&gt;
   &lt;p&gt;&lt;strong&gt;Bagaimana Anda menyiapkan estafet kepemimpinan operasional sebelum meninggalkan Gelanggang Lama?&lt;/strong&gt;&lt;/p&gt;
 &lt;/div&gt;
 
@@ -2720,7 +3137,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Memilih langsung kandidat paling senior lalu tetap memegang persetujuan harian lewat pemantauan jarak jauh.&quot;, score: 0 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2737,8 +3154,8 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="38" name="N01_34" tags="" position="900,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_4&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_34.webp&quot; alt=&quot;Ilustrasi N01_34&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Senin, 14 Desember&lt;/div&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_34.webp&quot; alt=&quot;Ilustrasi N01_34&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Menata Langkah Mandiri · Senin, 12 Oktober&lt;/div&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
   &lt;p&gt;Pukul lima sore, matahari condong ke balik menara lampu barat dan memantulkan cahaya jingga di atas lintasan karet yang kini mulus. Kunci posko dan berkas serah terima sudah tertata rapi di meja. Sebelum Anda berpamitan esok pagi, Pak Hendra, Nadia, Bima, Bu Ratna, dan Pak Darman berkumpul di tepi lintasan mengajak membuat satu penanda kebersamaan di kompleks ini.&lt;/p&gt;
@@ -2751,7 +3168,7 @@ $(document).on(":passageend", function () {
   { text: &quot;Menggelar laga persahabatan bulu tangkis santai di GOR bersama kru, dinas, dan warga sekitar.&quot;, val: 3 }
 ].shuffle()&gt;&gt;
 
-&lt;div class=&quot;options-list&quot;&gt;
+&lt;div class=&quot;options-list stagger-opts&quot;&gt;
 &lt;&lt;for _i to 0; _i &lt; _opts.length; _i++&gt;&gt;
   &lt;&lt;capture _i&gt;&gt;
     &lt;&lt;link _opts[_i].text&gt;&gt;
@@ -2764,16 +3181,16 @@ $(document).on(":passageend", function () {
   &lt;&lt;/capture&gt;&gt;
 &lt;&lt;/for&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="39" name="Epilog" tags="" position="1025,400" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_final&quot;)&gt;&gt;
-&lt;div class=&quot;scene-banner&quot;&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_EPILOG.webp&quot; alt=&quot;Ilustrasi Epilog&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;time-badge&quot;&gt;Hari Serah Terima · Selasa, 15 Desember&lt;/div&gt;
-&lt;h2&gt;Refleksi Penugasan: Gelanggang Lama&lt;/h2&gt;
+&lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_EPILOG.webp&quot; alt=&quot;Ilustrasi Epilog&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;time-badge&quot;&gt;Hari Serah Terima · Selasa, 13 Oktober&lt;/div&gt;
+&lt;h2&gt;Hari Serah Terima&lt;/h2&gt;
 
 &lt;&lt;set _sc to window.AppTelemetry.computeScores()&gt;&gt;
 &lt;&lt;set _topDim to window.AppTelemetry.getDominantDimension()&gt;&gt;
 &lt;&lt;set _finalF to $items[$final_filler_key]&gt;&gt;
 
 &lt;div class=&quot;story-body&quot;&gt;
-  &lt;p&gt;Pagi hari serah terima tiba dengan udara lapangan yang sejuk. Dari depan gerbang utama yang sudah terbuka, Anda menoleh sekali lagi ke deretan menara lampu dan dinding beton Gelanggang Lama yang beberapa bulan lalu menyambut kedatangan pertama Anda. Pak Hendra, Nadia, dan Bima berdiri di dekat teras posko, sementara Bu Ratna melambaikan tangan dari selasar dinas dan Pak Darman menepi sebentar dari pinggir lintasan untuk melepas keberangkatan &lt;&lt;print $char_call&gt;&gt; menuju penugasan berikutnya.&lt;/p&gt;
+  &lt;p&gt;Pagi hari serah terima tiba dengan udara lapangan yang sejuk. Dari depan gerbang utama yang sudah terbuka, Anda menoleh sekali lagi ke deretan menara lampu dan dinding beton Gelanggang Lama yang beberapa pekan lalu menyambut kedatangan pertama Anda. Pak Hendra, Nadia, dan Bima berdiri di dekat teras posko, sementara Bu Ratna melambaikan tangan dari selasar dinas dan Pak Darman menepi sebentar dari pinggir lintasan untuk melepas keberangkatan &lt;&lt;print $char_call&gt;&gt; menuju penugasan berikutnya.&lt;/p&gt;
 
   &lt;&lt;if _sc.total &gt;= 72&gt;&gt;
     &lt;p&gt;Gelanggang Lama kini bergerak tenang dengan irama kerja yang teratur. Para pengawas regu mengambil keputusan harian dengan percaya diri, jadwal latihan warga dan agenda besar berjalan berdampingan, dan setiap kendala lapangan langsung ditangani sebelum membesar. Anda meninggalkan unit yang mampu berdiri mandiri tanpa menunggu panggilan komando dari kantor pusat.&lt;/p&gt;
@@ -2827,12 +3244,12 @@ $(document).on(":passageend", function () {
       window.AppTelemetry.syncToSheet(State.variables.total_steps || 34, &quot;Epilog&quot;, true, function () {
         window.AppTelemetry.hideLoadingOverlay();
         $(&quot;#status-kirim&quot;).html(
-          &quot;&lt;p style=&#39;color: var(--status-ok); margin: 0; font-weight: 600;&#39;&gt;✓ Seluruh data penugasan Anda telah tersimpan di server panitia. Anda dipersilakan menutup halaman ini. Terima kasih atas partisipasi Anda.&lt;/p&gt;&quot;
+          &quot;&lt;p style=&#39;color: var(--status-ok); margin: 0; font-weight: 600;&#39;&gt;Seluruh data penugasan Anda telah tersimpan di server panitia. Anda dipersilakan menutup halaman ini. Terima kasih atas partisipasi Anda.&lt;/p&gt;&quot;
         );
       }, function () {
         window.AppTelemetry.hideLoadingOverlay();
         $(&quot;#status-kirim&quot;).html(
-          &quot;&lt;p style=&#39;color: var(--status-err); margin: 0 0 10px 0; font-weight: 600;&#39;&gt;⚠ Koneksi ke server terputus saat menyimpan data akhir. Jangan tutup halaman ini, periksa internet Anda lalu klik tombol di bawah:&lt;/p&gt;&quot; +
+          &quot;&lt;p style=&#39;color: var(--status-err); margin: 0 0 10px 0; font-weight: 600;&#39;&gt;Koneksi ke server terputus saat menyimpan data akhir. Jangan tutup halaman ini, periksa internet Anda lalu klik tombol di bawah:&lt;/p&gt;&quot; +
           &quot;&lt;button type=&#39;button&#39; onclick=&#39;window.triggerFinalSubmit()&#39; style=&#39;background: var(--btn-primary-bg); color: var(--btn-primary-text); border: none; padding: 9px 18px; border-radius: 6px; font-weight: 600; cursor: pointer;&#39;&gt;Kirim Ulang Data&lt;/button&gt;&quot;
         );
       });

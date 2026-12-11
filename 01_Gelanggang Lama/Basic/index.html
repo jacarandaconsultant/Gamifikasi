@@ -106,6 +106,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 	</div>
 	<tw-storydata name="Gelanggang Lama (Basic v1.0)" startnode="3" creator="Twine" creator-version="2.12.0" format="SugarCube" format-version="2.37.3" ifid="8f3c2d4a-6b1e-49a7-9c5d-2e8f1a4b7c09" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">:root,
 html[data-theme="light"] {
+  color-scheme: light;
   --bg-page: #F8FAFC;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F1F5F9;
@@ -131,6 +132,7 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg-page: #0F172A;
   --bg-surface: #1E293B;
   --bg-subtle: rgba(255, 255, 255, 0.06);
@@ -156,16 +158,16 @@ html[data-theme="dark"] {
 }
 
 html {
-  --story-font-size: 1.04rem;
+  --story-font-size: 1.05rem;
 }
 html[data-font="sm"] {
-  --story-font-size: 0.92rem;
+  --story-font-size: 0.93rem;
 }
 html[data-font="md"] {
-  --story-font-size: 1.04rem;
+  --story-font-size: 1.05rem;
 }
 html[data-font="lg"] {
-  --story-font-size: 1.18rem;
+  --story-font-size: 1.20rem;
 }
 
 #ui-bar {
@@ -175,7 +177,8 @@ html[data-font="lg"] {
 html,
 body,
 #story,
-#passages {
+#passages,
+.passage {
   background-color: var(--bg-page) !important;
   color: var(--text-main) !important;
 }
@@ -187,12 +190,12 @@ html, body {
 
 #story {
   margin: 0 auto !important;
-  max-width: 700px;
+  max-width: 740px;
   padding: 12px 16px 52px 16px;
 }
 
 #passages {
-  line-height: 1.68;
+  line-height: 1.66;
   font-size: var(--story-font-size);
   user-select: none;
   -webkit-user-select: none;
@@ -204,7 +207,7 @@ html, body {
 
 h2 {
   margin: 8px 0 12px 0;
-  font-size: 1.44em;
+  font-size: 1.46em;
   color: var(--text-heading);
   text-align: center;
   line-height: 1.3;
@@ -360,10 +363,10 @@ hr {
   color: var(--text-muted);
 }
 
-/* Banner Ilustrasi (Rasio 16:9 Proporsional & Hemat Ruang Vertikal) */
+/* Banner Ilustrasi Penuh Selebar Kolom Baca (Tanpa Penciutan Lebar) */
 .scene-banner {
   text-align: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .scene-banner.is-disabled {
@@ -372,13 +375,12 @@ hr {
 
 .scene-banner img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 280px;
+  height: auto;
+  max-height: 400px;
   object-fit: cover;
   border-radius: 8px;
   box-shadow: var(--shadow-card);
   display: block;
-  margin: 0 auto;
 }
 
 /* Kartu Form Start & Prolog */
@@ -397,6 +399,19 @@ hr {
   color: var(--text-muted);
   font-size: 0.94em;
   margin-bottom: 16px;
+}
+
+.gate-hint,
+.prolog-cast-hint {
+  margin: 12px 0 0 0;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  text-align: center;
 }
 
 .setup-prompt {
@@ -508,9 +523,9 @@ hr {
 
 .options-list.stagger-opts {
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(5px);
   pointer-events: none;
-  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  transition: opacity 0.28s ease-out, transform 0.28s ease-out;
 }
 
 .options-list.stagger-opts.opts-visible {
@@ -553,14 +568,14 @@ hr {
   transform: none;
 }
 
-/* Animasi Teks Per Kata Cepat (Aktif: Fade Ringan; Mati: Instan Tanpa Fade) */
+/* Animasi Ketikan Cepat Per Kata (Aktif) & Mode Instan Tanpa Fade (Mati) */
 .story-body {
   cursor: pointer;
 }
 
 .w-tok {
   opacity: 0;
-  animation: sjtWordIn 0.14s ease-out forwards;
+  animation: sjtTypeWord 0.05s linear forwards;
 }
 
 .story-body.anim-done .w-tok {
@@ -568,7 +583,7 @@ hr {
   opacity: 1 !important;
 }
 
-@keyframes sjtWordIn {
+@keyframes sjtTypeWord {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -742,7 +757,7 @@ window.AppTelemetry = {
   _loadingTimer: null,
   _revealTimer: null,
   _pendingViolations: [],
-  _prefsKey: "jc_sjt_ui_prefs_v1",
+  _prefsKey: "jc_sjt_ui_prefs_v2",
   _audioEl: null,
   _currentTrackId: "",
   _desiredTrackId: "",
@@ -760,8 +775,19 @@ window.AppTelemetry = {
     help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
   },
 
+  _getDefaults: function () {
+    var v = (State && State.variables) ? State.variables : {};
+    return {
+      theme: (v.default_theme === "dark") ? "dark" : "light",
+      font: "md",
+      anim: (v.default_anim === false) ? false : true,
+      images: true,
+      audio: true
+    };
+  },
+
   getPrefs: function () {
-    var def = { theme: "light", font: "md", anim: true, images: true, audio: true };
+    var def = this._getDefaults();
     try {
       var raw = localStorage.getItem(this._prefsKey);
       if (!raw) return def;
@@ -784,19 +810,20 @@ window.AppTelemetry = {
     } catch (e) {}
   },
 
-  applyPrefs: function () {
+  applyPrefs: function (scope) {
     var p = this.getPrefs();
     document.documentElement.setAttribute("data-theme", p.theme);
     document.documentElement.setAttribute("data-font", p.font);
     document.documentElement.setAttribute("data-anim", p.anim ? "on" : "off");
-    this.applyImages();
-    this.syncToolbarUI();
-    this.syncStartPrefInputs();
+    this.applyImages(scope);
+    this.syncToolbarUI(scope);
+    this.syncStartPrefInputs(scope);
   },
 
-  applyImages: function () {
+  applyImages: function (scope) {
     var p = this.getPrefs();
-    var banners = document.querySelectorAll(".scene-banner");
+    var root = scope || document;
+    var banners = root.querySelectorAll(".scene-banner");
     for (var i = 0; i < banners.length; i++) {
       var wrap = banners[i];
       var img = wrap.querySelector("img.lazy-banner");
@@ -868,22 +895,25 @@ window.AppTelemetry = {
     this.setAudioPref(!p.audio);
   },
 
-  syncStartPrefInputs: function () {
+  syncStartPrefInputs: function (scope) {
     var p = this.getPrefs();
-    var chkImg = document.getElementById("chk-pref-img");
-    var chkAud = document.getElementById("chk-pref-audio");
+    var root = scope || document;
+    var chkImg = root.querySelector(".js-pref-img");
+    var chkAud = root.querySelector(".js-pref-audio");
     if (chkImg) chkImg.checked = p.images;
     if (chkAud) chkAud.checked = p.audio;
   },
 
-  syncToolbarUI: function () {
+  /* Menggunakan class (.js-*) pada scope passage baru agar tidak bentrok dengan passage lama */
+  syncToolbarUI: function (scope) {
     var p = this.getPrefs();
+    var $root = scope ? $(scope) : $(document);
     var castList = (State && State.variables && Array.isArray(State.variables.cast_list)) ? State.variables.cast_list : [];
 
-    $("#btn-font-sm, #btn-font-md, #btn-font-lg").removeClass("is-active");
-    $("#btn-font-" + p.font).addClass("is-active");
+    $root.find(".js-font-sm, .js-font-md, .js-font-lg").removeClass("is-active");
+    $root.find(".js-font-" + p.font).addClass("is-active");
 
-    var $castBtn = $("#btn-cast-toggle");
+    var $castBtn = $root.find(".js-btn-cast");
     if ($castBtn.length) {
       $castBtn
         .html(this._icons.cast)
@@ -891,16 +921,16 @@ window.AppTelemetry = {
         .toggleClass("is-on", castList.length > 0);
     }
 
-    var $animBtn = $("#btn-anim-toggle");
+    var $animBtn = $root.find(".js-btn-anim");
     if ($animBtn.length) {
       $animBtn
         .html(p.anim ? this._icons.animOn : this._icons.animOff)
         .toggleClass("is-on", p.anim)
         .toggleClass("is-off", !p.anim)
-        .attr("title", p.anim ? "Animasi teks: Aktif (klik untuk matikan)" : "Animasi teks: Mati (klik untuk nyalakan)");
+        .attr("title", p.anim ? "Animasi ketikan: Aktif (klik untuk matikan)" : "Animasi ketikan: Mati (klik untuk nyalakan)");
     }
 
-    var $imgBtn = $("#btn-img-toggle");
+    var $imgBtn = $root.find(".js-btn-img");
     if ($imgBtn.length) {
       $imgBtn
         .html(p.images ? this._icons.imgOn : this._icons.imgOff)
@@ -909,7 +939,7 @@ window.AppTelemetry = {
         .attr("title", p.images ? "Gambar ilustrasi: Aktif (klik untuk matikan)" : "Gambar ilustrasi: Mati (klik untuk nyalakan)");
     }
 
-    var $themeBtn = $("#btn-theme-toggle");
+    var $themeBtn = $root.find(".js-btn-theme");
     if ($themeBtn.length) {
       $themeBtn
         .html(p.theme === "dark" ? this._icons.themeDark : this._icons.themeLight)
@@ -917,7 +947,7 @@ window.AppTelemetry = {
         .attr("title", p.theme === "dark" ? "Mode Gelap aktif (klik ke Mode Terang)" : "Mode Terang aktif (klik ke Mode Gelap)");
     }
 
-    var $audioBtn = $("#btn-audio-hud");
+    var $audioBtn = $root.find(".js-btn-audio");
     if ($audioBtn.length) {
       $audioBtn
         .html(p.audio ? this._icons.audioOn : this._icons.audioOff)
@@ -927,7 +957,7 @@ window.AppTelemetry = {
         .attr("title", p.audio ? "Musik menyala (klik untuk matikan)" : "Musik mati (klik untuk nyalakan)");
     }
 
-    var $helpBtn = $("#btn-help-toggle");
+    var $helpBtn = $root.find(".js-btn-help");
     if ($helpBtn.length) {
       $helpBtn.html(this._icons.help).addClass("is-on");
     }
@@ -982,7 +1012,7 @@ window.AppTelemetry = {
     $("#sjt-info-title").text("Panduan Tombol Bilah Atas");
     var items = [
       { label: "A A A", desc: "Mengatur ukuran huruf bacaan (kecil, sedang, atau besar)." },
-      { label: "Ikon Petir", desc: "Menyalakan atau mematikan animasi teks per kata. Saat aktif, klik teks cerita untuk langsung memunculkan seluruh kalimat dan pilihan." },
+      { label: "Ikon Petir", desc: "Menyalakan atau mematikan animasi ketikan teks. Saat aktif, klik teks cerita untuk langsung memunculkan seluruh kalimat dan pilihan. Saat mati, semua langsung tampil tanpa efek fade." },
       { label: "Ikon Gambar", desc: "Menampilkan atau menyembunyikan ilustrasi cerita untuk menghemat kuota internet." },
       { label: "Ikon Matahari / Bulan", desc: "Beralih antara Mode Terang dan Mode Gelap." },
       { label: "Ikon Speaker", desc: "Menyalakan atau mematikan musik latar." }
@@ -1002,17 +1032,18 @@ window.AppTelemetry = {
     $("#sjt-info-overlay").addClass("active");
   },
 
-  /* Animasi keluarnya teks per kata cepat + opsi jawaban muncul menyusul */
-  finishStoryAnim: function () {
+  /* Animasi ketikan cepat per kata pada ev.content + opsi muncul fade tepat sesudahnya */
+  finishStoryAnim: function (scope) {
     if (this._revealTimer) {
       clearTimeout(this._revealTimer);
       this._revealTimer = null;
     }
-    $(".story-body").addClass("anim-done");
-    $(".options-list.stagger-opts").addClass("opts-visible");
+    var $root = scope ? $(scope) : $(document);
+    $root.find(".story-body").addClass("anim-done");
+    $root.find(".options-list.stagger-opts").addClass("opts-visible");
   },
 
-  animateStoryBody: function () {
+  animateStoryBody: function (scope) {
     var self = this;
     if (self._revealTimer) {
       clearTimeout(self._revealTimer);
@@ -1020,20 +1051,21 @@ window.AppTelemetry = {
     }
 
     var p = self.getPrefs();
-    var $body = $(".story-body");
-    var $opts = $(".options-list.stagger-opts");
-    if (!$body.length) {
-      $opts.addClass("opts-visible");
+    var root = scope || document;
+    var bodyEl = root.querySelector(".story-body");
+    var optsEl = root.querySelector(".options-list.stagger-opts");
+
+    if (!bodyEl) {
+      if (optsEl) optsEl.classList.add("opts-visible");
       return;
     }
 
     if (!p.anim) {
-      $body.addClass("anim-done");
-      $opts.addClass("opts-visible");
+      bodyEl.classList.add("anim-done");
+      if (optsEl) optsEl.classList.add("opts-visible");
       return;
     }
 
-    var rootEl = $body[0];
     var tokens = [];
 
     function wrapTextNodes(node) {
@@ -1064,25 +1096,25 @@ window.AppTelemetry = {
       }
     }
 
-    var paras = rootEl.querySelectorAll("p");
+    var paras = bodyEl.querySelectorAll("p");
     for (var k = 0; k < paras.length; k++) {
       wrapTextNodes(paras[k]);
     }
 
     var totalWords = tokens.length;
-    var stepMs = Math.min(20, Math.max(6, Math.floor(1050 / Math.max(1, totalWords))));
+    var stepMs = Math.min(24, Math.max(8, Math.floor(1550 / Math.max(1, totalWords))));
     for (var t = 0; t < totalWords; t++) {
       tokens[t].style.animationDelay = (t * stepMs) + "ms";
     }
 
-    var totalMs = (totalWords * stepMs) + 180;
+    var totalMs = (totalWords * stepMs) + 120;
     self._revealTimer = setTimeout(function () {
-      $opts.addClass("opts-visible");
+      if (optsEl) optsEl.classList.add("opts-visible");
       self._revealTimer = null;
     }, totalMs);
 
-    $body.off("click.skipanim").on("click.skipanim", function () {
-      self.finishStoryAnim();
+    $(bodyEl).off("click.skipanim").on("click.skipanim", function () {
+      self.finishStoryAnim(root);
     });
   },
 
@@ -1156,26 +1188,27 @@ window.AppTelemetry = {
     return t ? (t + " " + n) : n;
   },
 
-  setupFormsUI: function () {
+  setupFormsUI: function (scope) {
     var self = this;
     var pName = passage();
+    var $root = scope ? $(scope) : $(document);
 
     if (pName === "Start") {
-      $("#wrap-user-id input").attr("placeholder", "Masukkan ID atau Nama Peserta");
-      $("#wrap-user-token input").attr("placeholder", "Masukkan Token dari pengawas");
-      self.syncStartPrefInputs();
-      $("#chk-pref-img").off("change.pref").on("change.pref", function () {
+      $root.find(".js-wrap-user-id input").attr("placeholder", "Masukkan ID atau Nama Peserta");
+      $root.find(".js-wrap-user-token input").attr("placeholder", "Masukkan Token dari pengawas");
+      self.syncStartPrefInputs(scope);
+      $root.find(".js-pref-img").off("change.pref").on("change.pref", function () {
         self.setImagesPref(this.checked);
       });
-      $("#chk-pref-audio").off("change.pref").on("change.pref", function () {
+      $root.find(".js-pref-audio").off("change.pref").on("change.pref", function () {
         self.setAudioPref(this.checked);
       });
     }
 
     if (pName === "Prolog") {
-      var $titleInp = $("#wrap-char-title input");
-      var $nameInp = $("#wrap-char-name input");
-      var $preview = $("#char-preview");
+      var $titleInp = $root.find(".js-wrap-char-title input");
+      var $nameInp = $root.find(".js-wrap-char-name input");
+      var $preview = $root.find(".js-char-preview");
 
       $titleInp.attr({ placeholder: "Misal: Bapak, Ibu, Pak, Bu, Kak", maxlength: 24 });
       $nameInp.attr({ placeholder: "Misal: Adi", maxlength: 40 });
@@ -1631,7 +1664,7 @@ setInterval(function () {
   }
 }, 1000);
 
-/* 6. Lifecycle Passage: Terapkan Preferensi, Catat Waktu Masuk, Muat Gambar Lazy, Setup Form, & Animasi */
+/* 6. Lifecycle Passage: Gunakan :passagerender dengan ev.content agar 100% menargetkan passage baru */
 window.AppTelemetry.applyPrefs();
 
 $(document).on(":passagestart", function () {
@@ -1641,10 +1674,11 @@ $(document).on(":passagestart", function () {
   State.temporary.passage_enter_time = window.AppTelemetry.getPassageEnterTime(passage());
 });
 
-$(document).on(":passageend", function () {
-  window.AppTelemetry.applyPrefs();
-  window.AppTelemetry.setupFormsUI();
-  window.AppTelemetry.animateStoryBody();
+$(document).on(":passagerender", function (ev) {
+  var root = ev && ev.content ? ev.content : document;
+  window.AppTelemetry.applyPrefs(root);
+  window.AppTelemetry.setupFormsUI(root);
+  window.AppTelemetry.animateStoryBody(root);
 });</script><tw-passagedata pid="1" name="StoryInit" tags="" position="25,25" size="100,100">/* 1. Identitas, Sesi, &amp; Character Setup */
 &lt;&lt;set $user_id to &quot;&quot;&gt;&gt;
 &lt;&lt;set $user_token to &quot;&quot;&gt;&gt;
@@ -1661,10 +1695,12 @@ $(document).on(":passageend", function () {
 /* 2. URL Web App Google Apps Script */
 &lt;&lt;set $spreadsheet_webhook_url to &quot;https://script.google.com/macros/s/AKfycbz9WiMa_VjgB9hVs4YZCtxS-1Qtdj_3_6_2E_Wma2AxIelcHYCKSpJCPSJmUC33qWF6_A/exec&quot;&gt;&gt;
 
-/* 3. Konfigurasi Struktur Paket Cerita (Paket 01: Gelanggang Lama) */
+/* 3. Konfigurasi Struktur Paket Cerita &amp; Default UI (Paket 01: Gelanggang Lama) */
 &lt;&lt;set $first_passage_id to &quot;N01_01&quot;&gt;&gt;
 &lt;&lt;set $total_steps to 34&gt;&gt;
 &lt;&lt;set $final_filler_key to &quot;f04&quot;&gt;&gt;
+&lt;&lt;set $default_theme to &quot;light&quot;&gt;&gt;
+&lt;&lt;set $default_anim to true&gt;&gt;
 
 /* 4. Daftar Tokoh Kunci */
 &lt;&lt;set $cast_list to [
@@ -1718,16 +1754,16 @@ $(document).on(":passageend", function () {
   &lt;span class=&quot;hud-title&quot;&gt;Gelanggang Lama&lt;/span&gt;
   &lt;div class=&quot;toolbar-controls&quot; role=&quot;toolbar&quot; aria-label=&quot;Pengaturan Tampilan dan Audio&quot;&gt;
     &lt;div class=&quot;font-seg&quot; role=&quot;group&quot; aria-label=&quot;Ukuran Teks&quot;&gt;
-      &lt;button type=&quot;button&quot; id=&quot;btn-font-sm&quot; class=&quot;ctrl-btn font-btn font-sm&quot; title=&quot;Ukuran teks kecil&quot; onclick=&quot;window.AppTelemetry.setFontSize(&#39;sm&#39;)&quot;&gt;A&lt;/button&gt;
-      &lt;button type=&quot;button&quot; id=&quot;btn-font-md&quot; class=&quot;ctrl-btn font-btn font-md&quot; title=&quot;Ukuran teks sedang (default)&quot; onclick=&quot;window.AppTelemetry.setFontSize(&#39;md&#39;)&quot;&gt;A&lt;/button&gt;
-      &lt;button type=&quot;button&quot; id=&quot;btn-font-lg&quot; class=&quot;ctrl-btn font-btn font-lg&quot; title=&quot;Ukuran teks besar&quot; onclick=&quot;window.AppTelemetry.setFontSize(&#39;lg&#39;)&quot;&gt;A&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ctrl-btn font-btn font-sm js-font-sm&quot; title=&quot;Ukuran teks kecil&quot; onclick=&quot;window.AppTelemetry.setFontSize(&#39;sm&#39;)&quot;&gt;A&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ctrl-btn font-btn font-md js-font-md&quot; title=&quot;Ukuran teks sedang (default)&quot; onclick=&quot;window.AppTelemetry.setFontSize(&#39;md&#39;)&quot;&gt;A&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ctrl-btn font-btn font-lg js-font-lg&quot; title=&quot;Ukuran teks besar&quot; onclick=&quot;window.AppTelemetry.setFontSize(&#39;lg&#39;)&quot;&gt;A&lt;/button&gt;
     &lt;/div&gt;
-    &lt;button type=&quot;button&quot; id=&quot;btn-cast-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Daftar peran tokoh&quot; aria-label=&quot;Daftar peran tokoh&quot; onclick=&quot;window.AppTelemetry.openCastModal()&quot;&gt;&lt;/button&gt;
-    &lt;button type=&quot;button&quot; id=&quot;btn-anim-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Animasi teks per kata&quot; aria-label=&quot;Sakelar animasi teks&quot; onclick=&quot;window.AppTelemetry.toggleAnim()&quot;&gt;&lt;/button&gt;
-    &lt;button type=&quot;button&quot; id=&quot;btn-img-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Tampilkan atau sembunyikan gambar&quot; aria-label=&quot;Kontrol gambar ilustrasi&quot; onclick=&quot;window.AppTelemetry.toggleImages()&quot;&gt;&lt;/button&gt;
-    &lt;button type=&quot;button&quot; id=&quot;btn-theme-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Ganti tema terang atau gelap&quot; aria-label=&quot;Ganti tema tampilan&quot; onclick=&quot;window.AppTelemetry.toggleTheme()&quot;&gt;&lt;/button&gt;
-    &lt;button type=&quot;button&quot; id=&quot;btn-audio-hud&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Nyalakan atau matikan musik&quot; aria-label=&quot;Kontrol musik latar&quot; onclick=&quot;window.AppTelemetry.toggleAudio()&quot;&gt;&lt;/button&gt;
-    &lt;button type=&quot;button&quot; id=&quot;btn-help-toggle&quot; class=&quot;ctrl-btn icon-btn&quot; title=&quot;Panduan fungsi tombol&quot; aria-label=&quot;Panduan fungsi tombol&quot; onclick=&quot;window.AppTelemetry.openHelpModal()&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ctrl-btn icon-btn js-btn-cast&quot; title=&quot;Daftar peran tokoh&quot; aria-label=&quot;Daftar peran tokoh&quot; onclick=&quot;window.AppTelemetry.openCastModal()&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ctrl-btn icon-btn js-btn-anim&quot; title=&quot;Animasi ketikan teks&quot; aria-label=&quot;Sakelar animasi teks&quot; onclick=&quot;window.AppTelemetry.toggleAnim()&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ctrl-btn icon-btn js-btn-img&quot; title=&quot;Tampilkan atau sembunyikan gambar&quot; aria-label=&quot;Kontrol gambar ilustrasi&quot; onclick=&quot;window.AppTelemetry.toggleImages()&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ctrl-btn icon-btn js-btn-theme&quot; title=&quot;Ganti tema terang atau gelap&quot; aria-label=&quot;Ganti tema tampilan&quot; onclick=&quot;window.AppTelemetry.toggleTheme()&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ctrl-btn icon-btn js-btn-audio&quot; title=&quot;Nyalakan atau matikan musik&quot; aria-label=&quot;Kontrol musik latar&quot; onclick=&quot;window.AppTelemetry.toggleAudio()&quot;&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ctrl-btn icon-btn js-btn-help&quot; title=&quot;Panduan fungsi tombol&quot; aria-label=&quot;Panduan fungsi tombol&quot; onclick=&quot;window.AppTelemetry.openHelpModal()&quot;&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Start" tags="" position="275,25" size="100,100">&lt;div class=&quot;gate-card&quot;&gt;
   &lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_START.webp&quot; alt=&quot;Ilustrasi Sampul Gelanggang Lama&quot;&gt;&lt;/div&gt;
@@ -1735,19 +1771,19 @@ $(document).on(":passageend", function () {
   &lt;p class=&quot;gate-lead&quot;&gt;Masukkan ID Peserta dan Token Akses dari pengawas untuk memverifikasi sesi Anda sebelum memasuki ruang simulasi.&lt;/p&gt;
 
   &lt;div class=&quot;setup-grid&quot;&gt;
-    &lt;div class=&quot;setup-field&quot; id=&quot;wrap-user-id&quot;&gt;
+    &lt;div class=&quot;setup-field js-wrap-user-id&quot;&gt;
       &lt;label&gt;ID / Nama Peserta (Wajib):&lt;/label&gt;
       &lt;&lt;textbox &quot;$user_id&quot; &quot;&quot;&gt;&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;setup-field&quot; id=&quot;wrap-user-token&quot;&gt;
+    &lt;div class=&quot;setup-field js-wrap-user-token&quot;&gt;
       &lt;label&gt;Token Akses (Wajib):&lt;/label&gt;
       &lt;&lt;textbox &quot;$user_token&quot; &quot;&quot;&gt;&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;gate-prefs&quot; role=&quot;group&quot; aria-label=&quot;Pengaturan Media Sebelum Mulai&quot;&gt;
-    &lt;label class=&quot;pref-check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;chk-pref-img&quot; checked&gt; Muat ilustrasi cerita&lt;/label&gt;
-    &lt;label class=&quot;pref-check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;chk-pref-audio&quot; checked&gt; Putar musik latar&lt;/label&gt;
+    &lt;label class=&quot;pref-check&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;js-pref-img&quot; checked&gt; Muat ilustrasi cerita&lt;/label&gt;
+    &lt;label class=&quot;pref-check&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;js-pref-audio&quot; checked&gt; Putar musik latar&lt;/label&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;options-list primary-action&quot;&gt;
@@ -1763,6 +1799,8 @@ $(document).on(":passageend", function () {
     &lt;&lt;/if&gt;&gt;
   &lt;&lt;/link&gt;&gt;
   &lt;/div&gt;
+
+  &lt;p class=&quot;gate-hint&quot;&gt;Anda dapat mengatur ukuran huruf, animasi ketikan teks, gambar, tema terang atau gelap, dan musik latar kapan saja lewat tombol di bilah atas. Klik ikon &lt;strong&gt;?&lt;/strong&gt; untuk melihat keterangan lengkap tiap tombol.&lt;/p&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Prolog" tags="" position="400,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
 &lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_PROLOG.webp&quot; alt=&quot;Ilustrasi Prolog&quot;&gt;&lt;/div&gt;
 &lt;h2&gt;Gelanggang Lama&lt;/h2&gt;
@@ -1777,24 +1815,28 @@ $(document).on(":passageend", function () {
 &lt;div class=&quot;setup-card&quot;&gt;
   &lt;p class=&quot;setup-prompt&quot;&gt;Sebelum memulai penugasan, siapa nama panggilan Anda dan ingin dipanggil dengan sapaan apa dalam percakapan nanti?&lt;/p&gt;
   &lt;div class=&quot;setup-grid char-grid&quot;&gt;
-    &lt;div class=&quot;setup-field&quot; id=&quot;wrap-char-title&quot;&gt;
+    &lt;div class=&quot;setup-field js-wrap-char-title&quot;&gt;
       &lt;label&gt;Sapaan (Opsional):&lt;/label&gt;
       &lt;&lt;textbox &quot;$char_title&quot; &quot;&quot;&gt;&gt;
       &lt;span class=&quot;field-hint&quot;&gt;Misal: Bapak, Ibu, Pak, Bu, Kak (kosongkan jika nama saja).&lt;/span&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;setup-field&quot; id=&quot;wrap-char-name&quot;&gt;
+    &lt;div class=&quot;setup-field js-wrap-char-name&quot;&gt;
       &lt;label&gt;Nama Panggilan (Wajib):&lt;/label&gt;
       &lt;&lt;textbox &quot;$char_name&quot; &quot;&quot;&gt;&gt;
       &lt;span class=&quot;field-hint&quot;&gt;Misal: Adi&lt;/span&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;div id=&quot;char-preview&quot; class=&quot;char-preview-box&quot;&gt;Contoh sapaan dalam cerita: &quot;Kak Adi&quot;&lt;/div&gt;
+  &lt;div class=&quot;char-preview-box js-char-preview&quot;&gt;Contoh sapaan dalam cerita: &quot;Kak Adi&quot;&lt;/div&gt;
 
   &lt;div class=&quot;options-list primary-action&quot;&gt;
   &lt;&lt;link &quot;Mulai Penugasan&quot;&gt;&gt;
     &lt;&lt;run window.AppTelemetry.completeProlog($char_name, $char_title)&gt;&gt;
   &lt;&lt;/link&gt;&gt;
   &lt;/div&gt;
+
+  &lt;&lt;if $cast_list.length &gt; 0&gt;&gt;
+    &lt;p class=&quot;prolog-cast-hint&quot;&gt;Jika sewaktu-waktu Anda ingin melihat kembali peran masing-masing tokoh selama cerita berlangsung, klik tombol ikon tokoh di bilah atas.&lt;/p&gt;
+  &lt;&lt;/if&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="N01_01" tags="" position="525,25" size="100,100">&lt;&lt;run window.AppTelemetry.playTrack(&quot;bgm_1&quot;)&gt;&gt;
 &lt;div class=&quot;scene-banner&quot;&gt;&lt;img class=&quot;lazy-banner&quot; data-src=&quot;https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_01.webp&quot; alt=&quot;Ilustrasi N01_01&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;time-badge&quot;&gt;Pembenahan Awal · Selasa, 1 September&lt;/div&gt;

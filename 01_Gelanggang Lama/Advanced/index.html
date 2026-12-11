@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light" data-font="md">
+<html lang="id" data-theme="light" data-font="md" data-anim="on">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,7 @@
 <style>
   :root,
   html[data-theme="light"] {
+    color-scheme: light;
     --bg-page: #F8FAFC;
     --bg-surface: #FFFFFF;
     --bg-subtle: #F1F5F9;
@@ -32,6 +33,7 @@
   }
 
   html[data-theme="dark"] {
+    color-scheme: dark;
     --bg-page: #0F172A;
     --bg-surface: #1E293B;
     --bg-subtle: rgba(255, 255, 255, 0.06);
@@ -70,10 +72,10 @@
     padding: 0;
     background-color: var(--bg-page);
     color: var(--text-main);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.62;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.66;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.18s ease, color 0.18s ease;
   }
 
   #app-shell {
@@ -87,7 +89,7 @@
 
   h2 {
     margin: 8px 0 12px 0;
-    font-size: 1.48em;
+    font-size: 1.46em;
     color: var(--text-heading);
     text-align: center;
     line-height: 1.3;
@@ -107,7 +109,7 @@
     display: none !important;
   }
 
-  /* Bilah Atas: Hanya Judul Cerita & 4 Kontrol Ikon */
+  /* Bilah Atas: Judul Cerita & 7 Kontrol Ikon */
   .header-bar {
     display: flex;
     justify-content: space-between;
@@ -129,6 +131,7 @@
   .toolbar-controls {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
   }
 
@@ -149,7 +152,7 @@
     border: 1px solid var(--border-strong);
     color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.16s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     padding: 0;
     line-height: 1;
   }
@@ -203,21 +206,31 @@
     opacity: 0.82;
   }
 
-  /* Banner Ilustrasi & Penanda Babak/Tanggal Diegetik */
+  .icon-btn.is-hidden {
+    display: none !important;
+  }
+
+  /* Banner Ilustrasi Penuh Selebar Kolom Baca */
   .scene-banner {
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .scene-banner.is-disabled {
+    display: none !important;
   }
 
   .scene-banner img {
     width: 100%;
-    max-height: 340px;
+    height: auto;
+    max-height: 400px;
     object-fit: cover;
     border-radius: 8px;
     box-shadow: var(--shadow-card);
     display: block;
   }
 
+  /* Penanda Babak & Tanggal Diegetik */
   .time-badge {
     display: inline-block;
     background: var(--accent-soft);
@@ -228,6 +241,32 @@
     font-size: 0.84rem;
     font-weight: 600;
     margin-bottom: 12px;
+  }
+
+  /* Penanda Pergantian Babak Eksplisit (Opsional di Awal Babak 2 dst.) */
+  .chapter-divider {
+    margin: 4px 0 14px 0;
+    padding: 11px 14px;
+    border-top: 1px solid var(--accent-border);
+    border-bottom: 1px solid var(--accent-border);
+    background: var(--bg-subtle);
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  .chapter-divider-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-heading);
+    margin-bottom: 4px;
+  }
+
+  .chapter-divider-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
   }
 
   /* Kartu Form Start & Prolog */
@@ -248,6 +287,19 @@
     margin-bottom: 16px;
   }
 
+  .gate-hint,
+  .prolog-cast-hint {
+    margin: 12px 0 0 0;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-align: center;
+  }
+
   .setup-prompt {
     font-weight: 600;
     color: var(--text-heading);
@@ -258,7 +310,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .setup-grid.char-grid {
@@ -305,6 +357,35 @@
     box-shadow: 0 0 0 2px var(--accent-soft);
   }
 
+  /* Preferensi Hemat Data pada Layar Start */
+  .gate-prefs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    justify-content: center;
+    padding: 10px 12px;
+    margin: 10px 0 12px 0;
+    border-radius: 7px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+    color: var(--text-main);
+  }
+
+  .pref-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  .pref-check input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
   .char-preview-box {
     margin: 10px 0 14px 0;
     padding: 8px 12px;
@@ -324,6 +405,19 @@
     margin-top: 14px;
   }
 
+  .options-list.stagger-opts {
+    opacity: 0;
+    transform: translateY(5px);
+    pointer-events: none;
+    transition: opacity 0.28s ease-out, transform 0.28s ease-out;
+  }
+
+  .options-list.stagger-opts.opts-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
   .opt-btn {
     display: block;
     width: 100%;
@@ -334,9 +428,9 @@
     border-radius: 7px;
     color: var(--text-main);
     font-size: 0.98em;
-    line-height: 1.45;
+    line-height: 1.48;
     cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
   }
 
   .opt-btn:hover:not(:disabled) {
@@ -364,7 +458,7 @@
     font-weight: 600;
     text-align: center;
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: background-color 0.15s ease;
   }
 
   .btn-primary:hover:not(:disabled) {
@@ -387,14 +481,14 @@
     cursor: pointer;
   }
 
-  /* Animasi Teks Per Kata Cepat (Default Aktif, Klik untuk Lewati) */
+  /* Animasi Ketikan Cepat Per Kata (Aktif) & Mode Instan Tanpa Fade (Mati) */
   .story-body {
     cursor: pointer;
   }
 
   .w-tok {
     opacity: 0;
-    animation: sjtWordIn 0.14s ease-out forwards;
+    animation: sjtTypeWord 0.05s linear forwards;
   }
 
   .story-body.anim-done .w-tok {
@@ -402,9 +496,23 @@
     opacity: 1 !important;
   }
 
-  @keyframes sjtWordIn {
+  @keyframes sjtTypeWord {
     from { opacity: 0; }
     to { opacity: 1; }
+  }
+
+  html[data-anim="off"] .w-tok,
+  html[data-anim="off"] .options-list.stagger-opts,
+  html[data-anim="off"] .options-list.stagger-opts.opts-visible {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  html[data-anim="off"] .story-body {
+    cursor: default;
   }
 
   .status-box {
@@ -415,9 +523,10 @@
     text-align: center;
   }
 
-  /* Overlay Loading & Dialog Peringatan */
+  /* Overlay Loading, Modal Peringatan, & Modal Info (Daftar Tokoh / Bantuan Ikon) */
   #sjt-loading-overlay,
-  #sjt-alert-overlay {
+  #sjt-alert-overlay,
+  #sjt-info-overlay {
     position: fixed;
     inset: 0;
     background: var(--overlay-bg);
@@ -430,20 +539,82 @@
   }
 
   #sjt-loading-overlay.active,
-  #sjt-alert-overlay.active {
+  #sjt-alert-overlay.active,
+  #sjt-info-overlay.active {
     display: flex;
   }
 
-  .sjt-modal-box {
+  .sjt-modal-box,
+  .sjt-info-box {
     background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: 12px;
-    padding: 26px 30px;
-    max-width: 420px;
+    padding: 24px 26px;
+    max-width: 460px;
     width: 100%;
-    text-align: center;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
     color: var(--text-main);
+  }
+
+  .sjt-modal-box {
+    text-align: center;
+  }
+
+  .sjt-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .sjt-info-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-heading);
+  }
+
+  .sjt-info-close {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sjt-info-close:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+    color: var(--text-heading);
+  }
+
+  .sjt-info-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-height: 62vh;
+    overflow-y: auto;
+  }
+
+  .sjt-info-list li {
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .sjt-info-list strong {
+    color: var(--text-heading);
   }
 
   .sjt-spinner {
@@ -481,7 +652,7 @@
 <body>
 
 <div id="app-shell">
-  <!-- Bilah Atas Bersih: Hanya Judul Cerita & 4 Kontrol Ikon -->
+  <!-- Bilah Atas Bersih: Judul Cerita & 7 Kontrol Ikon -->
   <header class="header-bar">
     <span class="hud-title">Gelanggang Lama</span>
     <div class="toolbar-controls" role="toolbar" aria-label="Pengaturan Tampilan dan Audio">
@@ -490,15 +661,19 @@
         <button type="button" id="btn-font-md" class="ctrl-btn font-btn font-md" title="Ukuran teks sedang (default)">A</button>
         <button type="button" id="btn-font-lg" class="ctrl-btn font-btn font-lg" title="Ukuran teks besar">A</button>
       </div>
-      <button type="button" id="btn-anim-toggle" class="ctrl-btn icon-btn" title="Animasi teks per kata" aria-label="Sakelar animasi teks"></button>
+      <button type="button" id="btn-cast-toggle" class="ctrl-btn icon-btn is-hidden" title="Daftar peran tokoh" aria-label="Daftar peran tokoh"></button>
+      <button type="button" id="btn-anim-toggle" class="ctrl-btn icon-btn" title="Animasi ketikan teks" aria-label="Sakelar animasi teks"></button>
+      <button type="button" id="btn-img-toggle" class="ctrl-btn icon-btn" title="Tampilkan atau sembunyikan gambar" aria-label="Kontrol gambar ilustrasi"></button>
       <button type="button" id="btn-theme-toggle" class="ctrl-btn icon-btn" title="Ganti tema terang atau gelap" aria-label="Ganti tema tampilan"></button>
       <button type="button" id="btn-audio-toggle" class="ctrl-btn icon-btn" title="Nyalakan atau matikan musik" aria-label="Kontrol musik latar"></button>
+      <button type="button" id="btn-help-toggle" class="ctrl-btn icon-btn" title="Panduan fungsi tombol" aria-label="Panduan fungsi tombol"></button>
     </div>
   </header>
 
-  <!-- Layar Awal: Gerbang Akses (ID/Nama & Token Saja; Prolog Dikirim Server Setelah Valid) -->
+  <!-- Layar Awal: Gerbang Akses (Prolog & Daftar Tokoh Dikirim Server Setelah Token Valid) -->
   <main id="view-start">
     <div class="gate-card">
+      <div class="scene-banner"><img class="lazy-banner" data-src="https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_START.webp" alt="Ilustrasi Sampul Gelanggang Lama"></div>
       <h2>Gelanggang Lama</h2>
       <p class="gate-lead">Masukkan ID Peserta dan Token Akses dari pengawas untuk memverifikasi sesi Anda sebelum memasuki ruang simulasi.</p>
 
@@ -513,7 +688,14 @@
         </div>
       </div>
 
+      <div class="gate-prefs" role="group" aria-label="Pengaturan Media Sebelum Mulai">
+        <label class="pref-check"><input type="checkbox" id="chk-pref-img" checked> Muat ilustrasi cerita</label>
+        <label class="pref-check"><input type="checkbox" id="chk-pref-audio" checked> Putar musik latar</label>
+      </div>
+
       <button type="button" id="btn-start-sim" class="btn-primary">Masuk ke Penugasan</button>
+
+      <p class="gate-hint">Anda dapat mengatur ukuran huruf, animasi ketikan teks, gambar, tema terang atau gelap, dan musik latar kapan saja lewat tombol di bilah atas. Klik ikon <strong>?</strong> untuk melihat keterangan lengkap tiap tombol.</p>
     </div>
   </main>
 
@@ -541,28 +723,45 @@
   </div>
 </div>
 
+<!-- Modal Info (Daftar Tokoh & Panduan Tombol Bilah Atas) -->
+<div id="sjt-info-overlay" role="dialog" aria-modal="true">
+  <div class="sjt-info-box">
+    <div class="sjt-info-header">
+      <h3 id="sjt-info-title" class="sjt-info-title"></h3>
+      <button type="button" id="btn-info-close" class="sjt-info-close">Tutup</button>
+    </div>
+    <ul id="sjt-info-list" class="sjt-info-list"></ul>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
 
-  /* 1. Konfigurasi Endpoint & Daftar Trek Audio Multi-Babak (+ bgm_final untuk Epilog) */
+  /* 1. Konfigurasi Endpoint, Default UI, & Daftar Trek Audio Multi-Babak (+ bgm_final) */
   var WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxAafvk1UoGJaJnO0WWgphhc1zaimwjyJw-n5-rjFGRHW05wfCR6sDOtmT4Fg2mCfYTzQ/exec";
+  var DEFAULT_THEME = "light"; /* "light" (default) atau "dark" */
+  var DEFAULT_ANIM = true;     /* true (ketikan cepat + opsi fade) atau false (instan tanpa fade) */
   var AUDIO_TRACKS = {
-    bgm_1: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM1.mp3",
-    bgm_2: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM2.mp3",
-    bgm_3: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM3.mp3",
-    bgm_4: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM4.mp3",
-    bgm_final: "https://cdn.jsdelivr.net/gh/jacarandaconsultant/Gamifikasi@main/01_Gelanggang%20Lama/Asset/N01_BGM_Epilog.mp3"
+    bgm_1: "https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM1.mp3",
+    bgm_2: "https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM2.mp3",
+    bgm_3: "https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM3.mp3",
+    bgm_4: "https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM4.mp3",
+    bgm_final: "https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/01_Gelanggang%20Lama/Asset/N01_BGM_Epilog.mp3"
   };
 
-  var PREFS_KEY = "jc_sjt_ui_prefs_v1";
+  var PREFS_KEY = "jc_sjt_ui_prefs_v2";
   var ICONS = {
-    audioOn:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    cast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    imgOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+    imgOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M10.41 6H19a2 2 0 0 1 2 2v8.59"/><path d="M18.66 18.66A2 2 0 0 1 17 19H5a2 2 0 0 1-2-2V5a2 2 0 0 1 .34-1.12"/><polyline points="21 15 16 10 13 13"/></svg>',
+    audioOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
     audioOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
     themeLight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
-    themeDark:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-    animOn:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    animOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M12.41 6.75L13 2l-2.43 2.92"/><path d="M18.57 12.91L21 10h-5.34"/><path d="M8 8l-5 6h9l-1 8 5-6"/></svg>'
+    themeDark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    animOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    animOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M12.41 6.75L13 2l-2.43 2.92"/><path d="M18.57 12.91L21 10h-5.34"/><path d="M8 8l-5 6h9l-1 8 5-6"/></svg>',
+    help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
   };
 
   /* 2. State Terkapsulasi (Tidak terekspos ke window) */
@@ -575,8 +774,10 @@
     startTimeWib: "",
     currentPassageId: "Start",
     activeScene: null,
+    castList: [],
     isSubmitting: false,
     loadingTimer: null,
+    revealTimer: null,
     pendingViolations: [],
     telemetry: {
       tab_switches: 0,
@@ -588,7 +789,7 @@
     },
     audioEl: null,
     currentTrackId: "",
-    audioMuted: false
+    desiredTrackId: ""
   };
 
   /* 3. Referensi Elemen DOM */
@@ -600,16 +801,30 @@
   var elLoadingText = document.getElementById("sjt-loading-text");
   var elAlertOverlay = document.getElementById("sjt-alert-overlay");
   var elAlertMsg = document.getElementById("sjt-alert-msg");
+  var elInfoOverlay = document.getElementById("sjt-info-overlay");
+  var elInfoTitle = document.getElementById("sjt-info-title");
+  var elInfoList = document.getElementById("sjt-info-list");
   var elBtnFontSm = document.getElementById("btn-font-sm");
   var elBtnFontMd = document.getElementById("btn-font-md");
   var elBtnFontLg = document.getElementById("btn-font-lg");
+  var elBtnCast = document.getElementById("btn-cast-toggle");
   var elBtnAnim = document.getElementById("btn-anim-toggle");
+  var elBtnImg = document.getElementById("btn-img-toggle");
   var elBtnTheme = document.getElementById("btn-theme-toggle");
   var elBtnAudio = document.getElementById("btn-audio-toggle");
+  var elBtnHelp = document.getElementById("btn-help-toggle");
+  var elChkImg = document.getElementById("chk-pref-img");
+  var elChkAud = document.getElementById("chk-pref-audio");
 
-  /* 4. Preferensi Tampilan (Tema Terang Default, 3 Ukuran Font, Animasi Per Kata) */
+  /* 4. Preferensi Tampilan (Mode Terang Default, Font, Animasi, Gambar Lazy, Audio Lazy) */
   function getPrefs() {
-    var def = { theme: "light", font: "md", anim: true };
+    var def = {
+      theme: DEFAULT_THEME === "dark" ? "dark" : "light",
+      font: "md",
+      anim: DEFAULT_ANIM === false ? false : true,
+      images: true,
+      audio: true
+    };
     try {
       var raw = localStorage.getItem(PREFS_KEY);
       if (!raw) return def;
@@ -617,7 +832,9 @@
       return {
         theme: parsed.theme === "dark" ? "dark" : "light",
         font: (parsed.font === "sm" || parsed.font === "lg") ? parsed.font : "md",
-        anim: parsed.anim === false ? false : true
+        anim: parsed.anim === false ? false : true,
+        images: parsed.images === false ? false : true,
+        audio: parsed.audio === false ? false : true
       };
     } catch (e) {
       return def;
@@ -628,41 +845,172 @@
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
   }
 
+  function applyImages() {
+    var p = getPrefs();
+    var banners = document.querySelectorAll(".scene-banner");
+    for (var i = 0; i < banners.length; i++) {
+      var wrap = banners[i];
+      var img = wrap.querySelector("img.lazy-banner");
+      if (!p.images) {
+        wrap.classList.add("is-disabled");
+      } else {
+        wrap.classList.remove("is-disabled");
+        if (img && !img.getAttribute("src")) {
+          var src = img.getAttribute("data-src");
+          if (src) img.setAttribute("src", src);
+        }
+      }
+    }
+  }
+
+  function syncStartPrefInputs() {
+    var p = getPrefs();
+    if (elChkImg) elChkImg.checked = p.images;
+    if (elChkAud) elChkAud.checked = p.audio;
+  }
+
   function syncToolbarUI() {
     var p = getPrefs();
+    var hasCast = Array.isArray(state.castList) && state.castList.length > 0;
+
     elBtnFontSm.classList.toggle("is-active", p.font === "sm");
     elBtnFontMd.classList.toggle("is-active", p.font === "md");
     elBtnFontLg.classList.toggle("is-active", p.font === "lg");
 
+    elBtnCast.innerHTML = ICONS.cast;
+    elBtnCast.classList.toggle("is-hidden", !hasCast);
+    elBtnCast.classList.toggle("is-on", hasCast);
+
     elBtnAnim.innerHTML = p.anim ? ICONS.animOn : ICONS.animOff;
     elBtnAnim.classList.toggle("is-on", p.anim);
     elBtnAnim.classList.toggle("is-off", !p.anim);
-    elBtnAnim.title = p.anim ? "Animasi teks: Aktif (klik untuk matikan)" : "Animasi teks: Mati (klik untuk nyalakan)";
+    elBtnAnim.title = p.anim ? "Animasi ketikan: Aktif (klik untuk matikan)" : "Animasi ketikan: Mati (klik untuk nyalakan)";
+
+    elBtnImg.innerHTML = p.images ? ICONS.imgOn : ICONS.imgOff;
+    elBtnImg.classList.toggle("is-on", p.images);
+    elBtnImg.classList.toggle("is-off", !p.images);
+    elBtnImg.title = p.images ? "Gambar ilustrasi: Aktif (klik untuk matikan)" : "Gambar ilustrasi: Mati (klik untuk nyalakan)";
 
     elBtnTheme.innerHTML = (p.theme === "dark") ? ICONS.themeDark : ICONS.themeLight;
     elBtnTheme.classList.add("is-on");
     elBtnTheme.title = (p.theme === "dark") ? "Mode Gelap aktif (klik ke Mode Terang)" : "Mode Terang aktif (klik ke Mode Gelap)";
 
-    elBtnAudio.innerHTML = state.audioMuted ? ICONS.audioOff : ICONS.audioOn;
-    elBtnAudio.classList.toggle("is-on", !state.audioMuted);
-    elBtnAudio.classList.toggle("is-off", state.audioMuted);
-    elBtnAudio.setAttribute("aria-pressed", String(!state.audioMuted));
-    elBtnAudio.title = state.audioMuted ? "Musik mati (klik untuk nyalakan)" : "Musik menyala (klik untuk matikan)";
+    elBtnAudio.innerHTML = p.audio ? ICONS.audioOn : ICONS.audioOff;
+    elBtnAudio.classList.toggle("is-on", p.audio);
+    elBtnAudio.classList.toggle("is-off", !p.audio);
+    elBtnAudio.setAttribute("aria-pressed", String(p.audio));
+    elBtnAudio.title = p.audio ? "Musik menyala (klik untuk matikan)" : "Musik mati (klik untuk nyalakan)";
+
+    elBtnHelp.innerHTML = ICONS.help;
+    elBtnHelp.classList.add("is-on");
   }
 
   function applyPrefs() {
     var p = getPrefs();
     document.documentElement.setAttribute("data-theme", p.theme);
     document.documentElement.setAttribute("data-font", p.font);
+    document.documentElement.setAttribute("data-anim", p.anim ? "on" : "off");
+    applyImages();
     syncToolbarUI();
+    syncStartPrefInputs();
+  }
+
+  function setImagesPref(enabled) {
+    var p = getPrefs();
+    p.images = Boolean(enabled);
+    savePrefs(p);
+    applyPrefs();
+  }
+
+  function setAudioPref(enabled) {
+    var p = getPrefs();
+    p.audio = Boolean(enabled);
+    savePrefs(p);
+    if (!p.audio) {
+      if (state.audioEl) {
+        try { state.audioEl.pause(); } catch (e) {}
+      }
+    } else if (state.desiredTrackId) {
+      playTrack(state.desiredTrackId);
+    }
+    syncToolbarUI();
+    syncStartPrefInputs();
+  }
+
+  /* 5. Modal Info (Daftar Tokoh & Panduan Tombol Bilah Atas) */
+  function closeInfoModal() {
+    elInfoOverlay.classList.remove("active");
+  }
+
+  function openCastModal() {
+    if (!Array.isArray(state.castList) || state.castList.length === 0) return;
+    elInfoTitle.textContent = "Daftar Peran Tokoh";
+    elInfoList.innerHTML = "";
+    state.castList.forEach(function (c) {
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = c.name + ": ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(c.role));
+      elInfoList.appendChild(li);
+    });
+    elInfoOverlay.classList.add("active");
+  }
+
+  function openHelpModal() {
+    var hasCast = Array.isArray(state.castList) && state.castList.length > 0;
+    elInfoTitle.textContent = "Panduan Tombol Bilah Atas";
+    var items = [
+      { label: "A A A", desc: "Mengatur ukuran huruf bacaan (kecil, sedang, atau besar)." },
+      { label: "Ikon Petir", desc: "Menyalakan atau mematikan animasi ketikan teks. Saat aktif, klik teks cerita untuk langsung memunculkan seluruh kalimat dan pilihan. Saat mati, semua langsung tampil tanpa efek fade." },
+      { label: "Ikon Gambar", desc: "Menampilkan atau menyembunyikan ilustrasi cerita untuk menghemat kuota internet." },
+      { label: "Ikon Matahari / Bulan", desc: "Beralih antara Mode Terang dan Mode Gelap." },
+      { label: "Ikon Speaker", desc: "Menyalakan atau mematikan musik latar." }
+    ];
+    if (hasCast) {
+      items.splice(1, 0, { label: "Ikon Tokoh", desc: "Membuka pengingat singkat peran tokoh yang terlibat dalam cerita." });
+    }
+    elInfoList.innerHTML = "";
+    items.forEach(function (it) {
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = it.label + ": ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(it.desc));
+      elInfoList.appendChild(li);
+    });
+    elInfoOverlay.classList.add("active");
+  }
+
+  /* 6. Animasi Ketikan Cepat Per Kata + Opsi Muncul Fade Menyusul */
+  function finishStoryAnim() {
+    if (state.revealTimer) {
+      clearTimeout(state.revealTimer);
+      state.revealTimer = null;
+    }
+    var bodyEl = elStageContainer.querySelector(".story-body");
+    var optsEl = elStageContainer.querySelector(".options-list.stagger-opts");
+    if (bodyEl) bodyEl.classList.add("anim-done");
+    if (optsEl) optsEl.classList.add("opts-visible");
   }
 
   function animateStoryBody() {
+    if (state.revealTimer) {
+      clearTimeout(state.revealTimer);
+      state.revealTimer = null;
+    }
     var p = getPrefs();
     var bodyEl = elStageContainer.querySelector(".story-body");
-    if (!bodyEl) return;
+    var optsEl = elStageContainer.querySelector(".options-list.stagger-opts");
+
+    if (!bodyEl) {
+      if (optsEl) optsEl.classList.add("opts-visible");
+      return;
+    }
+
     if (!p.anim) {
       bodyEl.classList.add("anim-done");
+      if (optsEl) optsEl.classList.add("opts-visible");
       return;
     }
 
@@ -701,17 +1049,23 @@
     }
 
     var totalWords = tokens.length;
-    var stepMs = Math.min(20, Math.max(6, Math.floor(1050 / Math.max(1, totalWords))));
+    var stepMs = Math.min(24, Math.max(8, Math.floor(1550 / Math.max(1, totalWords))));
     for (var t = 0; t < totalWords; t++) {
       tokens[t].style.animationDelay = (t * stepMs) + "ms";
     }
 
+    var totalMs = (totalWords * stepMs) + 120;
+    state.revealTimer = setTimeout(function () {
+      if (optsEl) optsEl.classList.add("opts-visible");
+      state.revealTimer = null;
+    }, totalMs);
+
     bodyEl.addEventListener("click", function () {
-      bodyEl.classList.add("anim-done");
+      finishStoryAnim();
     });
   }
 
-  /* 5. Utilitas Dasar */
+  /* 7. Utilitas Dasar */
   function formatWib(d) {
     try {
       return (d || new Date()).toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" });
@@ -780,51 +1134,53 @@
     elLoadingOverlay.classList.remove("active");
   }
 
-  /* 6. Pemutar Audio HTML5 Multi-Trek */
+  /* 8. Pemutar HTML5 Audio Lazy Load (0 Request Saat Audio Mati; Berlanjut Mulus dalam Satu Babak) */
   function playTrack(trackId) {
-    if (!trackId || !AUDIO_TRACKS[trackId]) return;
+    if (!trackId) return;
+    state.desiredTrackId = trackId;
+    var p = getPrefs();
+
+    if (!p.audio) {
+      if (state.audioEl) {
+        try { state.audioEl.pause(); } catch (e) {}
+      }
+      syncToolbarUI();
+      return;
+    }
+
+    if (!AUDIO_TRACKS[trackId]) return;
+
     if (state.currentTrackId === trackId && state.audioEl) {
-      if (!state.audioMuted && state.audioEl.paused) {
+      if (state.audioEl.paused) {
+        state.audioEl.volume = 0.35;
         state.audioEl.play().catch(function () {});
       }
       syncToolbarUI();
       return;
     }
+
     if (state.audioEl) {
       try {
         state.audioEl.pause();
         state.audioEl.src = "";
       } catch (e) {}
     }
+
     state.currentTrackId = trackId;
     var audio = new Audio(AUDIO_TRACKS[trackId]);
     audio.loop = true;
     audio.volume = 0.35;
     state.audioEl = audio;
-    if (!state.audioMuted) {
-      audio.play().catch(function () {});
-    }
+    audio.play().catch(function () {});
     syncToolbarUI();
   }
 
-  function toggleAudio() {
-    state.audioMuted = !state.audioMuted;
-    if (state.audioEl) {
-      if (state.audioMuted) {
-        state.audioEl.pause();
-      } else {
-        state.audioEl.volume = 0.35;
-        state.audioEl.play().catch(function () {});
-      }
-    }
-    syncToolbarUI();
-  }
-
-  /* 7. Render Layar Headless dari Payload Server (Prolog, SJT, Filler, & Epilog) */
+  /* 9. Render Layar Headless dari Payload Server (Prolog, SJT, Filler, & Epilog) */
   function renderStage() {
     var scene = state.activeScene;
     if (!scene) return;
 
+    closeInfoModal();
     state.currentPassageId = scene.passage_id;
     getPassageEnterTime(scene.passage_id);
 
@@ -837,11 +1193,13 @@
     elStageStatus.innerHTML = "";
     elStageContainer.innerHTML = scene.html;
 
-    /* Jika layar Prolog: tambahkan blok Character Setup interaktif (Sapaan kiri, Nama kanan, Pratinjau) */
     if (scene.is_prolog) {
       var setupCard = document.createElement("div");
       setupCard.className = "setup-card";
       var promptText = scene.prolog_prompt || "Sebelum memulai penugasan, siapa nama panggilan Anda dan ingin dipanggil dengan sapaan apa dalam percakapan nanti?";
+      var castHintHtml = (Array.isArray(state.castList) && state.castList.length > 0)
+        ? '<p class="prolog-cast-hint">Jika sewaktu-waktu Anda ingin melihat kembali peran masing-masing tokoh selama cerita berlangsung, klik tombol ikon tokoh di bilah atas.</p>'
+        : '';
 
       setupCard.innerHTML =
         '<p class="setup-prompt"></p>' +
@@ -858,7 +1216,8 @@
           '</div>' +
         '</div>' +
         '<div id="char-preview" class="char-preview-box">Contoh sapaan dalam cerita: "Kak Adi"</div>' +
-        '<button type="button" id="btn-complete-prolog" class="btn-primary">Mulai Penugasan</button>';
+        '<button type="button" id="btn-complete-prolog" class="btn-primary">Mulai Penugasan</button>' +
+        castHintHtml;
 
       setupCard.querySelector(".setup-prompt").textContent = promptText;
       elStageContainer.appendChild(setupCard);
@@ -887,7 +1246,7 @@
       });
     } else if (!scene.is_epilog && Array.isArray(scene.options) && scene.options.length > 0) {
       var optList = document.createElement("div");
-      optList.className = "options-list";
+      optList.className = "options-list stagger-opts";
 
       scene.options.forEach(function (opt) {
         var btn = document.createElement("button");
@@ -903,11 +1262,12 @@
       elStageContainer.appendChild(optList);
     }
 
+    applyPrefs();
     animateStoryBody();
     window.scrollTo(0, 0);
   }
 
-  /* 8. Langkah 1 (Start): Verifikasi ID & Token -> Ambil Prolog atau Auto-Resume */
+  /* 10. Langkah 1 (Start): Verifikasi ID & Token -> Ambil Prolog / Auto-Resume + Daftar Tokoh */
   function startSession() {
     var uid = document.getElementById("inp-user-id").value.trim();
     var tok = document.getElementById("inp-user-token").value.trim().toUpperCase();
@@ -952,6 +1312,7 @@
           state.elapsedOffsetSec = Number(res.elapsed_seconds || 0);
           state.startTimeWib = res.start_time_wib || nowWib;
           state.pendingViolations = [];
+          state.castList = Array.isArray(res.cast_list) ? res.cast_list : [];
           if (res.telemetry) {
             state.telemetry = res.telemetry;
           }
@@ -969,7 +1330,7 @@
       });
   }
 
-  /* 9. Langkah 2 (Prolog): Simpan Sapaan & Nama Karakter lalu Ambil Layar Soal Pertama */
+  /* 11. Langkah 2 (Prolog): Simpan Sapaan & Nama Karakter lalu Ambil Layar Soal Pertama */
   function submitProlog(charName, charTitle) {
     if (state.isSubmitting) return;
     var safeName = sanitizePlainText(charName, 40);
@@ -1026,7 +1387,7 @@
       });
   }
 
-  /* 10. Kirim Pilihan Buta (c0..c3) + Batch Pelanggaran & Muat Layar Berikutnya */
+  /* 12. Kirim Pilihan Buta (c0..c3) + Batch Pelanggaran & Muat Layar Berikutnya */
   function submitChoice(passageId, choiceId, isFinalStep) {
     if (state.isSubmitting) return;
     state.isSubmitting = true;
@@ -1125,7 +1486,7 @@
     elStageStatus.appendChild(retryBtn);
   }
 
-  /* 11. Telemetri Kejujuran (Aktif Khusus pada Layar Soal SJT & Filler) */
+  /* 13. Telemetri Kejujuran (Aktif Khusus pada Layar Soal SJT & Filler) */
   function isTrackingActive() {
     return state.currentPassageId !== "Start" &&
            state.currentPassageId !== "Prolog" &&
@@ -1171,32 +1532,50 @@
     }
   }
 
-  /* 12. Pengikatan Event Toolbar, Form, & Proteksi Anti-Inspeksi */
+  /* 14. Pengikatan Event Toolbar, Form, Modal, & Proteksi Anti-Inspeksi */
   applyPrefs();
 
   elBtnFontSm.addEventListener("click", function () { var p = getPrefs(); p.font = "sm"; savePrefs(p); applyPrefs(); });
   elBtnFontMd.addEventListener("click", function () { var p = getPrefs(); p.font = "md"; savePrefs(p); applyPrefs(); });
   elBtnFontLg.addEventListener("click", function () { var p = getPrefs(); p.font = "lg"; savePrefs(p); applyPrefs(); });
+  elBtnCast.addEventListener("click", openCastModal);
+  elBtnAnim.addEventListener("click", function () {
+    var p = getPrefs();
+    p.anim = !p.anim;
+    savePrefs(p);
+    if (!p.anim) finishStoryAnim();
+    applyPrefs();
+  });
+  elBtnImg.addEventListener("click", function () {
+    var p = getPrefs();
+    setImagesPref(!p.images);
+  });
   elBtnTheme.addEventListener("click", function () {
     var p = getPrefs();
     p.theme = (p.theme === "dark") ? "light" : "dark";
     savePrefs(p);
     applyPrefs();
   });
-  elBtnAnim.addEventListener("click", function () {
+  elBtnAudio.addEventListener("click", function () {
     var p = getPrefs();
-    p.anim = !p.anim;
-    savePrefs(p);
-    if (!p.anim) {
-      var b = elStageContainer.querySelector(".story-body");
-      if (b) b.classList.add("anim-done");
-    }
-    syncToolbarUI();
+    setAudioPref(!p.audio);
   });
-  elBtnAudio.addEventListener("click", toggleAudio);
+  elBtnHelp.addEventListener("click", openHelpModal);
+
+  if (elChkImg) {
+    elChkImg.addEventListener("change", function () { setImagesPref(this.checked); });
+  }
+  if (elChkAud) {
+    elChkAud.addEventListener("change", function () { setAudioPref(this.checked); });
+  }
+
   document.getElementById("btn-start-sim").addEventListener("click", startSession);
   document.getElementById("btn-alert-ok").addEventListener("click", function () {
     elAlertOverlay.classList.remove("active");
+  });
+  document.getElementById("btn-info-close").addEventListener("click", closeInfoModal);
+  elInfoOverlay.addEventListener("click", function (e) {
+    if (e.target && e.target.id === "sjt-info-overlay") closeInfoModal();
   });
 
   window.addEventListener("popstate", function () {

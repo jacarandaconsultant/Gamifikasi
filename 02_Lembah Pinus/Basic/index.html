@@ -444,16 +444,18 @@
 };
 
     /* =========================================================================
-       3. KONFIGURASI TREK AUDIO MULTI-BABAK
-       Berisi ID File Google Drive untuk masing-masing trek BGM (mendukung ID
-       Drive, tautan penuh Google Drive, maupun URL file audio langsung).
+       3. KONFIGURASI TREK AUDIO MULTI-BABAK (GITHUB ASSET)
+       Menggunakan tautan langsung GitHub Raw dari repositori jacarandaconsultant/Gamifikasi
+       beserta fallback otomatis ke path relatif folder Asset (../Asset/ & ./Asset/).
        ========================================================================= */
+    const GITHUB_AUDIO_BASE_URL = "https://raw.githubusercontent.com/jacarandaconsultant/Gamifikasi/main/02_Lembah%20Pinus/Asset";
+
     const AUDIO_TRACKS = {
-      bgm_1:     "1TbJjuREkD1z0Z7o1TwgiAySJmAsg9G4z", // Babak 1 Pengenalan (Prolog, N01_01 - N01_07)
-      bgm_2:     "1RwavU-f5BGk8Q26nZuJ0n8uAEWZJOlo9", // Babak 2 Eskalasi (N01_08 - N01_14)
-      bgm_3:     "1pzrWTuht2NtgNGoeBNiV0cUoZ60fMk2v", // Babak 3 Klimaks (N01_15 - N01_23)
-      bgm_4:     "1rVjiwOdftLnEHPSqFwsRRVHciP-iijJM", // Babak 4 Resolusi (N01_24 - N01_35)
-      bgm_final: "1akJrcgwOZl6lYElvrvVCGkwJS6ahxLtR"  // Epilog (Perjalanan Pulang)
+      bgm_1:     GITHUB_AUDIO_BASE_URL + "/N01_BGM1.mp3",     // Babak 1 Pengenalan (Prolog, N01_01 - N01_07)
+      bgm_2:     GITHUB_AUDIO_BASE_URL + "/N01_BGM2.mp3",     // Babak 2 Eskalasi (N01_08 - N01_14)
+      bgm_3:     GITHUB_AUDIO_BASE_URL + "/N01_BGM3.mp3",     // Babak 3 Klimaks (N01_15 - N01_23)
+      bgm_4:     GITHUB_AUDIO_BASE_URL + "/N01_BGM4.mp3",     // Babak 4 Resolusi (N01_24 - N01_35)
+      bgm_final: GITHUB_AUDIO_BASE_URL + "/N01_BGM_FINAL.mp3" // Epilog (Perjalanan Pulang)
     };
 
     /* =========================================================================
@@ -711,7 +713,7 @@
       },
       {
         "score": 2,
-        "text": "Mengingatkan peran penting keduanya lalu menyelaraskan urutan pengemasan dan pengantaran wadah makan."
+        "text": "Mengingatkan peran keduanya lalu menyelaraskan urutan pengemasan dan pengantaran wadah makan."
       },
       {
         "score": 1,
@@ -2639,6 +2641,21 @@
     function resolveAudioCandidates(val) {
       const v = String(val || "").trim();
       if (!v) return [];
+
+      // Dukungan tautan GitHub (raw.githubusercontent.com atau github.com/blob) + fallback path relatif folder Asset
+      const githubRawMatch = v.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/i);
+      const githubBlobMatch = v.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/(.+)$/i);
+      if (githubRawMatch || githubBlobMatch) {
+        const m = githubRawMatch || githubBlobMatch;
+        const rawUrl = "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/" + m[3] + "/" + m[4];
+        const fileName = m[4].split("/").pop();
+        return [
+          rawUrl,
+          "../Asset/" + fileName,
+          "./Asset/" + fileName
+        ];
+      }
+
       let driveId = "";
       const pathMatch = v.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
       const queryMatch = v.match(/[?&]id=([a-zA-Z0-9_-]+)/);

@@ -1,0 +1,3036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jejak di Lembah Pinus — Simulasi Asesmen Naratif (Basic v4.3.4)</title>
+  <style>
+    :root {
+      --bg-page: #0F172A;
+      --bg-card: #1E293B;
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --accent: #81D4FA;
+      --accent-strong: #38BDF8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      min-height: 100vh;
+    }
+
+    #story {
+      margin: 0 auto !important;
+      max-width: 740px;
+      padding: 16px 16px 56px 16px;
+    }
+
+    #passages {
+      line-height: 1.55;
+      font-size: 1.04em;
+      color: #E2E8F0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    h2 {
+      margin: 6px 0 12px 0;
+      font-size: 1.48em;
+      color: #81D4FA;
+      text-align: center;
+    }
+
+    p {
+      margin: 0 0 11px 0;
+    }
+
+    hr {
+      margin: 14px 0;
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Header Bar & Diegetic HUD */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hud-title {
+      font-size: 0.86em;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #CBD5E1;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 0.77em;
+    }
+
+    .hud-char {
+      border-color: rgba(129, 212, 250, 0.35);
+      color: #BAE6FD;
+    }
+
+    .btn-audio-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      color: #81D4FA;
+      padding: 4px 12px;
+      font-size: 0.82em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-audio-toggle:hover {
+      background: rgba(129, 212, 250, 0.2);
+      color: #FFFFFF;
+    }
+
+    /* Penanda Waktu Diegetik */
+    .time-badge {
+      display: inline-block;
+      background: rgba(129, 212, 250, 0.12);
+      border: 1px solid rgba(129, 212, 250, 0.3);
+      color: #81D4FA;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    /* Banner Ilustrasi (Tersembunyi otomatis saat URL gambar dikosongkan) */
+    .scene-banner {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .scene-banner[hidden] {
+      display: none !important;
+    }
+
+    .scene-banner img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    /* Kartu Pengenalan Tokoh & Form Setup */
+    .char-intro-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #81D4FA;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.95em;
+      line-height: 1.5;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media screen and (max-width: 600px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .setup-field label {
+      display: block;
+      font-size: 0.88em;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-bottom: 4px;
+    }
+
+    .setup-field input[type="text"],
+    .setup-field select {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      color: #F8FAFC;
+      padding: 8px 10px;
+      font-size: 0.96em;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .setup-field input[type="text"]:focus,
+    .setup-field select:focus {
+      outline: none;
+      border-color: #81D4FA;
+    }
+
+    .setup-field select option {
+      background: #1E293B;
+      color: #F8FAFC;
+    }
+
+    /* Tombol Opsi Tindakan */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .options-list button.opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+      line-height: 1.4;
+    }
+
+    .options-list button.opt-btn:hover {
+      background: rgba(129, 212, 250, 0.18);
+      border-color: #81D4FA;
+      color: #FFFFFF;
+      transform: translateX(3px);
+    }
+
+    .options-list button.opt-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .options-list button.btn-primary-start {
+      text-align: center;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(129, 212, 250, 0.45);
+      color: #BAE6FD;
+    }
+
+    .options-list button.btn-primary-start:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #FFFFFF;
+      transform: none;
+    }
+
+    /* Loading Overlay & Dialog Modal */
+    #sjt-loading-overlay,
+    #sjt-dialog-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      padding: 16px;
+    }
+
+    #sjt-loading-overlay.active,
+    #sjt-dialog-overlay.active {
+      display: flex;
+    }
+
+    .sjt-loading-box {
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 26px 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      color: #F8FAFC;
+    }
+
+    .sjt-spinner {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 16px auto;
+      border: 4px solid rgba(148, 163, 184, 0.25);
+      border-top-color: #38BDF8;
+      border-radius: 50%;
+      animation: sjtSpin 0.85s linear infinite;
+    }
+
+    @keyframes sjtSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    #sjt-loading-text {
+      font-size: 1.02rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #E2E8F0;
+      min-height: 2.8em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sjt-loading-sub {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #94A3B8;
+    }
+
+    .dialog-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-modal {
+      background: #38BDF8;
+      color: #0F172A;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-modal-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .local-debug-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px dashed rgba(129, 212, 250, 0.35);
+      text-align: left;
+      font-size: 0.86em;
+      color: #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+  <div id="story">
+    <div id="passages">
+      <!-- Diegetic HUD Header -->
+      <div class="header-bar">
+        <div class="hud-group" id="hud-group">
+          <span class="hud-title">Jejak di Lembah Pinus</span>
+        </div>
+        <button type="button" id="btn-audio-hud" class="btn-audio-toggle" onclick="window.AppTelemetry.toggleAudio()">🔊 / 🔇 Musik</button>
+      </div>
+
+      <!-- Konten Layar Aktif -->
+      <div id="passage-container"></div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="sjt-loading-overlay">
+    <div class="sjt-loading-box">
+      <div class="sjt-spinner"></div>
+      <div id="sjt-loading-text"></div>
+      <div class="sjt-loading-sub">Mohon tunggu, sistem sedang menyinkronkan data</div>
+    </div>
+  </div>
+
+  <!-- Alert / Local Test Modal -->
+  <div id="sjt-dialog-overlay">
+    <div class="sjt-loading-box">
+      <div id="sjt-dialog-message" style="font-size:0.98rem; line-height:1.5; color:#E2E8F0;"></div>
+      <div class="dialog-actions" id="sjt-dialog-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. KONFIGURASI BACKEND GOOGLE APPS SCRIPT
+       Ganti placeholder di bawah dengan URL Web App hasil deploy Code_Basic.gs
+       ========================================================================= */
+    const SPREADSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxrLhpQ6BC-v7Xkri6KdKqr40dc47MElSYa6sNhEkStmil2pbDzZvgwj9ZdkgtUh840/exec";
+    const TOTAL_STEPS = 35;
+
+    /* =========================================================================
+       2. SLOT GAMBAR ILUSTRASI PER LAYAR (37 GAMBAR)
+       Berisi ID File Google Drive untuk masing-masing layar (mendukung ID Drive,
+       tautan penuh Google Drive, maupun URL gambar langsung / path lokal).
+       ========================================================================= */
+    const SCENE_IMAGES = {
+  Start:  "12i_AfWA8uaye8WLukOVMBKlNs0367LLb", // Prolog (Pondok Kayu Lembah Pinus)
+  N01_01: "1Jzv_oRvn2UbH-JlwguY3jzU62p74Le5z", // S01 (SJT - TL) - Ruang Tengah Pondok
+  N01_02: "18ZK3xFHTehDg0yrqLKlUKabAxi30H1dz", // S02 (SJT - SO) - Dapur Pondok
+  N01_03: "1MMSf_dsWvVPD1H2zqmoauF1UOcWA_HwS", // F01 (Filler) - Selasar Dapur Pondok
+  N01_04: "16glQi-NxioQDmJEzgTWclgblRMveVsr1", // S03 (SJT - ACH) - Dapur Pondok
+  N01_05: "1Pcp1I3ZuQ7fcCqJD8dfGZmUlGhEBffR_", // S04 (SJT - TW) - Meja Saji Dapur
+  N01_06: "145N4VvXQKjnqqem956_4tky-muOagb69", // S05 (SJT - TL) - Selasar Tengah Pondok
+  N01_07: "1V5WKcEBfGVjVgKdf0fD2KGyhxNNCxCG9", // S06 (SJT - ACH) - Gudang Peralatan Pondok
+  N01_08: "1cd4O3johs7-RCj0rlPPtw27fNBdF_NbC", // F02 (Filler) - Selasar Depan Pondok
+  N01_09: "1F2fxZMfleRbmPS0JvNM9LM7EKbT4GOyG", // S07 (SJT - CSO) - Selasar Kamar Ujung
+  N01_10: "1OutTfNDT8wYz5s_Kpcisby2kUMIHwGvN", // S08 (SJT - CSO) - Ruang Tengah Pondok
+  N01_11: "1nbJ_skBQgDdx3h-p6VMHYW9srk4B_OBG", // S09 (SJT - TL) - Selasar Dalam Pondok
+  N01_12: "1tPp7S8uYjXOCknmZjeAUTf-Uju6UeXD_", // S10 (SJT - TW) - Ruang Makan Pondok
+  N01_13: "1d7URWX58TPEvo8h7jlw9UzH-9040hj_L", // S11 (SJT - CSO) - Teras Samping Pondok
+  N01_14: "1Z_6lbEvsvsYQAJh5I98I_Sk7i4Kc4q9y", // S12 (SJT - ACH) - Gudang Air Pondok
+  N01_15: "1aQeBDViMYYDsPDg_Wn-vXuX7cR50RWmk", // F03 (Filler) - Teras Depan Pondok
+  N01_16: "1eBdnPvlIdcn67OtXIT3DSjJqfuf1m4Xs", // S13 (SJT - ING) - Sudut Teras Samping
+  N01_17: "1YOlL5HdVY5DdQ_6QVAwojIyuguyaPUEa", // S14 (SJT - ING) - Teras Utama Pondok
+  N01_18: "1ahocfexe2G0rwYwWp6pKqA7t9ByV7EmL", // S15 (SJT - ING) - Meja Logistik Ruang Tengah
+  N01_19: "1lupToY7oIp8TZkpLioZRKwHa1gX0NRwf", // S16 (SJT - TW) - Dapur Pondok
+  N01_20: "1XIxcqR19G8Gh5RYLr8vwXcayRzY4t-cL", // S17 (SJT - SO) - Ruang Tengah Pondok
+  N01_21: "1fGzPmiFGCkkpVge8vtjB_ly7iWIfedMn", // S18 (SJT - TL) - Selasar Belakang Pondok
+  N01_22: "1r2tN_E-okDKDI-xF8znnemUvVUBUCxJB", // S19 (SJT - ACH) - Teras Belakang Pondok
+  N01_23: "1bNkXGLEZGPtrdRklyQV2RrRfkJTsYrt7", // S20 (SJT - SO) - Ruang Tengah Pondok
+  N01_24: "1We8A-fiqWOszUa3DmmxyMG7r9kInG3-5", // F04 (Filler) - Dapur Pondok
+  N01_25: "1iTlGbdJjdvk13WhZpbwrdJQvfs-kjpq1", // S21 (SJT - TW) - Jalur Setapak Hutan Pinus
+  N01_26: "1h-X8GsipOouiDD_N465osQ0Conkfgofw", // S22 (SJT - CSO) - Pos Istirahat Tebing Hutan
+  N01_27: "1NHdx6M4Awq2hCHTwHwm5simIGOa1W8nN", // S23 (SJT - TL) - Jembatan Kayu Lembah
+  N01_28: "1Jr2mEom_GAsHOMBTFat2B_KOyDWcPPHN", // S24 (SJT - ACH) - Tepi Sungai Seberang Jembatan
+  N01_29: "1R9wYCEy5xBk7GMSke-p9FGbG6oHYHHau", // S25 (SJT - ING) - Meja Posko Balai Desa
+  N01_30: "11vf67baVHfo2mOyRvk3J7ClxNiYfC-CC", // S26 (SJT - ING) - Gudang Logistik Balai Desa
+  N01_31: "1kboHP0joExIeP27DzWUv-MAAFudu9Tam", // S27 (SJT - TW) - Selasar Pendopo Balai Desa
+  N01_32: "19d4_KLXPRGMpyrVxFxiOSetGWzqQlKhW", // S28 (SJT - CSO) - Halaman Pendopo Balai Desa
+  N01_33: "1d3QRfRe1g3L_-jsygMQsfmIM74-peVQa", // S29 (SJT - SO) - Ruang Rapat Balai Desa
+  N01_34: "19ipm32rsVFVTUebLViv1KENm26iJ7caw", // S30 (SJT - SO) - Ruang Rapat Balai Desa
+  N01_35: "1q-60FhWGO_-2wYsA0RPIB0HS_6u3-Yp6", // F05 (Filler) - Teras Pendopo Balai Desa
+  Epilog:  "1O26OHMbD3aX9hGZRzS9JMsBjdB5MsGaR"  // Epilog (Perjalanan Pulang Lembah Pinus)
+};
+
+    /* =========================================================================
+       3. KONFIGURASI TREK AUDIO MULTI-BABAK
+       Berisi ID File Google Drive untuk masing-masing trek BGM (mendukung ID
+       Drive, tautan penuh Google Drive, maupun URL file audio langsung).
+       ========================================================================= */
+    const AUDIO_TRACKS = {
+      bgm_1:     "1TbJjuREkD1z0Z7o1TwgiAySJmAsg9G4z", // Babak 1 Pengenalan (Prolog, N01_01 - N01_07)
+      bgm_2:     "1RwavU-f5BGk8Q26nZuJ0n8uAEWZJOlo9", // Babak 2 Eskalasi (N01_08 - N01_14)
+      bgm_3:     "1pzrWTuht2NtgNGoeBNiV0cUoZ60fMk2v", // Babak 3 Klimaks (N01_15 - N01_23)
+      bgm_4:     "1rVjiwOdftLnEHPSqFwsRRVHciP-iijJM", // Babak 4 Resolusi (N01_24 - N01_35)
+      bgm_final: "1akJrcgwOZl6lYElvrvVCGkwJS6ahxLtR"  // Epilog (Perjalanan Pulang)
+    };
+
+    /* =========================================================================
+       4. PEMETAAN 6 DIMENSI KOMPETENSI & LABEL HUD FILLER
+       ========================================================================= */
+    const DIM_MAP = {
+      CSO: ["s07", "s08", "s11", "s22", "s28"],
+      ACH: ["s03", "s06", "s12", "s19", "s24"],
+      ING: ["s13", "s14", "s15", "s25", "s26"],
+      TW:  ["s04", "s10", "s16", "s21", "s27"],
+      TL:  ["s01", "s05", "s09", "s18", "s23"],
+      SO:  ["s02", "s17", "s20", "s29", "s30"]
+    };
+
+    const HUD_LABEL_MAP = {
+      f01: { 1: "Papan Jadwal", 2: "Keliling Kamar" },
+      f02: { 1: "Cek Selot", 2: "Keringkan Selasar" },
+      f03: { 1: "Kumpul Ruang Tengah", 2: "Kumpul Teras Depan" },
+      f04: { 1: "Termos Teh Jahe", 2: "Air Gula Aren" },
+      f05: { 1: "Kopi Sangrai Pinus", 2: "Anyaman Bambu Desa" }
+    };
+
+    /* =========================================================================
+       5. DATA NASKAH LENGKAP (Start, Prolog, S01-S30, F01-F05, Epilog)
+       ========================================================================= */
+    const STORY_DATA = {
+  "Start": {
+    "raw_id": "Start",
+    "canon_id": "Start",
+    "type": "Start",
+    "audio": ""
+  },
+  "Prolog": {
+    "raw_id": "Start",
+    "canon_id": "Prolog",
+    "type": "Prolog",
+    "audio": "bgm_1",
+    "time_badge": "Pondok Kayu Lembah Pinus · Hari 1, Pukul 15.15",
+    "paragraphs": [
+      "Hujan lebat yang mengguyur lereng perbukitan sejak siang hari memicu longsoran tebing tanah dan batu yang menutup total satu-satunya akses jalan keluar dari Pondok Kayu Lembah Pinus. Aliran listrik utama padam dan sinyal seluler terputus sepenuhnya sehingga seluruh penghuni terisolasi di kawasan lereng hingga jalur bantuan dapat dibuka dalam beberapa hari ke depan.",
+      "Sebagai koordinator lapangan resmi yang ditugaskan oleh PT Lembah Hijau Lestari selaku perusahaan swasta pengelola kawasan wisata ini, kamu memegang tanggung jawab penuh atas keselamatan tamu maupun ketertiban operasional pos. Tekanan kerja meningkat karena persediaan air bersih, bahan pangan, dan daya penerangan terbatas sementara tiga tamu menginap (keluarga Bu Widya bersama Kakek Hendro dan Nisa, serta Pak Arman) mulai merasakan dampak keterisolasian.",
+      "Dalam penugasan tahap awal ini, kamu didampingi oleh tiga rekan tim lapangan serta penjaga senior pondok. Bayu terbiasa bergerak cepat di medan luar ruang dengan inisiatif tinggi, Laras teliti mencatat kebutuhan kesehatan serta logistik tamu, Dito cekatan menangani pekerjaan fisik dapur maupun angkut barang, sedangkan Pak Maman mengenal seluk-beluk bangunan pondok dan cuaca lembah selama puluhan tahun."
+    ],
+    "next_canon": "S01"
+  },
+  "Epilog": {
+    "raw_id": "Epilog",
+    "canon_id": "Epilog",
+    "type": "Epilog",
+    "audio": "bgm_final",
+    "time_badge": "Perjalanan Pulang Lembah Pinus · Hari 3, Pukul 18.00",
+    "opening": "Menjelang malam, kendaraan jemputan bergerak meninggalkan Balai Desa Seberang Lembah membawa rombonganmu kembali ke kota, {{CHAR_TITLE}} {{CHAR_NAME}}. Tiga hari masa isolasi akibat longsor di Pondok Kayu Lembah Pinus akhirnya terlewati dengan seluruh penghuni tiba dalam keadaan selamat.",
+    "perf": {
+      "high": "Sepanjang penugasan, Bayu, Laras, dan Dito bergerak semakin mandiri dan teratur dalam menjalankan peran masing-masing tanpa terus bergantung pada komando langsung. Alur pembagian tugas, pemantauan tamu, hingga koordinasi bersama warga desa berjalan selaras menghadapi setiap perubahan situasi di lapangan.",
+      "mid": "Sepanjang penugasan, rutinitas operasional tim berjalan cukup tertib untuk menjawab kebutuhan mendesak di pondok maupun saat menyusuri jalur hutan. Beberapa bagian koordinasi masih memerlukan pendampingan dan penyesuaian ulang di tengah tekanan cuaca agar ritme kerja tetap terjaga.",
+      "low": "Sepanjang penugasan, urusan mendasar di pondok dapat diselesaikan melalui instruksi langsung dan pengawasan ketat di setiap tahap. Pola kerja yang terpusat membuat seluruh tugas utama berjalan sesuai arahan langsung dengan pengawasan ketat di setiap titik."
+    },
+    "dom": {
+      "SO": "Kekuatan utamamu tampak pada kemampuan membaca arah jangka panjang, menimbang risiko lingkungan, serta membangun kesiapsiagaan lintas pihak. Rancangan jalur evakuasi alternatif serta saluran komunikasi pondok dengan balai desa menjadi bekal berharga bagi keamanan wilayah lereng.",
+      "TL": "Kekuatan utamamu tampak pada ketepatan membagi peran sesuai kesiapan anggota tim serta menjaga ketenangan kelompok di bawah tekanan. Pembagian tanggung jawab yang jernih membuat seluruh rekan mampu melangkah selaras hingga titik akhir.",
+      "ING": "Kekuatan utamamu tampak pada keteguhan memegang prinsip kejujuran dan keadilan aturan meski berhadapan dengan bujukan maupun tekanan pribadi. Keterbukaan pencatatan logistik dan dana posko menjaga kepercayaan warga maupun penghuni pondok.",
+      "ACH": "Kekuatan utamamu tampak pada ketangkasan mencari cara kerja yang lebih hemat sumber daya serta menuntaskan hambatan fisik di lapangan. Perbaikan kecil pada tungku, aliran pipa, dan pembagian beban berhasil membawa rombongan menembus medan sulit.",
+      "TW": "Kekuatan utamamu tampak pada kesediaan membuka dialog untuk meredam gesekan dan menyatukan cara kerja lintas peran. Keselarasan antara tim pondok dan relawan desa membuat pekerjaan berat terasa jauh lebih ringan.",
+      "CSO": "Kekuatan utamamu tampak pada kepekaan menangkap kebutuhan penghuni yang rentan serta kesigapan menghadirkan rasa aman sejak awal keluhan muncul. Senyum lega keluarga Bu Widya saat Kakek Hendro dan Nisa tiba dengan selamat di posko desa menjadi bukti nyata perhatian tersebut."
+    },
+    "memento": {
+      "1": "Di pangkuanmu, bungkusan biji kopi sangrai lokal hasil kebun lereng Lembah Pinus menguarkan aroma hangat yang mengingatkanmu pada kekompakan warga dan tim selama masa isolasi.",
+      "2": "Di samping kursimu, kerajinan anyaman bambu buatan tangan warga desa seberang lembah menjadi pengingat nyata atas gotong royong yang menyelamatkan seluruh rombongan."
+    },
+    "closing": "Lampu kendaraan perlahan menembus kabut senja di jalan perbukitan yang mulai menjauh dari lembah. Seluruh catatan perjalananmu selama tiga hari di Lembah Pinus kini siap dikirimkan ke server panitia sebagai rekam jejak penugasan lapangan."
+  },
+  "S01": {
+    "raw_id": "N01_01",
+    "canon_id": "S01",
+    "item_key": "s01",
+    "type": "SJT",
+    "dim": "TL",
+    "audio": "bgm_1",
+    "time_badge": "Ruang Tengah Pondok · Hari 1, Pukul 15.30",
+    "dep_key": null,
+    "transitions": [],
+    "memori": {},
+    "narasi": "Hujan deras sejak siang memicu longsor tebing yang menutup satu-satunya jalan keluar dari Pondok Kayu Lembah Pinus. Sinyal seluler hilang dan listrik padam total. Di ruang tengah yang temaram, Bayu, Laras, dan Dito menunggu arahanmu setelah Pak Maman mengabarkan jalan utama tertimbun batu. Bayu berkata, \"{{CHAR_TITLE}} {{CHAR_NAME}}, aku langsung keliling cek pondok sekarang ya.\" Laras menimpali, \"Tunggu dulu, kita belum mendata stok air dan kondisi tamu.\"",
+    "pertanyaan": "Sebagai koordinator rombongan, langkah apa yang sebaiknya kamu ambil?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menunjuk Bayu mendampingi Laras memeriksa kondisi tamu serta logistik secara berpasangan."
+      },
+      {
+        "score": 2,
+        "text": "Mengajak seluruh rekan menyusun daftar prioritas darurat bersama sebelum membagi area pengecekan."
+      },
+      {
+        "score": 1,
+        "text": "Membagi tugas pengecekan pondok secara langsung sesuai kebiasaan kerja masing-masing anggota tim."
+      },
+      {
+        "score": 0,
+        "text": "Meminta tim menunggu di ruang tengah sementara kamu berkeliling memeriksa kondisi sendirian."
+      }
+    ],
+    "step_num": 1,
+    "next_canon": "S02"
+  },
+  "S02": {
+    "raw_id": "N01_02",
+    "canon_id": "S02",
+    "item_key": "s02",
+    "type": "SJT",
+    "dim": "SO",
+    "audio": "bgm_1",
+    "time_badge": "Dapur Pondok · Hari 1, Pukul 16.30",
+    "dep_key": "s01",
+    "transitions": [
+      {
+        "min": 1,
+        "max": 3,
+        "text": "Seluruh anggota tim langsung bergerak menyusuri area pondok sesuai pembagian peran awal sehingga data kondisi tamu dan titik bangunan terkumpul dalam waktu singkat. Di dapur, Pak Maman sudah menunggumu untuk meninjau persediaan bahan makanan."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Pengecekan terpusat yang kamu lakukan sendiri memastikan pencatatan kondisi awal berjalan seragam tanpa perbedaan tafsir di lapangan. Setelah menyelesaikan putaran pertama, kamu beranjak ke dapur untuk meninjau sisa persediaan bahan makanan bersama Pak Maman."
+      }
+    ],
+    "memori": {},
+    "narasi": "Menjelang petang, seluruh penghuni pondok, termasuk keluarga Bu Widya dan Pak Arman, sudah terdata aman di dalam bangunan. Di dapur, Pak Maman menunjukkan karung beras, bahan makanan kering, dan tumpukan kayu bakar tungku. Pak Maman berkata, \"Kalau bantuan luar baru bisa masuk beberapa hari lagi, persediaan beras dan kayu tungku ini harus diatur ketat dari sekarang, {{CHAR_TITLE}} {{CHAR_NAME}}.\"",
+    "pertanyaan": "Bagaimana caramu menyusun rencana pengelolaan logistik pondok menghadapi masa isolasi tersebut?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Memetakan kebutuhan kalori tiga hari sambil menyesuaikan jatah bahan dengan perkembangan cuaca."
+      },
+      {
+        "score": 2,
+        "text": "Menyusun jadwal distribusi bahan makanan dan kayu bakar secara bertahap setiap hari."
+      },
+      {
+        "score": 1,
+        "text": "Menghitung seluruh sisa bahan pokok lalu meminta dapur memasak secukupnya malam ini."
+      },
+      {
+        "score": 0,
+        "text": "Mencatat daftar rencana cadangan bahan pangan sambil membiarkan pola masak berjalan biasa."
+      }
+    ],
+    "step_num": 2,
+    "next_canon": "F01"
+  },
+  "F01": {
+    "raw_id": "N01_03",
+    "canon_id": "F01",
+    "item_key": "f01",
+    "type": "Filler",
+    "dim": null,
+    "audio": "bgm_1",
+    "time_badge": "Selasar Dapur Pondok · Hari 1, Pukul 17.45",
+    "dep_key": "s02",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Patokan jatah bahan harian memberi dapur acuan takaran yang terukur untuk menata porsi masakan sejak petang. Menjelang gelap, kamu bersiap mengabarkan jadwal makan dan giliran jaga malam kepada seluruh penghuni pondok."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Persiapan memasak makan malam langsung berjalan cepat tanpa proses penimbangan yang panjang di awal. Menjelang gelap, kamu bersiap mengabarkan jadwal makan dan giliran jaga malam kepada seluruh penghuni pondok."
+      }
+    ],
+    "memori": {},
+    "narasi": "Lampu darurat bertenaga baterai mulai dinyalakan di sepanjang selasar kayu ketika langit lembah berubah gelap pekat. Aroma asap tungku dapur perlahan menghangatkan ruang tengah, meredam suara hujan yang masih jatuh di atas atap sirap. Kamu perlu menetapkan cara penyampaian informasi malam kepada penghuni.",
+    "pertanyaan": "Cara penyampaian pengumuman malam mana yang kamu pilih?",
+    "options": [
+      {
+        "val": 1,
+        "text": "Menempelkan jadwal makan dan jaga malam di papan tulis ruang tengah.",
+        "hud": "Papan Jadwal"
+      },
+      {
+        "val": 2,
+        "text": "Menyampaikan jadwal makan dan jaga malam berkeliling ke pintu tiap kamar.",
+        "hud": "Keliling Kamar"
+      }
+    ],
+    "step_num": 3,
+    "next_canon": "S03"
+  },
+  "S03": {
+    "raw_id": "N01_04",
+    "canon_id": "S03",
+    "item_key": "s03",
+    "type": "SJT",
+    "dim": "ACH",
+    "audio": "bgm_1",
+    "time_badge": "Dapur Pondok · Hari 1, Pukul 18.30",
+    "dep_key": "f01",
+    "transitions": [],
+    "memori": {
+      "1": "Papan tulis jadwal di ruang tengah langsung menjadi pusat perhatian penghuni sambil menunggu makan malam siap.",
+      "2": "Kunjungan langsung ke setiap pintu kamar membuat penghuni bersiap tenang di ruang masing-masing menjelang makan malam."
+    },
+    "narasi": "Pukul setengah tujuh malam, tungku kayu dapur dipakai bergantian untuk menanak nasi, merebus air minum, dan menghangatkan air mandi Kakek Hendro. Karena setiap anggota menyalakan api terpisah tanpa urutan, kayu kering menyusut cepat. Dito mengeluh sambil mengipas bara, \"Asapnya makin tebal, tapi air rebusan buat termos belum juga mendidih karena pancinya gantian terus.\"",
+    "pertanyaan": "Langkah perbaikan apa yang kamu lakukan untuk meningkatkan efisiensi kerja tungku dapur?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menguji pola masak berurutan memanfaatkan panas sisa tungku untuk merebus air sekaligus."
+      },
+      {
+        "score": 2,
+        "text": "Mengatur ulang jadwal penggunaan tungku agar perebusan air dan memasak berjalan bergantian."
+      },
+      {
+        "score": 1,
+        "text": "Meminta petugas dapur mengurangi jumlah batang kayu bakar setiap kali menyalakan api."
+      },
+      {
+        "score": 0,
+        "text": "Membiarkan proses memasak malam ini berjalan agar makan malam cepat tersaji hangat."
+      }
+    ],
+    "step_num": 4,
+    "next_canon": "S04"
+  },
+  "S04": {
+    "raw_id": "N01_05",
+    "canon_id": "S04",
+    "item_key": "s04",
+    "type": "SJT",
+    "dim": "TW",
+    "audio": "bgm_1",
+    "time_badge": "Meja Saji Dapur · Hari 1, Pukul 19.30",
+    "dep_key": "s03",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Penataan urutan pemakaian tungku membuat perebusan air dan pemasakan berjalan teratur dalam satu siklus panas. Ketika seluruh hidangan siap disajikan, anggota tim berkumpul di meja saji untuk mengemas porsi makan malam."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Proses memasak berjalan terus tanpa jeda pengaturan ulang sehingga hidangan makan malam siap disajikan tepat waktu. Ketika seluruh hidangan siap dibagikan, anggota tim berkumpul di meja saji untuk mengemas wadah makan."
+      }
+    ],
+    "memori": {},
+    "narasi": "Pukul tujuh lewat setengah malam, pembagian porsi makan tersendat di meja saji yang sempit. Laras sibuk menakar bubur lunak Kakek Hendro, sementara Dito dan Bayu berdebat. Dito berseru, \"Aku sudah urutkan wadahnya dari kamar ujung, Bay!\" Bayu membalas cepat, \"Tamu sudah lapar, Dit, nunggu catatan kamu rapi malah bikin makanannya dingin.\"",
+    "pertanyaan": "Apa tindakan yang kamu ambil untuk meredakan perdebatan dan menyelaraskan tim dapur?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menghentikan alur sebentar lalu meminta tim menyepakati posisi meja kerja baru searah."
+      },
+      {
+        "score": 2,
+        "text": "Mengingatkan peran penting keduanya lalu menyelaraskan urutan pengemasan dan pengantaran wadah makan."
+      },
+      {
+        "score": 1,
+        "text": "Mengambil alih meja pengemasan utama secara langsung supaya pembagian makan malam selesai."
+      },
+      {
+        "score": 0,
+        "text": "Memuji kerja keras tim dan meminta mereka saling mengalah tanpa mengubah alur."
+      }
+    ],
+    "step_num": 5,
+    "next_canon": "S05"
+  },
+  "S05": {
+    "raw_id": "N01_06",
+    "canon_id": "S05",
+    "item_key": "s05",
+    "type": "SJT",
+    "dim": "TL",
+    "audio": "bgm_1",
+    "time_badge": "Selasar Tengah Pondok · Hari 1, Pukul 21.00",
+    "dep_key": "s04",
+    "transitions": [
+      {
+        "min": 3,
+        "max": 3,
+        "text": "Tim bergerak mengikuti alur meja saji searah yang baru diatur sehingga arus pengambilan wadah makan menuju kamar tamu berjalan teratur. Menjelang pukul sembilan malam, tim berkumpul di selasar tengah untuk membahas jadwal jaga malam."
+      },
+      {
+        "min": 0,
+        "max": 2,
+        "text": "Tim menyelesaikan pengemasan makan malam dengan tata letak meja saji yang ada sehingga seluruh wadah dapat segera diantar ke kamar tamu. Menjelang pukul sembilan malam, tim berkumpul di selasar tengah untuk membahas jadwal jaga malam."
+      }
+    ],
+    "memori": {},
+    "narasi": "Dito tampak mengantuk berat setelah seharian mengangkut kayu bakar, sementara Bayu bersikeras mengambil dua sif jaga malam berturut-turut demi membuktikan ketangguhannya. Bayu berkata, \"Aku kuat jaga sampai subuh, {{CHAR_TITLE}} {{CHAR_NAME}}.\" Laras menyahut cemas, \"Kalau kamu kelelahan menjelang pagi, pemantauan lereng dan pintu belakang malah rawan lengah.\"",
+    "pertanyaan": "Bagaimana caramu mengatur pembagian sif jaga malam agar keamanan pondok tetap terjaga?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Memetakan stamina tiap anggota lalu memasangkan sif bergilir dengan waktu istirahat seimbang."
+      },
+      {
+        "score": 2,
+        "text": "Mengajak seluruh anggota menyepakati durasi sif jaga malam yang adil sesuai kondisi."
+      },
+      {
+        "score": 1,
+        "text": "Menetapkan daftar urutan sif jaga malam secara tertulis untuk dipatuhi semua anggota."
+      },
+      {
+        "score": 0,
+        "text": "Menyetujui tawaran Bayu mengambil dua sif awal supaya anggota lain bisa tidur."
+      }
+    ],
+    "step_num": 6,
+    "next_canon": "S06"
+  },
+  "S06": {
+    "raw_id": "N01_07",
+    "canon_id": "S06",
+    "item_key": "s06",
+    "type": "SJT",
+    "dim": "ACH",
+    "audio": "bgm_1",
+    "time_badge": "Gudang Peralatan Pondok · Hari 1, Pukul 22.00",
+    "dep_key": "s05",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Kesepakatan jadwal jaga malam memberi kepastian waktu istirahat bagi seluruh anggota tim secara bergilir. Sebelum memulai sif pertama, kamu memeriksa gudang perlengkapan pondok bersama Pak Maman untuk mengecek persediaan penerangan darurat."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penetapan jadwal jaga malam langsung mengakhiri diskusi malam sehingga anggota yang tidak bertugas segera beristirahat. Sebelum memulai sif pertama, kamu memeriksa gudang perlengkapan pondok bersama Pak Maman untuk mengecek persediaan penerangan darurat."
+      }
+    ],
+    "memori": {},
+    "narasi": "Lampu darurat di sepanjang selasar dibiarkan menyala terang terus-menerus sejak sore sehingga cadangan baterai senter menyusut separuh hanya dalam satu malam. Pak Maman mengingatkan sambil menunjukkan kotak perkakas, \"Kalau semua lorong menyala penuh begini sampai pagi hari, besok malam kita kehabisan baterai sebelum aliran listrik utama pulih.\"",
+    "pertanyaan": "Tindakan apa yang kamu ambil untuk menjaga ketersediaan penerangan malam berikutnya?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menerapkan pola penerangan bergilir di titik utama serta mengumpulkan baterai cadangan terpusat."
+      },
+      {
+        "score": 2,
+        "text": "Mematikan lampu selasar yang jarang dilalui dan membatasi pemakaian senter saat patroli."
+      },
+      {
+        "score": 1,
+        "text": "Mencatat sisa jumlah baterai dan lilin di buku inventaris untuk dilaporkan besok."
+      },
+      {
+        "score": 0,
+        "text": "Membiarkan seluruh lampu selasar tetap menyala agar penghuni pondok tidak merasa cemas."
+      }
+    ],
+    "step_num": 7,
+    "next_canon": "F02"
+  },
+  "F02": {
+    "raw_id": "N01_08",
+    "canon_id": "F02",
+    "item_key": "f02",
+    "type": "Filler",
+    "dim": null,
+    "audio": "bgm_2",
+    "time_badge": "Selasar Depan Pondok · Hari 2, Pukul 06.15",
+    "dep_key": "s06",
+    "transitions": [
+      {
+        "min": 3,
+        "max": 3,
+        "text": "Pengaturan titik lampu bergilir dan pengumpulan baterai terpusat mengamankan cadangan daya untuk kebutuhan malam berikutnya. Saat fajar menyingsing pada hari kedua, kamu menemui Pak Maman di selasar depan untuk memeriksa kondisi fisik bangunan."
+      },
+      {
+        "min": 1,
+        "max": 2,
+        "text": "Pembatasan lampu di titik sepi dan pencatatan stok baterai membantu memperlambat penyusutan daya lampu darurat. Saat fajar menyingsing pada hari kedua, kamu menemui Pak Maman di selasar depan untuk memeriksa kondisi fisik bangunan."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Penerangan penuh di sepanjang selasar menjaga pandangan petugas jaga tetap terang sepanjang patroli malam. Saat fajar menyingsing pada hari kedua, kamu menemui Pak Maman di selasar depan untuk memeriksa kondisi fisik bangunan."
+      }
+    ],
+    "memori": {},
+    "narasi": "Malam pertama berlalu tanpa longsor susulan, meski suhu lembah turun drastis menembus celah papan kayu. Kabut putih masih menggantung rendah di antara batang pinus dan pemanas listrik pondok tetap padam total sebelum para tamu keluar kamar.",
+    "pertanyaan": "Pengecekan selasar pagi mana yang kamu dahulukan bersama Pak Maman?",
+    "options": [
+      {
+        "val": 1,
+        "text": "Memeriksa kekokohan selot pintu serta jendela kayu yang menghadap ke lereng.",
+        "hud": "Cek Selot"
+      },
+      {
+        "val": 2,
+        "text": "Membersihkan embun serta genangan air hujan di lantai selasar agar tidak licin.",
+        "hud": "Keringkan Selasar"
+      }
+    ],
+    "step_num": 8,
+    "next_canon": "S07"
+  },
+  "S07": {
+    "raw_id": "N01_09",
+    "canon_id": "S07",
+    "item_key": "s07",
+    "type": "SJT",
+    "dim": "CSO",
+    "audio": "bgm_2",
+    "time_badge": "Selasar Kamar Ujung · Hari 2, Pukul 06.45",
+    "dep_key": "f02",
+    "transitions": [],
+    "memori": {
+      "1": "Pak Maman baru saja selesai menguji selot jendela kayu ketika pintu kamar ujung terbuka perlahan.",
+      "2": "Lantai kayu selasar baru saja kering dilap ketika pintu kamar ujung terbuka perlahan."
+    },
+    "narasi": "Bu Widya berdiri di depan pintu kamar ujung dengan wajah cemas sambil memeluk jaket tebal, sementara Kakek Hendro tampak menggigil di tepi tempat tidur. Bu Widya berkata dengan suara bergetar, \"{{CHAR_TITLE}} {{CHAR_NAME}}, pemanas air mati total. Bapak saya punya riwayat tekanan darah dan gampang sesak kalau kedinginan ekstrem begini.\"",
+    "pertanyaan": "Bagaimana responsmu menangani permintaan mendesak dari keluarga Bu Widya?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Merebus air hangat segera sambil menanyakan riwayat kesehatan Kakek Hendro untuk penyesuaian."
+      },
+      {
+        "score": 2,
+        "text": "Merebus air panas di tungku dapur lalu mengantarkannya langsung ke kamar Bu Widya."
+      },
+      {
+        "score": 1,
+        "text": "Menjelaskan kondisi pemanas listrik padam secara ramah dan mencatat kebutuhannya di daftar."
+      },
+      {
+        "score": 0,
+        "text": "Menyampaikan bahwa seluruh penghuni juga merasakan dingin karena listrik padam akibat longsor."
+      }
+    ],
+    "step_num": 9,
+    "next_canon": "S08"
+  },
+  "S08": {
+    "raw_id": "N01_10",
+    "canon_id": "S08",
+    "item_key": "s08",
+    "type": "SJT",
+    "dim": "CSO",
+    "audio": "bgm_2",
+    "time_badge": "Ruang Tengah Pondok · Hari 2, Pukul 07.45",
+    "dep_key": "s07",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Penyediaan air hangat dari tungku dapur membantu meredakan rasa dingin Kakek Hendro sejak pagi hari. Tidak lama kemudian, Bu Widya mengajak ayah dan putrinya duduk di ruang tengah pondok."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penjelasan mengenai kondisi pemanas pondok menjaga penggunaan tungku dapur tetap sesuai jadwal pagi. Tidak lama kemudian, Bu Widya mengajak Kakek Hendro dan Nisa duduk di ruang tengah pondok."
+      }
+    ],
+    "memori": {},
+    "narasi": "Tak lama setelah mereka duduk di dekat jendela besar ruang tengah, suara gemuruh rendah terdengar dari arah tebing seberang lembah hingga kaca bergetar tipis. Nisa langsung memeluk lengan ibunya sambil menahan tangis, \"Bu, tanahnya gerak lagi ya?\" Bu Widya menoleh panik kepadamu, \"Posisi dekat kaca ini aman nggak, {{CHAR_TITLE}} {{CHAR_NAME}}?\"",
+    "pertanyaan": "Tindakan apa yang kamu lakukan untuk merespons ketakutan Nisa dan Bu Widya?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menggali sumber ketakutan Nisa lalu memindahkan tempat istirahat mereka ke ruang lebih tenang."
+      },
+      {
+        "score": 2,
+        "text": "Mengambilkan selimut tambahan segera sambil menemani Nisa mengobrol hingga rasa takutnya mereda."
+      },
+      {
+        "score": 1,
+        "text": "Memberikan satu selimut cadangan sesuai permintaan dan menyampaikan kabar kondisi tebing secara sopan."
+      },
+      {
+        "score": 0,
+        "text": "Menjelaskan bahwa stok selimut terbatas dan suara gemuruh tanah di luar masih aman."
+      }
+    ],
+    "step_num": 10,
+    "next_canon": "S09"
+  },
+  "S09": {
+    "raw_id": "N01_11",
+    "canon_id": "S09",
+    "item_key": "s09",
+    "type": "SJT",
+    "dim": "TL",
+    "audio": "bgm_2",
+    "time_badge": "Selasar Dalam Pondok · Hari 2, Pukul 08.30",
+    "dep_key": "s08",
+    "transitions": [
+      {
+        "min": 3,
+        "max": 3,
+        "text": "Pemindahan sudut istirahat ke bagian ruang dalam memberi keluarga Bu Widya jarak yang lebih tenang dari arah kaca jendela. Saat melangkah ke selasar dalam untuk menyesuaikan pemantauan kamar, kamu melihat Bayu dan Laras berdiskusi."
+      },
+      {
+        "min": 1,
+        "max": 2,
+        "text": "Pendampingan dan selimut tambahan membantu meredakan ketegangan keluarga Bu Widya di tempat duduk ruang tengah. Saat beranjak ke selasar dalam untuk mengatur pemantauan berkala, kamu melihat Bayu dan Laras berdiskusi."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Penyampaian informasi kondisi tebing secara singkat menjaga alokasi selimut cadangan pondok tetap utuh. Saat melangkah ke selasar dalam untuk memeriksa jadwal kru, kamu melihat Bayu dan Laras berdiskusi."
+      }
+    ],
+    "memori": {},
+    "narasi": "Bayu langsung mengambil alih lembar catatan pemantauan Kakek Hendro dari tangan Laras dengan nada terburu-buru. Bayu berkata, \"Biar aku saja yang pegang pemantauan tamu sekalian keliling cek pintu, Ras.\" Laras menunduk ragu lalu menjawab, \"Tapi tadi aku sudah catat jam minum obatnya, Bay, takutnya malah kelewat.\"",
+    "pertanyaan": "Bagaimana caramu menengahi perbedaan cara kerja antara Bayu dan Laras?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menetapkan Laras sebagai penanggung jawab utama sambil meminta Bayu mendukung kebutuhan teknis sejajar."
+      },
+      {
+        "score": 2,
+        "text": "Mengajak Bayu dan Laras berdiskusi singkat untuk menyepakati batas peran pendampingan hari ini."
+      },
+      {
+        "score": 1,
+        "text": "Memberikan lembar jadwal pengecekan kamar tertulis untuk dijalankan Laras sesuai jamnya."
+      },
+      {
+        "score": 0,
+        "text": "Mengalihkan tugas pemantauan tamu kepada Bayu supaya pengecekan kamar berjalan lebih cepat."
+      }
+    ],
+    "step_num": 11,
+    "next_canon": "S10"
+  },
+  "S10": {
+    "raw_id": "N01_12",
+    "canon_id": "S10",
+    "item_key": "s10",
+    "type": "SJT",
+    "dim": "TW",
+    "audio": "bgm_2",
+    "time_badge": "Ruang Makan Pondok · Hari 2, Pukul 09.30",
+    "dep_key": "s09",
+    "transitions": [
+      {
+        "min": 1,
+        "max": 3,
+        "text": "Kejelasan peran pendampingan membuat Laras tetap memegang pencatatan kondisi tamu secara terstruktur. Menjelang pukul setengah sepuluh, Laras mendatangi ruang makan untuk membahas kebutuhan menu khusus siang ini bersama Pak Maman."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Pengalihan tugas pemantauan kepada Bayu membuat pengecekan fisik kamar berjalan satu pintu. Menjelang pukul setengah sepuluh, Laras dan Pak Maman bertemu di ruang makan untuk membahas penyiapan menu siang."
+      }
+    ],
+    "memori": {},
+    "narasi": "Pak Maman ingin memasak satu menu seragam untuk seluruh penghuni demi menghemat pemakaian kayu bakar tungku. Sebaliknya, Laras meminta porsi khusus rendah garam dan bertekstur lunak bagi Kakek Hendro. Laras berkata kepadamu, \"Tekanan darah Kakek Hendro bisa naik kalau makan menu berbumbu pekat siang ini, {{CHAR_TITLE}} {{CHAR_NAME}}.\"",
+    "pertanyaan": "Langkah kerja sama apa yang kamu ambil untuk menjembatani kebutuhan dapur dan tamu?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menyelaraskan bahan dasar masakan utama agar porsi lunak lansia diolah bersamaan efisien."
+      },
+      {
+        "score": 2,
+        "text": "Mengajak Pak Maman dan Laras menyepakati penyesuaian bumbu khusus pada sebagian kecil porsi."
+      },
+      {
+        "score": 1,
+        "text": "Meminta Laras menuliskan daftar pantangan makanan Kakek Hendro untuk diserahkan ke dapur."
+      },
+      {
+        "score": 0,
+        "text": "Memutuskan memakai satu menu seragam demi menjaga batas pemakaian kayu bakar pondok."
+      }
+    ],
+    "step_num": 12,
+    "next_canon": "S11"
+  },
+  "S11": {
+    "raw_id": "N01_13",
+    "canon_id": "S11",
+    "item_key": "s11",
+    "type": "SJT",
+    "dim": "CSO",
+    "audio": "bgm_2",
+    "time_badge": "Teras Samping Pondok · Hari 2, Pukul 10.30",
+    "dep_key": "s10",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Pengolahan bahan yang diselaraskan memenuhi kebutuhan makan siang Kakek Hendro sekaligus menjaga pemakaian kayu tungku. Tak lama berselang, Pak Arman mendatangimu di teras samping sambil membawa ponselnya."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penetapan prosedur dapur yang ringkas menjaga jadwal masak siang selesai sesuai rencana. Tak lama berselang, Pak Arman mendatangimu di teras samping sambil membawa ponselnya."
+      }
+    ],
+    "memori": {},
+    "narasi": "Pak Arman mengeluhkan jaringan internet yang mati total sejak kemarin dan mendesak agar satu petugas mengantarnya naik ke punggung bukit belakang pondok untuk mencari sinyal telepon. Pak Arman berkata tegas, \"Saya harus kirim persetujuan kontrak kantor sebelum tengah hari, {{CHAR_TITLE}} {{CHAR_NAME}}, tolong antar saya ke atas.\"",
+    "pertanyaan": "Bagaimana caramu menanggapi permintaan Pak Arman mencari sinyal di punggung bukit?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menjelaskan risiko longsor bukit serta menyiapkan catatan pesan darurat untuk dikirim lewat kurir."
+      },
+      {
+        "score": 2,
+        "text": "Menolak naik ke bukit demi keselamatan lalu mencarikan alternatif titik terbuka aman terdekat."
+      },
+      {
+        "score": 1,
+        "text": "Menyampaikan larangan keluar area pondok secara sopan sesuai prosedur keselamatan cuaca ekstrem."
+      },
+      {
+        "score": 0,
+        "text": "Menjelaskan bahwa seluruh tamu juga tidak mendapat sinyal sehingga kantornya pasti memaklumi."
+      }
+    ],
+    "step_num": 13,
+    "next_canon": "S12"
+  },
+  "S12": {
+    "raw_id": "N01_14",
+    "canon_id": "S12",
+    "item_key": "s12",
+    "type": "SJT",
+    "dim": "ACH",
+    "audio": "bgm_2",
+    "time_badge": "Gudang Air Pondok · Hari 2, Pukul 11.15",
+    "dep_key": "s11",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Penjelasan risiko serta opsi alternatif menjaga keselamatan Pak Arman tetap berada di area pondok yang terlindungi. Menjelang siang, Pak Maman memanggilmu ke gudang air karena aliran pipa utama tiba-tiba mengecil."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penyampaian batasan keselamatan secara langsung memastikan seluruh penghuni tetap bertahan di dalam area pondok. Menjelang siang, Pak Maman memanggilmu ke gudang air karena aliran pipa utama tiba-tiba mengecil."
+      }
+    ],
+    "memori": {},
+    "narasi": "Endapan lumpur sisa hujan menyumbat saluran pipa dari mata air lereng bukit sehingga bak penampungan pondok nyaris kosong. Pak Maman menunjuk keran yang hanya menetes pelan, \"Stok air bersih di jeriken cadangan cuma cukup buat tiga jam ke depan kalau sumbatan pipa di atas belum dibersihkan segera.\"",
+    "pertanyaan": "Langkah perbaikan apa yang kamu ambil untuk memulihkan pasokan air bersih pondok?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Membersihkan saringan pipa bersama Bayu sambil memasang kain penyaring berlapis penahan lumpur."
+      },
+      {
+        "score": 2,
+        "text": "Mengajak Bayu memeriksa sambungan pipa terdekat sambil menampung tetesan air bersih ke jeriken."
+      },
+      {
+        "score": 1,
+        "text": "Meminta penghuni menghemat pemakaian air keran sambil menunggu endapan lumpur surut sendiri."
+      },
+      {
+        "score": 0,
+        "text": "Mengandalkan sisa air dalam jeriken cadangan karena membersihkan pipa saat gerimis berisiko."
+      }
+    ],
+    "step_num": 14,
+    "next_canon": "F03"
+  },
+  "F03": {
+    "raw_id": "N01_15",
+    "canon_id": "F03",
+    "item_key": "f03",
+    "type": "Filler",
+    "dim": null,
+    "audio": "bgm_3",
+    "time_badge": "Teras Depan Pondok · Hari 2, Pukul 12.15",
+    "dep_key": "s12",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Pemeriksaan saluran pipa memulihkan aliran air bersih dari mata air untuk mengisi kembali bak penampungan pondok. Memasuki pertengahan masa isolasi menjelang tengah hari, seorang warga dari desa seberang tiba di teras depan."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Pengaturan pemakaian air menjaga petugas terhindar dari lereng licin sekaligus mengamankan stok jeriken cadangan. Memasuki pertengahan masa isolasi menjelang tengah hari, seorang warga dari desa seberang tiba di teras depan."
+      }
+    ],
+    "memori": {},
+    "narasi": "Kang Ujang tiba dengan pakaian basah kuyup setelah menembus hutan untuk mengabarkan alat berat belum bisa membuka jalan utama hingga beberapa hari ke depan. Satu-satunya jalan keluar adalah evakuasi berjalan kaki lewat jalur setapak hutan saat cuaca mereda, dan kamu bersiap mengumpulkan seluruh penghuni.",
+    "pertanyaan": "Lokasi mana yang kamu pilih untuk mengumpulkan penghuni saat taklimat siang?",
+    "options": [
+      {
+        "val": 1,
+        "text": "Mengumpulkan seluruh penghuni di ruang tengah agar terhindar dari hembusan angin lembah.",
+        "hud": "Kumpul Ruang Tengah"
+      },
+      {
+        "val": 2,
+        "text": "Mengumpulkan seluruh penghuni di teras depan pondok yang lebih luas dan terang.",
+        "hud": "Kumpul Teras Depan"
+      }
+    ],
+    "step_num": 15,
+    "next_canon": "S13"
+  },
+  "S13": {
+    "raw_id": "N01_16",
+    "canon_id": "S13",
+    "item_key": "s13",
+    "type": "SJT",
+    "dim": "ING",
+    "audio": "bgm_3",
+    "time_badge": "Sudut Teras Samping · Hari 2, Pukul 13.00",
+    "dep_key": "f03",
+    "transitions": [],
+    "memori": {
+      "1": "Penghuni baru saja bubar dari ruang tengah yang hangat setelah mendengar penjelasan jalur hutan.",
+      "2": "Penghuni baru saja bubar dari teras depan setelah menyimak peta jalur hutan dari Kang Ujang."
+    },
+    "narasi": "Saat kamu memeriksa daftar urutan evakuasi di sudut teras samping, Pak Arman menyelipkan amplop tebal berisi uang tunai ke dekat buku catatanmu. Ia berbisik pelan, \"{{CHAR_TITLE}} {{CHAR_NAME}}, tolong atur saya berangkat duluan sore ini dikawal Kang Ujang, ini ada tanda terima kasih buat operasional tim.\"",
+    "pertanyaan": "Apa sikap yang kamu ambil menghadapi tawaran khusus dari Pak Arman?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menolak amplop uang tersebut tegas lalu mencatat aturan antrean evakuasi di papan terbuka."
+      },
+      {
+        "score": 2,
+        "text": "Menolak pemberian tersebut dan menjelaskan risiko kecemburuan jika ada tamu mendahului rombongan."
+      },
+      {
+        "score": 1,
+        "text": "Menolak uang pribadi tersebut lalu menyarankan bantuan dana disalurkan lewat posko desa nanti."
+      },
+      {
+        "score": 0,
+        "text": "Mengembalikan amplop tersebut sambil menegaskan singkat bahwa aturan antrean berlaku bagi semua."
+      }
+    ],
+    "step_num": 16,
+    "next_canon": "S14"
+  },
+  "S14": {
+    "raw_id": "N01_17",
+    "canon_id": "S14",
+    "item_key": "s14",
+    "type": "SJT",
+    "dim": "ING",
+    "audio": "bgm_3",
+    "time_badge": "Teras Utama Pondok · Hari 2, Pukul 13.45",
+    "dep_key": "s13",
+    "transitions": [
+      {
+        "min": 3,
+        "max": 3,
+        "text": "Penolakan tegas yang disertai pencatatan terbuka di papan informasi menegaskan kesetaraan antrean bagi seluruh penghuni. Dua puluh menit kemudian, Pak Arman kembali menemui petugas di teras utama sambil membawa kopernya."
+      },
+      {
+        "min": 0,
+        "max": 2,
+        "text": "Pengembalian amplop secara langsung memastikan tidak ada perlakuan khusus di luar aturan rombongan. Dua puluh menit kemudian, Pak Arman kembali menemui petugas di teras utama sambil membawa kopernya."
+      }
+    ],
+    "memori": {},
+    "narasi": "Pak Arman mendesak Pak Maman dan Dito agar koper roda besar miliknya tetap diangkut tim menyusuri jalur hutan nanti, padahal daya angkut tim terbatas untuk logistik darurat dan lansia. Pak Arman berseru kesal, \"Di dalam koper ini ada perangkat kerja saya, masa tenaga lapangan angkut satu koper saja tidak sanggup?\"",
+    "pertanyaan": "Bagaimana kamu menyelesaikan desakan Pak Arman terkait koper besarnya?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menerapkan aturan batas berat barang bawaan secara terbuka bagi seluruh penghuni tanpa pengecualian."
+      },
+      {
+        "score": 2,
+        "text": "Menjelaskan risiko keselamatan jalur tebing lalu menawarkan memindahkan dokumen pentingnya ke tas ransel."
+      },
+      {
+        "score": 1,
+        "text": "Mengurutkan daftar bawaan sesuai kebutuhan darurat dan menempatkan koper tersebut di urutan akhir."
+      },
+      {
+        "score": 0,
+        "text": "Menolak paksaan Pak Arman secara langsung di depan tamu lain agar tidak membebani petugas."
+      }
+    ],
+    "step_num": 17,
+    "next_canon": "S15"
+  },
+  "S15": {
+    "raw_id": "N01_18",
+    "canon_id": "S15",
+    "item_key": "s15",
+    "type": "SJT",
+    "dim": "ING",
+    "audio": "bgm_3",
+    "time_badge": "Meja Logistik Ruang Tengah · Hari 2, Pukul 14.30",
+    "dep_key": "s14",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Penerapan batas bawaan dan alternatif tas kecil membantu penghuni menyesuaikan barang secara tertib untuk jalur hutan. Saat mengemas paket bekal di meja logistik ruang tengah, Dito menyampaikan sebuah usulan kepadamu."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penetapan prioritas bawaan menjaga kapasitas angkut petugas tetap difokuskan pada kebutuhan darurat rombongan. Saat mengemas paket bekal di meja logistik ruang tengah, Dito menyampaikan sebuah usulan kepadamu."
+      }
+    ],
+    "memori": {},
+    "narasi": "Ketika mengemas paket makanan ringan dan suplemen darurat untuk perjalanan evakuasi besok, Dito berbisik kepadamu di meja logistik. Dito berkata pelan, \"{{CHAR_TITLE}} {{CHAR_NAME}}, kita sisihkan beberapa kemasan vitamin sama biskuit kalori tinggi buat tim sendiri dulu ya sebelum dibagikan ke tamu, soalnya kita yang paling berat kerja.\"",
+    "pertanyaan": "Apa keputusanmu menanggapi usulan Dito menyisihkan suplemen dan biskuit khusus tim?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menolak penyisihan diam-diam lalu membagi jatah bekal secara terbuka berdasarkan kebutuhan beban jalan."
+      },
+      {
+        "score": 2,
+        "text": "Menjelaskan bahwa seluruh logistik harus tercatat adil untuk semua penghuni selama masa evakuasi."
+      },
+      {
+        "score": 1,
+        "text": "Memasukkan seluruh kemasan suplemen ke kotak P3K umum sesuai prosedur penyimpanan logistik."
+      },
+      {
+        "score": 0,
+        "text": "Menyetujui penyisihan sebagian kecil biskuit supaya stamina anggota tim tetap terjaga saat memandu."
+      }
+    ],
+    "step_num": 18,
+    "next_canon": "S16"
+  },
+  "S16": {
+    "raw_id": "N01_19",
+    "canon_id": "S16",
+    "item_key": "s16",
+    "type": "SJT",
+    "dim": "TW",
+    "audio": "bgm_3",
+    "time_badge": "Dapur Pondok · Hari 2, Pukul 15.30",
+    "dep_key": "s15",
+    "transitions": [
+      {
+        "min": 1,
+        "max": 3,
+        "text": "Pengelolaan bekal secara terbuka memastikan seluruh cadangan suplemen dan makanan ringan tercatat dalam satu daftar rombongan. Tidak lama kemudian, kamu mendengar suara benturan dari arah dapur tempat Dito dan Pak Maman bertugas."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Penyisihan sebagian bekal memberi cadangan kalori tambahan bagi anggota tim yang memikul beban berat. Tidak lama kemudian, kamu mendengar suara benturan dari arah dapur tempat Dito dan Pak Maman bertugas."
+      }
+    ],
+    "memori": {},
+    "narasi": "Saat memindahkan jeriken air bersih untuk bekal besok, siku Dito menyenggol jeriken cadangan hingga tumpah membasahi lantai kayu dapur. Pak Maman langsung menegur keras, \"Sudah saya bilang taruh di sudut rak, Mas Dito!\" Dito membalas dengan nada tinggi, \"Aku juga nggak sengaja, Pak, ruangannya sempit begini!\"",
+    "pertanyaan": "Langkah apa yang kamu ambil untuk meredakan perselisihan antara Dito dan Pak Maman?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Meredakan ketegangan sejenak lalu meminta Dito dan Pak Maman menyepakati cara pemindahan jeriken."
+      },
+      {
+        "score": 2,
+        "text": "Mengingatkan peran keduanya menjaga stok air sebelum membagi tugas mengeringkan lantai dan mengisi ulang."
+      },
+      {
+        "score": 1,
+        "text": "Mengambil alih tugas pemindahan jeriken air secara langsung dan meminta Dito beristirahat sebentar."
+      },
+      {
+        "score": 0,
+        "text": "Menyerukan tim agar tetap kompak tanpa mengatur ulang alur penempatan jeriken di dapur."
+      }
+    ],
+    "step_num": 19,
+    "next_canon": "S17"
+  },
+  "S17": {
+    "raw_id": "N01_20",
+    "canon_id": "S17",
+    "item_key": "s17",
+    "type": "SJT",
+    "dim": "SO",
+    "audio": "bgm_3",
+    "time_badge": "Ruang Tengah Pondok · Hari 2, Pukul 16.15",
+    "dep_key": "s16",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Kesepakatan kerja sama di dapur memulihkan ritme penataan jeriken air bersih untuk bekal perjalanan. Setelah urusan dapur selesai, kamu meninjau daftar akhir logistik perjalanan bersama Kang Ujang di ruang tengah."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penanganan singkat menghentikan perdebatan di dapur sehingga pekerjaan pembersihan lantai segera dimulai. Setelah urusan dapur selesai, kamu meninjau daftar akhir logistik perjalanan bersama Kang Ujang di ruang tengah."
+      }
+    ],
+    "memori": {},
+    "narasi": "Berdasarkan perhitungan bobot bawaan, rombongan tidak sanggup mengangkut seluruh cadangan beras, selimut tebal, dan peralatan dapur pondok melewati jalur setapak hutan dalam satu perjalanan. Kang Ujang mengingatkan sambil menunjuk tumpukan karung, \"Kalau beban ransel terlalu berat di jalur tanah liat, langkah rombongan bisa melambat jauh.\"",
+    "pertanyaan": "Bagaimana caramu menetapkan prioritas logistik perjalanan dan pengamanan sisa stok pondok?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Memprioritaskan obat lansia dan bekal ringan jalan kaki sambil menyegel inventaris gudang tercatat."
+      },
+      {
+        "score": 2,
+        "text": "Membagi beban logistik utama ke seluruh ransel tim dan mengunci sisa stok gudang."
+      },
+      {
+        "score": 1,
+        "text": "Mencatat seluruh daftar barang yang ditinggal di gudang untuk dilaporkan ke pengelola desa."
+      },
+      {
+        "score": 0,
+        "text": "Membawa sebanyak mungkin stok pangan agar tim tidak kekurangan jika tersesat di hutan."
+      }
+    ],
+    "step_num": 20,
+    "next_canon": "S18"
+  },
+  "S18": {
+    "raw_id": "N01_21",
+    "canon_id": "S18",
+    "item_key": "s18",
+    "type": "SJT",
+    "dim": "TL",
+    "audio": "bgm_3",
+    "time_badge": "Selasar Belakang Pondok · Hari 2, Pukul 16.45",
+    "dep_key": "s17",
+    "transitions": [
+      {
+        "min": 1,
+        "max": 3,
+        "text": "Pencatatan dan pengamanan stok gudang memberikan kejelasan inventaris barang pondok sebelum rombongan berangkat. Di selasar belakang, kamu mendapati Laras berdiri menyendiri memandangi buku catatannya."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Pengemasan cadangan pangan secara maksimal memastikan persediaan makanan sepanjang jalur hutan terpenuhi. Di selasar belakang, kamu mendapati Laras berdiri menyendiri memandangi buku catatannya."
+      }
+    ],
+    "memori": {},
+    "narasi": "Laras merasa bersalah karena sempat terlambat memperbarui daftar kesiapan tamu setelah perubahan barang bawaan sore tadi. Ia menunduk lesu saat kamu mendekat, \"Maaf ya, {{CHAR_TITLE}} {{CHAR_NAME}}, catatan aku tadi malah bikin lambat, kayaknya sesi pengecekan kesehatan tamu sebelum malam lebih cocok dipegang yang lain saja.\"",
+    "pertanyaan": "Pendekatan kepemimpinan apa yang kamu ambil untuk memulihkan kesiapan Laras?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Mengulas ketelitian datanya yang membantu tim lalu mendampinginya membuka sesi pengecekan tamu."
+      },
+      {
+        "score": 2,
+        "text": "Mendengarkan kekhawatiran Laras secara terbuka sebelum menyepakati pembagian tugas pengecekan sore ini."
+      },
+      {
+        "score": 1,
+        "text": "Memberikan format daftar periksa standar agar Laras cukup mengisi kolom yang tersedia."
+      },
+      {
+        "score": 0,
+        "text": "Mengambil alih seluruh sesi pengecekan tamu supaya Laras tidak terbebani tekanan tambahan."
+      }
+    ],
+    "step_num": 21,
+    "next_canon": "S19"
+  },
+  "S19": {
+    "raw_id": "N01_22",
+    "canon_id": "S19",
+    "item_key": "s19",
+    "type": "SJT",
+    "dim": "ACH",
+    "audio": "bgm_3",
+    "time_badge": "Teras Belakang Pondok · Hari 2, Pukul 17.15",
+    "dep_key": "s18",
+    "transitions": [
+      {
+        "min": 1,
+        "max": 3,
+        "text": "Dukungan serta panduan struktur kerja membuat Laras kembali melanjutkan sesi pengecekan kesehatan tamu sesuai jadwal. Tiba-tiba angin lembah bertiup kencang disertai hujan deras yang menghantam teras belakang."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Pengambilalihan sesi pengecekan memastikan pendataan kesehatan tamu selesai tepat waktu sebelum malam. Tiba-tiba angin lembah bertiup kencang disertai hujan deras yang menghantam teras belakang."
+      }
+    ],
+    "memori": {},
+    "narasi": "Pasak tenda terpal penyimpanan logistik di teras belakang terlepas diterjang angin badai sehingga air hujan mulai membasahi karung selimut dan kotak bekal kering evakuasi. Bayu berteriak dari ambang pintu belakang, \"{{CHAR_TITLE}} {{CHAR_NAME}}, terpal belakang robek kena angin, kalau air masuk ke karung bekal, besok kita jalan tanpa cadangan makanan!\"",
+    "pertanyaan": "Tindakan cepat apa yang kamu lakukan untuk menyelamatkan logistik perjalanan tersebut?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Mengalihkan tim memindahkan karung ke ruang tengah sambil melapisinya dengan plastik cadangan."
+      },
+      {
+        "score": 2,
+        "text": "Menggerakkan tim mengikat ulang terpal lebih kuat dan memindahkan bekal rentan ke selasar."
+      },
+      {
+        "score": 1,
+        "text": "Meminta Bayu dan Dito menahan tiang terpal sementara kamu memindahkan kotak makanan perlahan."
+      },
+      {
+        "score": 0,
+        "text": "Menunggu angin mereda beberapa menit sebelum keluar memperbaiki terpal agar tim tidak kehujanan."
+      }
+    ],
+    "step_num": 22,
+    "next_canon": "S20"
+  },
+  "S20": {
+    "raw_id": "N01_23",
+    "canon_id": "S20",
+    "item_key": "s20",
+    "type": "SJT",
+    "dim": "SO",
+    "audio": "bgm_3",
+    "time_badge": "Ruang Tengah Pondok · Hari 2, Pukul 18.15",
+    "dep_key": "s19",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Penanganan cepat mengamankan isi karung logistik dari terpaan hujan badai di teras belakang. Pukul enam sore, seluruh tim berkumpul di ruang tengah untuk membahas waktu keberangkatan evakuasi."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penyelamatan bertahap menjaga keselamatan fisik tim dari terpaan angin kencang di teras belakang. Pukul enam sore, seluruh tim berkumpul di ruang tengah untuk membahas waktu keberangkatan evakuasi."
+      }
+    ],
+    "memori": {},
+    "narasi": "Hujan deras mereda menyisakan gerimis tipis, tetapi langit lembah sudah gelap total sementara perjalanan jalur hutan memakan waktu dua setengah jam. Bayu mendesak, \"Mumpung tinggal gerimis, kita jalan sekarang saja biar malam ini sampai balai desa.\" Laras menyanggah cemas, \"Jangan malam ini, jalur licin dan gelap berisiko bikin Kakek Hendro hipotermia.\"",
+    "pertanyaan": "Keputusan strategis apa yang kamu ambil terkait waktu keberangkatan evakuasi rombongan?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menetapkan keberangkatan pagi hari demi keselamatan lansia lalu membagi jadwal istirahat malam."
+      },
+      {
+        "score": 2,
+        "text": "Memutuskan berangkat besok pagi sambil menenangkan tamu dan menyusun urutan barisan berjalan."
+      },
+      {
+        "score": 1,
+        "text": "Menunda keputusan berangkat hingga pukul sembilan malam sambil memantau perubahan cuaca luar."
+      },
+      {
+        "score": 0,
+        "text": "Mempertimbangkan berangkat malam itu juga sebelum gelap pekat memaksa rombongan tertahan pagi."
+      }
+    ],
+    "step_num": 23,
+    "next_canon": "F04"
+  },
+  "F04": {
+    "raw_id": "N01_24",
+    "canon_id": "F04",
+    "item_key": "f04",
+    "type": "Filler",
+    "dim": null,
+    "audio": "bgm_4",
+    "time_badge": "Dapur Pondok · Hari 3, Pukul 05.30",
+    "dep_key": "s20",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Kepastian jadwal keberangkatan pagi memberi waktu istirahat malam yang teratur bagi seluruh penghuni sebelum menempuh jalur hutan. Menjelang fajar pada hari ketiga, kamu menemui Pak Maman di dapur untuk menyiapkan perbekalan perjalanan."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Pengamatan kondisi cuaca malam hari memastikan rombongan baru bersiap keluar setelah jarak pandang pagi terbuka. Menjelang fajar pada hari ketiga, kamu menemui Pak Maman di dapur untuk menyiapkan perbekalan perjalanan."
+      }
+    ],
+    "memori": {},
+    "narasi": "Hari ketiga dibuka dengan langit kelabu yang lebih tenang dan udara pagi yang dingin menusuk. Sebelum barisan mulai bergerak memasuki jalur setapak hutan pinus, kamu membantu Pak Maman menyiapkan termos minuman hangat untuk menjaga suhu tubuh penghuni di tengah perjalanan.",
+    "pertanyaan": "Bekal minuman hangat mana yang kamu siapkan untuk perjalanan pagi ini?",
+    "options": [
+      {
+        "val": 1,
+        "text": "Menyiapkan termos teh jahe hangat untuk menjaga kehangatan tenggorokan di jalur berkabut.",
+        "hud": "Termos Teh Jahe"
+      },
+      {
+        "val": 2,
+        "text": "Menyiapkan air hangat serta potongan gula aren untuk menjaga tenaga saat menanjak.",
+        "hud": "Air Gula Aren"
+      }
+    ],
+    "step_num": 24,
+    "next_canon": "S21"
+  },
+  "S21": {
+    "raw_id": "N01_25",
+    "canon_id": "S21",
+    "item_key": "s21",
+    "type": "SJT",
+    "dim": "TW",
+    "audio": "bgm_4",
+    "time_badge": "Jalur Setapak Hutan Pinus · Hari 3, Pukul 07.30",
+    "dep_key": "f04",
+    "transitions": [],
+    "memori": {
+      "1": "Aroma teh jahe hangat dari termos membantu meredakan hawa dingin saat rombongan berhenti sejenak di jalur hutan.",
+      "2": "Tegukan air gula aren hangat membantu menjaga tenaga rombongan saat meniti tanjakan hutan."
+    },
+    "narasi": "Permukaan jalur setapak hutan berlumpur licin sehingga langkah Kakek Hendro melambat drastis. Bayu yang berjalan di barisan depan terus melaju cepat mengikuti Kang Ujang, meninggalkan Laras dan Dito di tengah. Dito berteriak dari belakang, \"{{CHAR_TITLE}} {{CHAR_NAME}}, barisan depan terlalu jauh di atas, Laras kewalahan menahan langkah Kakek Hendro!\"",
+    "pertanyaan": "Langkah koordinasi apa yang kamu ambil untuk menjaga kekompakan barisan di hutan?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menetapkan sinyal peluit jeda barisan lalu mengatur rotasi pendampingan fisik di tanjakan licin."
+      },
+      {
+        "score": 2,
+        "text": "Meminta barisan depan memperlambat langkah dan menyesuaikan ritme jalan dengan kemampuan lansia."
+      },
+      {
+        "score": 1,
+        "text": "Menyampaikan pesan berantai dari belakang agar Bayu menunggu di tikungan jalur berikutnya."
+      },
+      {
+        "score": 0,
+        "text": "Membiarkan barisan depan tiba lebih dulu di desa agar bisa segera meminta bantuan."
+      }
+    ],
+    "step_num": 25,
+    "next_canon": "S22"
+  },
+  "S22": {
+    "raw_id": "N01_26",
+    "canon_id": "S22",
+    "item_key": "s22",
+    "type": "SJT",
+    "dim": "CSO",
+    "audio": "bgm_4",
+    "time_badge": "Pos Istirahat Tebing Hutan · Hari 3, Pukul 08.30",
+    "dep_key": "s21",
+    "transitions": [
+      {
+        "min": 1,
+        "max": 3,
+        "text": "Penyelarasan ritme langkah menjaga komunikasi antara barisan depan dan pendamping tengah tetap tersambung sepanjang jalur. Memasuki jam kedua perjalanan, langkah rombongan berhenti sejenak karena Nisa mengeluhkan kakinya."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Pergerakan cepat barisan depan segera membuka akses menuju pos desa untuk menyiapkan bantuan sambutan. Memasuki jam kedua perjalanan, langkah rombongan di bagian tengah berhenti sejenak karena Nisa mengeluhkan kakinya."
+      }
+    ],
+    "memori": {},
+    "narasi": "Sepatu Nisa kemasukan lumpur basah sehingga tumitnya lecet dan perih setiap kali melangkah. Bu Widya tampak panik di jalur tebing sempit lalu berseru, \"{{CHAR_TITLE}} {{CHAR_NAME}}, kaki Nisa berdarah, kita berhenti lama di sini saja dulu sampai perihnya hilang!\" Padahal kabut tebal mulai turun menutupi jarak pandang.",
+    "pertanyaan": "Bagaimana caramu menangani kondisi Nisa sekaligus menjaga kelancaran perjalanan keluarga tersebut?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Membalut luka kaki Nisa dengan plester tebal lalu mengatur posisi jalan dekat pendamping."
+      },
+      {
+        "score": 2,
+        "text": "Memberikan jeda istirahat singkat di titik landai aman untuk mengobati luka kaki Nisa."
+      },
+      {
+        "score": 1,
+        "text": "Menyerahkan kotak P3K kepada Bu Widya agar segera mengobati kaki Nisa sendiri."
+      },
+      {
+        "score": 0,
+        "text": "Menjelaskan bahwa rombongan harus terus berjalan cepat sebelum kabut tebal menutup jalur."
+      }
+    ],
+    "step_num": 26,
+    "next_canon": "S23"
+  },
+  "S23": {
+    "raw_id": "N01_27",
+    "canon_id": "S23",
+    "item_key": "s23",
+    "type": "SJT",
+    "dim": "TL",
+    "audio": "bgm_4",
+    "time_badge": "Jembatan Kayu Lembah · Hari 3, Pukul 09.45",
+    "dep_key": "s22",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Perawatan luka dan jeda singkat membantu Nisa melanjutkan langkah dengan nyaman bersama ibunya. Tidak lama kemudian, rombongan tiba di jembatan kayu penghubung desa seberang."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Langkah cepat menjaga rombongan melintasi punggung tebing sebelum kabut turun semakin pekat. Tidak lama kemudian, rombongan tiba di jembatan kayu penghubung desa seberang."
+      }
+    ],
+    "memori": {},
+    "narasi": "Papan jembatan kayu tampak basah dan berlumut akibat hujan semalam, sementara arus sungai di bawahnya mengalir deras dan tiga relawan desa menunggu di seberang. Kang Ujang mengingatkan keras, \"Jembatannya cuma kuat menahan beban dua orang dewasa sekaligus, yang rentan harus didampingi tepat waktu dan jangan berhenti di tengah!\"",
+    "pertanyaan": "Bagaimana kamu mengatur proses penyeberangan rombongan di jembatan kayu tersebut?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menyepakati sinyal tangan dengan relawan seberang lalu menempatkan pengaman estafet mendampingi lansia."
+      },
+      {
+        "score": 2,
+        "text": "Mengurutkan giliran menyeberang berdasarkan kerentanan fisik tamu sambil menjaga jarak antrean tepi."
+      },
+      {
+        "score": 1,
+        "text": "Meminta seluruh anggota tim menyeberang lebih dulu untuk membantu relawan menarik barang bawaan."
+      },
+      {
+        "score": 0,
+        "text": "Mempersilakan setiap orang menyeberang perlahan sambil berpegangan tali tanpa mengatur urutan resmi."
+      }
+    ],
+    "step_num": 27,
+    "next_canon": "S24"
+  },
+  "S24": {
+    "raw_id": "N01_28",
+    "canon_id": "S24",
+    "item_key": "s24",
+    "type": "SJT",
+    "dim": "ACH",
+    "audio": "bgm_4",
+    "time_badge": "Tepi Sungai Seberang Jembatan · Hari 3, Pukul 10.30",
+    "dep_key": "s23",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Pengaturan giliran penyeberangan memastikan seluruh anggota rombongan melintasi jembatan kayu secara tertib. Di sisi seberang, jalur tanah berlumpur menuju balai desa masih membentang di depan."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Pergerakan menyeberang segera membawa petugas ke sisi seberang sungai untuk menyambut peserta lain. Di sisi seberang, jalur tanah berlumpur menuju balai desa masih membentang di depan."
+      }
+    ],
+    "memori": {},
+    "narasi": "Jarak menuju Pendopo Balai Desa tinggal lima ratus meter melewati jalan tanah yang tergenang lumpur dalam. Kondisi fisik Kakek Hendro tampak mulai menurun karena kelelahan, sementara barang bawaan terasa makin berat. Laras melapor cemas, \"Napasku masih kuat, {{CHAR_TITLE}} {{CHAR_NAME}}, tapi langkah Kakek Hendro sudah sangat goyah di lumpur ini.\"",
+    "pertanyaan": "Langkah penyelesaian apa yang kamu ambil agar seluruh rombongan mencapai posko aman?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Mengalihkan beban ransel ke anggota terkuat sambil meminta relawan desa menjemput tandu darurat."
+      },
+      {
+        "score": 2,
+        "text": "Membagi ulang isi tas paling berat ke beberapa orang agar langkah rombongan tetap stabil."
+      },
+      {
+        "score": 1,
+        "text": "Mengajak rombongan berjalan pelan sambil berhenti beristirahat setiap seratus meter menuju posko."
+      },
+      {
+        "score": 0,
+        "text": "Meminta tim menyusul membawa tas yang tertinggal setelah semua orang sampai di balai."
+      }
+    ],
+    "step_num": 28,
+    "next_canon": "S25"
+  },
+  "S25": {
+    "raw_id": "N01_29",
+    "canon_id": "S25",
+    "item_key": "s25",
+    "type": "SJT",
+    "dim": "ING",
+    "audio": "bgm_4",
+    "time_badge": "Meja Posko Balai Desa · Hari 3, Pukul 11.45",
+    "dep_key": "s24",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Penyesuaian beban bawaan membantu Kakek Hendro dan seluruh penghuni tiba di Pendopo Balai Desa secara bersamaan menjelang tengah hari. Memasuki tahap akhir penugasan, pengurus desa Bu Ratna menyambut di meja koordinasi posko."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Fokus pada keselamatan orang memastikan seluruh penghuni tiba terlebih dahulu di Pendopo Balai Desa menjelang tengah hari. Memasuki tahap akhir penugasan, pengurus desa Bu Ratna menyambut di meja koordinasi posko."
+      }
+    ],
+    "memori": {},
+    "narasi": "Bu Ratna meminta laporan penggunaan dana darurat pondok selama masa isolasi untuk pembukuan posko bencana desa. Seorang rekan tim berbisik pelan kepadamu di samping meja, \"{{CHAR_TITLE}} {{CHAR_NAME}}, sisa uang tunainya tinggal sedikit, kita pakai beli makan siang tambahan tim dulu saja sebelum dicatat di laporan.\"",
+    "pertanyaan": "Apa tindakan yang kamu ambil terkait pelaporan sisa dana darurat tersebut?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menyerahkan seluruh sisa dana beserta catatan rincian pengeluaran terbuka sebelum mengajukan konsumsi."
+      },
+      {
+        "score": 2,
+        "text": "Mencatat seluruh sisa dana dan barang titipan dalam berita acara serah terima posko."
+      },
+      {
+        "score": 1,
+        "text": "Melaporkan total sisa dana secara lisan dan berjanji mengirimkan rincian setelah beristirahat."
+      },
+      {
+        "score": 0,
+        "text": "Menggunakan sisa dana untuk makan siang tim lalu melaporkan sisanya sebagai biaya lapangan."
+      }
+    ],
+    "step_num": 29,
+    "next_canon": "S26"
+  },
+  "S26": {
+    "raw_id": "N01_30",
+    "canon_id": "S26",
+    "item_key": "s26",
+    "type": "SJT",
+    "dim": "ING",
+    "audio": "bgm_4",
+    "time_badge": "Gudang Logistik Balai Desa · Hari 3, Pukul 13.00",
+    "dep_key": "s25",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Pencatatan serah terima yang lengkap memudahkan pengurus posko memverifikasi administrasi dana darurat pondok. Saat membongkar tas perlengkapan tim di sudut gudang posko, kamu menemukan selisih barang inventaris."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penyampaian laporan singkat memberi waktu bagi timmu untuk segera beristirahat di pendopo. Saat membongkar tas perlengkapan tim di sudut gudang posko, kamu menemukan selisih barang inventaris."
+      }
+    ],
+    "memori": {},
+    "narasi": "Di dasar salah satu tas perlengkapan timmu terselip dua helai selimut cadangan berlabel Pondok Kayu Lembah Pinus yang terbawa tanpa sengaja saat berkemas terburu-buru pagi tadi. Dito berbisik saat melihatnya, \"Berita acara inventaris sudah ditandatangani Pak Maman tadi, {{CHAR_TITLE}} {{CHAR_NAME}}, mending kita simpan saja dulu daripada repot.\"",
+    "pertanyaan": "Bagaimana sikapmu setelah menemukan dua selimut pondok yang terbawa di tas tim?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Mengembalikan kedua selimut segera sambil merevisi berita acara inventaris bersama Pak Maman."
+      },
+      {
+        "score": 2,
+        "text": "Menyerahkan kedua selimut tersebut kepada Pak Maman dan mengakui kekeliruan saat berkemas."
+      },
+      {
+        "score": 1,
+        "text": "Menaruh kedua selimut tersebut di tumpukan logistik posko tanpa mengubah catatan lama."
+      },
+      {
+        "score": 0,
+        "text": "Menyimpan kedua selimut di tas tim untuk dikembalikan saat kunjungan ke pondok berikutnya."
+      }
+    ],
+    "step_num": 30,
+    "next_canon": "S27"
+  },
+  "S27": {
+    "raw_id": "N01_31",
+    "canon_id": "S27",
+    "item_key": "s27",
+    "type": "SJT",
+    "dim": "TW",
+    "audio": "bgm_4",
+    "time_badge": "Selasar Pendopo Balai Desa · Hari 3, Pukul 14.00",
+    "dep_key": "s26",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Pengembalian selimut kepada Pak Maman menjaga kesesuaian fisik barang inventaris pondok di gudang posko. Di selasar pendopo, kamu melihat para relawan desa tampak kewalahan mendata pengungsi dusun lain."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Penyimpanan barang tanpa perubahan administrasi membuat proses pemberesan di sudut gudang cepat selesai. Di selasar pendopo, kamu melihat para relawan desa tampak kewalahan mendata pengungsi dusun lain."
+      }
+    ],
+    "memori": {},
+    "narasi": "Tiga relawan desa kesulitan menggabungkan data warga terdampak longsor dari dusun tetangga karena kolom catatan manual mereka berbeda dengan lembar pendataan rombongan pondok. Bu Ratna menoleh ke arahmu sambil memegang tumpukan kertas, \"Maaf {{CHAR_TITLE}} {{CHAR_NAME}}, format data kami beda kolom sehingga antrean warga di meja registrasi makin panjang.\"",
+    "pertanyaan": "Langkah kerja sama apa yang kamu ambil untuk membantu kelancaran pendataan posko desa?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Menyelaraskan kolom lembar data bersama relawan lalu membagi anggota tim membantu pencatatan."
+      },
+      {
+        "score": 2,
+        "text": "Menugaskan Laras membantu menyalin data warga ke format lembar posko agar cepat rapi."
+      },
+      {
+        "score": 1,
+        "text": "Menyerahkan salinan lembar pendataan rombongan pondok sebagai contoh format bagi relawan desa."
+      },
+      {
+        "score": 0,
+        "text": "Meminta anggota tim beristirahat penuh karena tugas pendataan warga merupakan wewenang relawan."
+      }
+    ],
+    "step_num": 31,
+    "next_canon": "S28"
+  },
+  "S28": {
+    "raw_id": "N01_32",
+    "canon_id": "S28",
+    "item_key": "s28",
+    "type": "SJT",
+    "dim": "CSO",
+    "audio": "bgm_4",
+    "time_badge": "Halaman Pendopo Balai Desa · Hari 3, Pukul 15.15",
+    "dep_key": "s27",
+    "transitions": [
+      {
+        "min": 1,
+        "max": 3,
+        "text": "Dukungan format dan tenaga pencatatan membantu relawan desa mempercepat pendataan warga di meja registrasi. Menjelang pukul tiga lewat seperempat, mobil jemputan keluarga Bu Widya tiba di halaman balai desa."
+      },
+      {
+        "min": 0,
+        "max": 0,
+        "text": "Waktu istirahat siang membantu memulihkan tenaga anggota tim setelah perjalanan menembus jalur hutan. Menjelang pukul tiga lewat seperempat, mobil jemputan keluarga Bu Widya tiba di halaman balai desa."
+      }
+    ],
+    "memori": {},
+    "narasi": "Kakek Hendro sudah tampak jauh lebih segar setelah diperiksa petugas kesehatan desa, sementara Nisa melambaikan tangan riang dari pintu mobil. Sebelum berangkat, Bu Widya menghampirimu dan bertanya, \"Terima kasih banyak ya, {{CHAR_TITLE}} {{CHAR_NAME}}, menurut pendapatmu perjalanan pulang lewat jalur memutar selatan aman buat kondisi Bapak sore ini?\"",
+    "pertanyaan": "Bagaimana responsmu menanggapi pertanyaan Bu Widya sebelum mereka berangkat pulang?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Memberikan rekomendasi rute memutar paling landai disertai saran jeda istirahat dan kontak kesehatan."
+      },
+      {
+        "score": 2,
+        "text": "Menyarankan penundaan keberangkatan beberapa jam hingga kondisi fisik Kakek Hendro pulih penuh."
+      },
+      {
+        "score": 1,
+        "text": "Menyampaikan informasi kondisi jalur memutar selatan berdasarkan laporan warga yang baru tiba."
+      },
+      {
+        "score": 0,
+        "text": "Mengucapkan selamat jalan dan menyarankan keluarga mengikuti arahan pengemudi selama perjalanan."
+      }
+    ],
+    "step_num": 32,
+    "next_canon": "S29"
+  },
+  "S29": {
+    "raw_id": "N01_33",
+    "canon_id": "S29",
+    "item_key": "s29",
+    "type": "SJT",
+    "dim": "SO",
+    "audio": "bgm_4",
+    "time_badge": "Ruang Rapat Balai Desa · Hari 3, Pukul 16.00",
+    "dep_key": "s28",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Informasi jalur dan saran persiapan perjalanan memberi kepastian bagi keluarga Bu Widya sebelum bertolak pulang. Setelah itu, Pak Kades dan Pak Maman mengajakmu berdiskusi di ruang rapat balai desa."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Perpisahan yang singkat membantu keluarga Bu Widya segera berangkat mengejar waktu perjalanan sore. Setelah itu, Pak Kades dan Pak Maman mengajakmu berdiskusi di ruang rapat balai desa."
+      }
+    ],
+    "memori": {},
+    "narasi": "Di ruang rapat balai desa, Pak Kades membentangkan peta topografi Lembah Pinus yang menunjukkan kerentanan penginapan lereng saat jalan utama tertutup. Pak Kades bertanya kepadamu, \"Menurut pengamatan tim kalian selama tiga hari di atas, {{CHAR_TITLE}} {{CHAR_NAME}}, pembenahan jangka panjang apa yang paling mendesak dilakukan pengelola dan desa?\"",
+    "pertanyaan": "Usulan strategis jangka panjang apa yang kamu sampaikan dalam rapat evaluasi tersebut?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Mengusulkan pemetaan jalur evakuasi alternatif berpenanda jelas serta cadangan energi mandiri pondok."
+      },
+      {
+        "score": 2,
+        "text": "Menyarankan penambahan kapasitas gudang logistik tujuh hari dan perlengkapan medis lansia pondok."
+      },
+      {
+        "score": 1,
+        "text": "Merekomendasikan pemeriksaan berkala pada papan jembatan kayu hutan untuk kesiapan keadaan darurat."
+      },
+      {
+        "score": 0,
+        "text": "Menyampaikan bahwa keselamatan tamu bergantung pada ketenangan petugas menghadapi situasi tak terduga."
+      }
+    ],
+    "step_num": 33,
+    "next_canon": "S30"
+  },
+  "S30": {
+    "raw_id": "N01_34",
+    "canon_id": "S30",
+    "item_key": "s30",
+    "type": "SJT",
+    "dim": "SO",
+    "audio": "bgm_4",
+    "time_badge": "Ruang Rapat Balai Desa · Hari 3, Pukul 16.45",
+    "dep_key": "s29",
+    "transitions": [
+      {
+        "min": 2,
+        "max": 3,
+        "text": "Usulan pembenahan fasilitas dan cadangan logistik memberikan masukan konkret bagi rencana mitigasi pengelola pondok. Sebelum menutup rapat evaluasi, Pak Kades menanyakan pola komunikasi antarpos."
+      },
+      {
+        "min": 0,
+        "max": 1,
+        "text": "Pandangan mengenai kesiapan lapangan memberi gambaran situasi selama masa isolasi bagi peserta rapat. Sebelum menutup rapat evaluasi, Pak Kades menanyakan pola komunikasi antarpos."
+      }
+    ],
+    "memori": {},
+    "narasi": "Terputusnya sinyal seluler selama tiga hari membuat warga desa bawah tidak mengetahui kondisi penghuni pondok hingga Kang Ujang nekat menembus hutan. Pak Kades menatapmu serius lalu berkata, \"Bagaimana caranya supaya komunikasi peringatan dini antara pos pondok dan balai desa tetap nyambung saat jaringan telepon mati total, {{CHAR_TITLE}} {{CHAR_NAME}}?\"",
+    "pertanyaan": "Rancangan kemitraan komunikasi apa yang kamu usulkan untuk menghubungkan pondok dan desa?",
+    "options": [
+      {
+        "score": 3,
+        "text": "Membangun jaringan radio dua arah terjadwal antara pos pondok dan balai desa."
+      },
+      {
+        "score": 2,
+        "text": "Menyepakati jadwal pengiriman kurir warga desa setiap dua hari saat cuaca hujan."
+      },
+      {
+        "score": 1,
+        "text": "Mencatat nomor kontak darurat perangkat desa di buku pedoman operasional resepsionis pondok."
+      },
+      {
+        "score": 0,
+        "text": "Mengandalkan pengeras suara masjid desa sebagai tanda peringatan cuaca buruk bagi lembah."
+      }
+    ],
+    "step_num": 34,
+    "next_canon": "F05"
+  },
+  "F05": {
+    "raw_id": "N01_35",
+    "canon_id": "F05",
+    "item_key": "f05",
+    "type": "Filler",
+    "dim": null,
+    "audio": "bgm_4",
+    "time_badge": "Teras Pendopo Balai Desa · Hari 3, Pukul 17.30",
+    "dep_key": null,
+    "transitions": [],
+    "memori": {},
+    "narasi": "Menjelang senja, kendaraan jemputan tim bersiap membawa rombonganmu meninggalkan halaman Balai Desa Seberang Lembah. Sebelum naik ke mobil, warga desa dan Pak Maman menyerahkan buah tangan sederhana sebagai kenang-kenangan atas kebersamaan selama tiga hari masa isolasi.",
+    "pertanyaan": "Kenang-kenangan dari warga Lembah Pinus mana yang kamu pilih untuk dibawa pulang?",
+    "options": [
+      {
+        "val": 1,
+        "text": "Menerima bungkusan biji kopi sangrai lokal hasil kebun lereng Lembah Pinus.",
+        "hud": "Kopi Sangrai Pinus"
+      },
+      {
+        "val": 2,
+        "text": "Menerima kerajinan anyaman bambu buatan tangan dari warga desa seberang lembah.",
+        "hud": "Anyaman Bambu Desa"
+      }
+    ],
+    "step_num": 35,
+    "next_canon": "Epilog"
+  }
+};
+
+    /* =========================================================================
+       6. STATE APLIKASI & MESIN TELEMETRI
+       ========================================================================= */
+    const AppState = {
+      user_id: "",
+      user_token: "",
+      session_key: "",
+      char_name: "",
+      char_title: "",
+      char_call: "",
+      start_time: 0,
+      elapsed_offset: 0,
+      start_time_wib: "",
+      end_time_wib: "",
+      current_passage_id: "Start",
+      local_dry_run: false,
+      current_bgm: "",
+      audio_muted: false,
+      audio_el: null,
+      items: {
+        s01: null, s02: null, s03: null, s04: null, s05: null,
+        s06: null, s07: null, s08: null, s09: null, s10: null,
+        s11: null, s12: null, s13: null, s14: null, s15: null,
+        s16: null, s17: null, s18: null, s19: null, s20: null,
+        s21: null, s22: null, s23: null, s24: null, s25: null,
+        s26: null, s27: null, s28: null, s29: null, s30: null,
+        f01: null, f02: null, f03: null, f04: null, f05: null
+      },
+      latency: {},
+      scores: { CSO: 0, ACH: 0, ING: 0, TW: 0, TL: 0, SO: 0, total: 0 },
+      telemetry: {
+        tab_switches: 0,
+        window_blurs: 0,
+        reloads: 0,
+        devtools_attempts: 0,
+        copy_attempts: 0,
+        rapid_answers: 0
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function injectCharacterTokens(text) {
+      const call = escapeHtml(AppState.char_call || "Anda");
+      return escapeHtml(text).replace(/\{\{CHAR_TITLE\}\}\s*\{\{CHAR_NAME\}\}|\{\{CHAR_CALL\}\}|&#123;&#123;CHAR_TITLE&#125;&#125;\s*&#123;&#123;CHAR_NAME&#125;&#125;/g, call);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function showDialog(message, buttons) {
+      const overlay = document.getElementById("sjt-dialog-overlay");
+      const msgEl = document.getElementById("sjt-dialog-message");
+      const actEl = document.getElementById("sjt-dialog-actions");
+      msgEl.textContent = message;
+      actEl.innerHTML = "";
+      (buttons || [{ label: "Tutup", primary: true }]).forEach(function (btn) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = btn.primary ? "btn-modal" : "btn-modal-secondary";
+        b.textContent = btn.label;
+        b.onclick = function () {
+          overlay.classList.remove("active");
+          if (btn.onClick) btn.onClick();
+        };
+        actEl.appendChild(b);
+      });
+      overlay.classList.add("active");
+    }
+
+    window.AppTelemetry = {
+      _loadingTimer: null,
+      _pendingViolations: [],
+
+      init: function () {
+        try {
+          const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+          if (navEntries && navEntries.length > 0 && navEntries[0].type === "reload") {
+            const rk = "jc_reload_" + Math.floor(performance.timeOrigin || Date.now());
+            if (!sessionStorage.getItem(rk)) {
+              sessionStorage.setItem(rk, "1");
+              AppState.telemetry.reloads = (AppState.telemetry.reloads || 0) + 1;
+            }
+          }
+        } catch (e) {}
+      },
+
+      getPassageEnterTime: function (pName) {
+        try {
+          const sk = AppState.session_key || "anon";
+          const key = "jc_enter_" + sk + "_" + pName;
+          const saved = sessionStorage.getItem(key);
+          if (saved) return Number(saved);
+          const now = Date.now();
+          sessionStorage.setItem(key, String(now));
+          return now;
+        } catch (e) {
+          return Date.now();
+        }
+      },
+
+      formatWib: function (d) {
+        try {
+          return (d || new Date()).toLocaleString("sv-SE", { timeZone: "Asia/Jakarta" });
+        } catch (e) {
+          return new Date().toISOString();
+        }
+      },
+
+      formatCharCall: function (title, name) {
+        const t = String(title || "").trim();
+        const n = String(name || "").trim();
+        if (!n) return "Anda";
+        return t ? (t + " " + n) : n;
+      },
+
+      showLoadingOverlay: function (messages, intervalMs) {
+        const self = this;
+        self.hideLoadingOverlay();
+        const overlay = document.getElementById("sjt-loading-overlay");
+        const textEl = document.getElementById("sjt-loading-text");
+        let idx = 0;
+        textEl.textContent = messages[0];
+        overlay.classList.add("active");
+        if (messages.length > 1) {
+          self._loadingTimer = setInterval(function () {
+            idx = (idx + 1) % messages.length;
+            textEl.textContent = messages[idx];
+          }, intervalMs || 900);
+        }
+      },
+
+      hideLoadingOverlay: function () {
+        if (this._loadingTimer) {
+          clearInterval(this._loadingTimer);
+          this._loadingTimer = null;
+        }
+        document.getElementById("sjt-loading-overlay").classList.remove("active");
+      },
+
+      computeScores: function () {
+        const items = AppState.items || {};
+        const dims = ["CSO", "ACH", "ING", "TW", "TL", "SO"];
+        const result = { CSO: 0, ACH: 0, ING: 0, TW: 0, TL: 0, SO: 0, total: 0 };
+
+        dims.forEach(function (d) {
+          const list = DIM_MAP[d] || [];
+          let sum = 0;
+          list.forEach(function (key) {
+            const val = items[key];
+            if (typeof val === "number" && !isNaN(val)) {
+              sum += val;
+            }
+          });
+          result[d] = sum;
+          result.total += sum;
+        });
+
+        AppState.scores = result;
+        return result;
+      },
+
+      /* Prioritas tetap: SO > TL > ING > ACH > TW > CSO */
+      getDominantDimension: function () {
+        const s = this.computeScores();
+        const priority = ["SO", "TL", "ING", "ACH", "TW", "CSO"];
+        let bestDim = priority[0];
+        let bestVal = -1;
+        priority.forEach(function (d) {
+          if (s[d] > bestVal) {
+            bestVal = s[d];
+            bestDim = d;
+          }
+        });
+        return bestDim;
+      },
+
+      startLocalDryRun: function (uid, tok, charName, charTitle, firstPassageId, firstAudioId) {
+        const nowMs = Date.now();
+        const nowWib = this.formatWib(new Date());
+        AppState.local_dry_run = true;
+        AppState.user_id = uid;
+        AppState.user_token = tok;
+        AppState.session_key = uid.replace(/\s+/g, "_") + "_LOCAL_" + nowMs;
+        AppState.start_time = nowMs;
+        AppState.start_time_wib = nowWib;
+        AppState.elapsed_offset = 0;
+        AppState.char_name = charName;
+        AppState.char_title = charTitle;
+        AppState.char_call = this.formatCharCall(charTitle, charName);
+        this._pendingViolations = [];
+        if (firstAudioId) this.playTrack(firstAudioId, true);
+        renderPassage(firstPassageId || "Prolog");
+      },
+
+      startOrResumeSession: function (uid, tok, charName, charTitle, firstPassageId, firstAudioId) {
+        const self = this;
+        const webhook = SPREADSHEET_WEBHOOK_URL;
+
+        if (!webhook || webhook === "URL_GOOGLE_APPS_SCRIPT_BASIC_DI_SINI") {
+          showDialog(
+            "URL Webhook Google Apps Script (SPREADSHEET_WEBHOOK_URL) belum disetel. Anda dapat melanjutkan dalam Mode Uji Coba Lokal (tanpa koneksi server) untuk menguji seluruh alur cerita dan skoring di peramban.",
+            [
+              {
+                label: "Lanjutkan Uji Coba Lokal (Tanpa Server)",
+                primary: true,
+                onClick: function () {
+                  self.startLocalDryRun(uid, tok, charName, charTitle, firstPassageId, firstAudioId);
+                }
+              },
+              { label: "Tutup", primary: false }
+            ]
+          );
+          return;
+        }
+
+        // Buka kunci audio secara sinkron di dalam event klik sebelum fetch() asinkron
+        if (firstAudioId && !AppState.audio_muted) {
+          self.playTrack(firstAudioId, true);
+        }
+
+        self.showLoadingOverlay([
+          "Memverifikasi Token Akses ke server panitia...",
+          "Memeriksa riwayat sesi peserta...",
+          "Menyiapkan ruang simulasi..."
+        ], 850);
+
+        const nowMs = Date.now();
+        const nowWib = self.formatWib(new Date());
+        const newSessionKey = uid.replace(/\s+/g, "_") + "_" + nowMs;
+
+        const reqBody = {
+          action: "start_or_resume",
+          user_id: uid,
+          user_token: tok,
+          char_name: charName,
+          char_title: charTitle,
+          session_key: newSessionKey,
+          start_time_wib: nowWib,
+          total_steps: TOTAL_STEPS
+        };
+
+        fetch(webhook, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(reqBody)
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            self.hideLoadingOverlay();
+            if (!res || !res.valid) {
+              self.stopTrack();
+              showDialog((res && res.message) ? res.message : "Token Akses tidak valid atau belum terdaftar.");
+              return;
+            }
+
+            AppState.local_dry_run = false;
+            AppState.user_id = uid;
+            AppState.user_token = tok;
+            AppState.start_time = Date.now();
+            self._pendingViolations = [];
+
+            if (res.resume) {
+              AppState.session_key = res.session_key;
+              AppState.start_time_wib = res.start_time_wib || nowWib;
+              AppState.elapsed_offset = Number(res.elapsed_seconds || 0);
+              AppState.char_name = res.char_name || charName;
+              AppState.char_title = (res.char_title !== undefined && res.char_title !== null) ? res.char_title : charTitle;
+              AppState.char_call = self.formatCharCall(AppState.char_title, AppState.char_name);
+
+              if (res.raw_items) {
+                Object.keys(res.raw_items).forEach(function (k) {
+                  AppState.items[k] = res.raw_items[k];
+                });
+              }
+              if (res.latencies) {
+                AppState.latency = res.latencies;
+              }
+              if (res.telemetry) {
+                AppState.telemetry = res.telemetry;
+              }
+
+              const targetPassage = (res.next_passage && res.next_passage !== "S01") ? res.next_passage : firstPassageId;
+              const targetScreen = STORY_DATA[targetPassage];
+              self.playTrack((targetScreen && targetScreen.audio) || firstAudioId || "bgm_1");
+              renderPassage(targetPassage);
+            } else {
+              AppState.session_key = res.session_key || newSessionKey;
+              AppState.start_time_wib = nowWib;
+              AppState.elapsed_offset = 0;
+              AppState.char_name = charName;
+              AppState.char_title = charTitle;
+              AppState.char_call = self.formatCharCall(charTitle, charName);
+              self.playTrack(firstAudioId || "bgm_1");
+              renderPassage(firstPassageId);
+            }
+          })
+          .catch(function () {
+            self.hideLoadingOverlay();
+            self.stopTrack();
+            showDialog("Gagal menghubungi server panitia. Periksa koneksi internet Anda lalu coba kembali.");
+          });
+      },
+
+      syncToSheet: function (stepNum, passageId, isFinal, onSuccess, onError) {
+        const self = this;
+        const webhookUrl = SPREADSHEET_WEBHOOK_URL;
+        const scores = self.computeScores();
+        const nowWib = self.formatWib(new Date());
+        if (isFinal) AppState.end_time_wib = nowWib;
+
+        if (AppState.local_dry_run || !webhookUrl || webhookUrl === "URL_GOOGLE_APPS_SCRIPT_BASIC_DI_SINI") {
+          if (onSuccess) onSuccess({ result: "local_dry_run" });
+          return;
+        }
+
+        const statusText = isFinal
+          ? ("Selesai (" + TOTAL_STEPS + "/" + TOTAL_STEPS + ")")
+          : ("Sedang Mengerjakan (" + stepNum + "/" + TOTAL_STEPS + ")");
+
+        const durationSec = (AppState.elapsed_offset || 0) + (AppState.start_time ? Math.round((Date.now() - AppState.start_time) / 1000) : 0);
+        const violationsBatch = self._pendingViolations.slice();
+
+        const payload = {
+          action: "save_progress",
+          session_key: AppState.session_key || (AppState.user_id + "_" + AppState.start_time),
+          start_time_wib: AppState.start_time_wib || nowWib,
+          end_time_wib: isFinal ? AppState.end_time_wib : nowWib,
+          status_text: statusText,
+          last_passage: passageId || AppState.current_passage_id,
+          user_id: AppState.user_id,
+          user_token: AppState.user_token,
+          char_name: AppState.char_name || "-",
+          char_title: AppState.char_title || "Netral",
+          duration_seconds: durationSec,
+          scores: scores,
+          telemetry: AppState.telemetry || {},
+          raw_items: AppState.items || {},
+          latencies: AppState.latency || {},
+          pending_violations: violationsBatch
+        };
+
+        fetch(webhookUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.result === "success") {
+              self._pendingViolations.splice(0, violationsBatch.length);
+              if (onSuccess) onSuccess(res);
+            } else {
+              if (onError) onError(res);
+            }
+          })
+          .catch(function (err) {
+            if (isFinal) {
+              if (onError) onError(err);
+              return;
+            }
+            fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain" },
+              body: JSON.stringify(payload)
+            }).then(function () {
+              self._pendingViolations.splice(0, violationsBatch.length);
+              if (onSuccess) onSuccess();
+            }).catch(function (err2) {
+              if (onError) onError(err2);
+            });
+          });
+      },
+
+      logViolation: function (vType, vDetail, sendImmediately) {
+        const self = this;
+        const webhookUrl = SPREADSHEET_WEBHOOK_URL;
+        const cur = AppState.current_passage_id;
+        if (cur === "Start" || cur === "Prolog" || cur === "Epilog") return;
+
+        const t = AppState.telemetry || {};
+        const totalViol = (t.tab_switches || 0) + (t.window_blurs || 0) + (t.reloads || 0) +
+                          (t.devtools_attempts || 0) + (t.copy_attempts || 0) + (t.rapid_answers || 0);
+
+        const entry = {
+          timestamp_wib: self.formatWib(new Date()),
+          passage: cur,
+          violation_type: vType,
+          violation_detail: vDetail || "-",
+          total_violations: totalViol
+        };
+
+        if (AppState.local_dry_run || !webhookUrl || webhookUrl === "URL_GOOGLE_APPS_SCRIPT_BASIC_DI_SINI") {
+          self._pendingViolations.push(entry);
+          return;
+        }
+
+        if (sendImmediately) {
+          try {
+            fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain" },
+              body: JSON.stringify({
+                action: "log_violation",
+                session_key: AppState.session_key || "-",
+                user_id: AppState.user_id || "-",
+                user_token: AppState.user_token || "-",
+                passage: entry.passage,
+                violation_type: entry.violation_type,
+                violation_detail: entry.violation_detail,
+                total_violations: entry.total_violations
+              })
+            });
+          } catch (e) {}
+          return;
+        }
+
+        if (self._pendingViolations.length < 100) {
+          self._pendingViolations.push(entry);
+        }
+      },
+
+      updateAudioHudButton: function () {
+        const btn = document.getElementById("btn-audio-hud");
+        if (!btn) return;
+        if (AppState.audio_muted) {
+          btn.textContent = "🔇 Musik Mati";
+        } else if (AppState.audio_el && !AppState.audio_el.paused) {
+          btn.textContent = "🔊 Musik Aktif";
+        } else if (AppState.current_bgm) {
+          btn.textContent = "▶️ Putar Musik";
+        } else {
+          btn.textContent = "🔊 / 🔇 Musik";
+        }
+      },
+
+      _createAudioInstance: function (trackId) {
+        const self = this;
+        const candidates = resolveAudioCandidates(AUDIO_TRACKS[trackId]);
+        if (!candidates || candidates.length === 0) return null;
+
+        let idx = 0;
+        const audio = new Audio();
+        audio.preload = "auto";
+        audio.volume = 0.35;
+        audio.loop = true;
+        audio.src = candidates[0];
+
+        audio.addEventListener("play", function () {
+          self.updateAudioHudButton();
+        });
+        audio.addEventListener("pause", function () {
+          self.updateAudioHudButton();
+        });
+        audio.addEventListener("error", function () {
+          if (idx + 1 < candidates.length) {
+            idx += 1;
+            audio.src = candidates[idx];
+            audio.load();
+            if (!AppState.audio_muted) {
+              audio.play().catch(function () {
+                self.updateAudioHudButton();
+              });
+            }
+          } else {
+            self.updateAudioHudButton();
+          }
+        });
+
+        return audio;
+      },
+
+      stopTrack: function () {
+        try {
+          if (AppState.audio_el) {
+            AppState.audio_el.pause();
+            AppState.audio_el.removeAttribute("src");
+            AppState.audio_el.load();
+            AppState.audio_el = null;
+          }
+          AppState.current_bgm = "";
+          this.updateAudioHudButton();
+        } catch (e) {}
+      },
+
+      ensurePlaying: function () {
+        try {
+          if (AppState.audio_muted || !AppState.current_bgm) return;
+          if (AppState.audio_el && !AppState.audio_el.error) {
+            if (AppState.audio_el.paused) {
+              const self = this;
+              AppState.audio_el.play().then(function () {
+                self.updateAudioHudButton();
+              }).catch(function () {
+                self.updateAudioHudButton();
+              });
+            }
+          } else {
+            this.playTrack(AppState.current_bgm, true);
+          }
+        } catch (e) {}
+      },
+
+      playTrack: function (trackId, forceReload) {
+        try {
+          if (!trackId) return;
+          const self = this;
+          if (AppState.current_bgm === trackId && AppState.audio_el && !AppState.audio_el.error && !forceReload) {
+            if (!AppState.audio_muted && AppState.audio_el.paused) {
+              AppState.audio_el.play().then(function () {
+                self.updateAudioHudButton();
+              }).catch(function () {
+                self.updateAudioHudButton();
+              });
+            }
+            return;
+          }
+          AppState.current_bgm = trackId;
+          if (AppState.audio_el) {
+            AppState.audio_el.pause();
+            AppState.audio_el.removeAttribute("src");
+            AppState.audio_el.load();
+            AppState.audio_el = null;
+          }
+          const audio = this._createAudioInstance(trackId);
+          if (!audio) return;
+          AppState.audio_el = audio;
+          self.updateAudioHudButton();
+          if (!AppState.audio_muted) {
+            audio.play().then(function () {
+              self.updateAudioHudButton();
+            }).catch(function () {
+              self.updateAudioHudButton();
+            });
+          }
+        } catch (e) {}
+      },
+
+      toggleAudio: function () {
+        try {
+          const self = this;
+          // Jika audio sedang tidak dimute tetapi tertahan oleh kebijakan autoplay browser, tombol langsung memutar musik
+          if (!AppState.audio_muted && AppState.audio_el && AppState.audio_el.paused && !AppState.audio_el.error) {
+            AppState.audio_el.play().then(function () {
+              self.updateAudioHudButton();
+            }).catch(function () {
+              self.updateAudioHudButton();
+            });
+            return;
+          }
+
+          AppState.audio_muted = !AppState.audio_muted;
+          if (AppState.audio_muted) {
+            if (AppState.audio_el) AppState.audio_el.pause();
+            self.updateAudioHudButton();
+          } else {
+            const targetTrack = AppState.current_bgm || "bgm_1";
+            if (AppState.audio_el && !AppState.audio_el.error) {
+              AppState.audio_el.play().then(function () {
+                self.updateAudioHudButton();
+              }).catch(function () {
+                self.playTrack(targetTrack, true);
+              });
+            } else {
+              self.playTrack(targetTrack, true);
+            }
+          }
+        } catch (e) {}
+      }
+    };
+
+    /* =========================================================================
+       7. RENDERER HUD, SLOT GAMBAR & AUDIO, & LAYAR INTERAKTIF
+       ========================================================================= */
+    function updateHud() {
+      const hud = document.getElementById("hud-group");
+      let html = '<span class="hud-title">Jejak di Lembah Pinus</span>';
+      if (AppState.current_passage_id !== "Start" && AppState.char_call) {
+        html += '<span class="hud-pill hud-char">' + escapeHtml(AppState.char_call) + '</span>';
+      }
+      ["f01", "f02", "f03", "f04", "f05"].forEach(function (fk) {
+        const val = AppState.items[fk];
+        if (val !== null && HUD_LABEL_MAP[fk] && HUD_LABEL_MAP[fk][val]) {
+          html += '<span class="hud-pill">' + escapeHtml(HUD_LABEL_MAP[fk][val]) + '</span>';
+        }
+      });
+      hud.innerHTML = html;
+    }
+
+    function resolveAudioCandidates(val) {
+      const v = String(val || "").trim();
+      if (!v) return [];
+      let driveId = "";
+      const pathMatch = v.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      const queryMatch = v.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (pathMatch) {
+        driveId = pathMatch[1];
+      } else if (queryMatch && v.indexOf("drive.google.com") !== -1) {
+        driveId = queryMatch[1];
+      } else if (/^[a-zA-Z0-9_-]{20,}$/.test(v)) {
+        driveId = v;
+      }
+      if (driveId) {
+        return [
+          "https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&confirm=t",
+          "https://drive.usercontent.google.com/download?id=" + driveId + "&export=download&authuser=0&confirm=t",
+          "https://docs.google.com/uc?export=download&id=" + driveId,
+          "https://drive.google.com/uc?export=open&id=" + driveId
+        ];
+      }
+      return [v];
+    }
+
+    function resolveSceneImage(val) {
+      const v = String(val || "").trim();
+      if (!v) return { primary: "", fallback: "" };
+      let driveId = "";
+      const pathMatch = v.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      const queryMatch = v.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (pathMatch) {
+        driveId = pathMatch[1];
+      } else if (queryMatch && v.indexOf("drive.google.com") !== -1) {
+        driveId = queryMatch[1];
+      } else if (/^[a-zA-Z0-9_-]{20,}$/.test(v)) {
+        driveId = v;
+      }
+      if (driveId) {
+        return {
+          primary: "https://lh3.googleusercontent.com/d/" + driveId,
+          fallback: "https://drive.google.com/thumbnail?id=" + driveId + "&sz=w1200"
+        };
+      }
+      return { primary: v, fallback: "" };
+    }
+
+    function buildSceneBannerHtml(rawId, canonId) {
+      const resolved = resolveSceneImage(SCENE_IMAGES[rawId] || SCENE_IMAGES[canonId] || "");
+      const hiddenAttr = resolved.primary ? "" : " hidden";
+      const safeSrc = resolved.primary ? escapeHtml(resolved.primary) : "";
+      const safeFallback = resolved.fallback ? escapeHtml(resolved.fallback) : "";
+      const onErrorHandler = safeFallback
+        ? "if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='" + safeFallback + "';}else{this.parentElement.hidden=true;}"
+        : "this.parentElement.hidden=true;";
+      return (
+        '<div class="scene-banner" data-raw-id="' + escapeHtml(rawId) + '" data-canon-id="' + escapeHtml(canonId) + '"' + hiddenAttr + '>' +
+          '<img src="' + safeSrc + '" alt="Ilustrasi ' + escapeHtml(rawId) + '" referrerpolicy="no-referrer" onerror="' + onErrorHandler + '">' +
+        '</div>'
+      );
+    }
+
+    function renderPassage(passageId) {
+      const screen = STORY_DATA[passageId];
+      if (!screen) return;
+
+      AppState.current_passage_id = passageId;
+      window.AppTelemetry.getPassageEnterTime(passageId);
+      if (screen.audio) {
+        window.AppTelemetry.playTrack(screen.audio);
+      }
+      updateHud();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      const container = document.getElementById("passage-container");
+
+      /* 1. LAYAR START (HALAMAN 1: ISIAN DATA DIRI SAJA) */
+      if (screen.type === "Start") {
+        let html = '<h2>Jejak di Lembah Pinus</h2>';
+        html += '<p style="text-align: center; color: #94A3B8; margin-bottom: 14px;">Silakan lengkapi data diri Anda sebelum memulai simulasi.</p>';
+        html += '<hr>';
+        html +=
+          '<div class="setup-grid">' +
+            '<div class="setup-field">' +
+              '<label for="inp-user-id">Nama Lengkap (Wajib):</label>' +
+              '<input type="text" id="inp-user-id" placeholder="Masukkan Nama Lengkap" autocomplete="off">' +
+            '</div>' +
+            '<div class="setup-field">' +
+              '<label for="inp-user-token">Token Akses (Wajib):</label>' +
+              '<input type="text" id="inp-user-token" placeholder="Masukkan Token Akses" autocomplete="off">' +
+            '</div>' +
+            '<div class="setup-field">' +
+              '<label for="inp-char-name">Nama Panggilan Karakter:</label>' +
+              '<input type="text" id="inp-char-name" placeholder="Contoh: Budi" autocomplete="off">' +
+            '</div>' +
+            '<div class="setup-field">' +
+              '<label for="inp-char-title">Sapaan dalam Dialog:</label>' +
+              '<select id="inp-char-title">' +
+                '<option value="">Tanpa Sapaan (Nama Saja)</option>' +
+                '<option value="Mas">Mas</option>' +
+                '<option value="Bapak">Bapak</option>' +
+                '<option value="Mbak">Mbak</option>' +
+                '<option value="Ibu">Ibu</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+          '<div class="options-list">' +
+            '<button type="button" class="opt-btn btn-primary-start" id="btn-start-sim">Lanjut ke Prolog</button>' +
+          '</div>';
+
+        container.innerHTML = html;
+
+        document.getElementById("btn-start-sim").onclick = function () {
+          const uid = document.getElementById("inp-user-id").value.trim();
+          const tok = document.getElementById("inp-user-token").value.trim().toUpperCase();
+          const cname = document.getElementById("inp-char-name").value.trim();
+          const ctitle = document.getElementById("inp-char-title").value;
+
+          if (!uid) {
+            showDialog("Harap masukkan Nama Lengkap terlebih dahulu.");
+            return;
+          }
+          if (!tok) {
+            showDialog("Harap masukkan Token Akses dari pengawas.");
+            return;
+          }
+          if (!cname) {
+            showDialog("Harap masukkan Nama Panggilan Karakter Anda.");
+            return;
+          }
+          window.AppTelemetry.startOrResumeSession(uid, tok, cname, ctitle, "Prolog", "bgm_1");
+        };
+        return;
+      }
+
+      /* 1B. LAYAR PROLOG (HALAMAN 2: CERITA PROLOG & GAMBAR) */
+      if (screen.type === "Prolog") {
+        let html = buildSceneBannerHtml("Start", "Prolog");
+        html += '<h2>Jejak di Lembah Pinus</h2>';
+        html += '<div class="time-badge">' + escapeHtml(screen.time_badge) + '</div>';
+        if (screen.paragraphs[0]) html += '<p>' + escapeHtml(screen.paragraphs[0]) + '</p>';
+        if (screen.paragraphs[1]) html += '<p>' + escapeHtml(screen.paragraphs[1]) + '</p>';
+        if (screen.paragraphs[2]) {
+          html += '<div class="char-intro-card">' + escapeHtml(screen.paragraphs[2]) + '</div>';
+        }
+        html += '<hr>';
+        html +=
+          '<div class="options-list">' +
+            '<button type="button" class="opt-btn btn-primary-start" id="btn-begin-story">Mulai Simulasi</button>' +
+          '</div>';
+
+        container.innerHTML = html;
+
+        document.getElementById("btn-begin-story").onclick = function () {
+          window.AppTelemetry.ensurePlaying();
+          renderPassage(screen.next_canon || "S01");
+        };
+        return;
+      }
+
+      /* 2. LAYAR EPILOG */
+      if (screen.type === "Epilog") {
+        const sc = window.AppTelemetry.computeScores();
+        const topDim = window.AppTelemetry.getDominantDimension();
+
+        let perfText = screen.perf.low;
+        if (sc.total >= 72) perfText = screen.perf.high;
+        else if (sc.total >= 36) perfText = screen.perf.mid;
+
+        const domText = screen.dom[topDim] || screen.dom.CSO;
+        const f05Val = AppState.items.f05;
+        const mementoText = (f05Val === 1) ? screen.memento["1"] : ((f05Val === 2) ? screen.memento["2"] : "");
+
+        let html = buildSceneBannerHtml("Epilog", "Epilog");
+        html += '<div class="time-badge">' + escapeHtml(screen.time_badge) + '</div>';
+        html += '<h2>Jejak Perjalanan di Lembah Pinus</h2>';
+        html += '<p>' + injectCharacterTokens(screen.opening) + '</p>';
+        html += '<p>' + injectCharacterTokens(perfText) + '</p>';
+        html += '<p>' + injectCharacterTokens(domText) + (mementoText ? (" " + injectCharacterTokens(mementoText)) : "") + '</p>';
+        html += '<p>' + injectCharacterTokens(screen.closing) + '</p>';
+        html += '<hr>';
+        html +=
+          '<div id="status-kirim" style="padding: 12px; border-radius: 6px; background: rgba(0,0,0,0.25); text-align: center;">' +
+            '<p style="margin: 0; color: #81D4FA;"><em>Menyimpan data akhir penugasan ke server panitia...</em></p>' +
+          '</div>';
+
+        container.innerHTML = html;
+
+        window.triggerFinalSubmit = function () {
+          if (AppState.local_dry_run) {
+            const t = AppState.telemetry;
+            const totalViol = (t.tab_switches || 0) + (t.window_blurs || 0) + (t.reloads || 0) +
+                              (t.devtools_attempts || 0) + (t.copy_attempts || 0) + (t.rapid_answers || 0);
+            document.getElementById("status-kirim").innerHTML =
+              "<p style='color: #81C784; margin: 0 0 8px 0; font-weight: 500;'>✓ Simulasi Uji Coba Lokal Selesai (35/35 layar). Tidak ada data dikirim karena URL Apps Script belum diisi.</p>" +
+              "<details class='local-debug-box'><summary style='cursor:pointer; font-weight:600; color:#81D4FA;'>Lihat Rekap Skor & Telemetri (Khusus Uji Coba Lokal)</summary>" +
+              "<div style='margin-top:8px; line-height:1.6;'>" +
+                "<strong>Nama Lengkap:</strong> " + escapeHtml(AppState.user_id) + " (" + escapeHtml(AppState.char_call) + ")<br>" +
+                "<strong>Skor 6 Dimensi (0–15):</strong> CSO: " + sc.CSO + " | ACH: " + sc.ACH + " | ING: " + sc.ING + " | TW: " + sc.TW + " | TL: " + sc.TL + " | SO: " + sc.SO + "<br>" +
+                "<strong>Total Skor (0–90):</strong> " + sc.total + " | <strong>Dimensi Dominan:</strong> " + topDim + "<br>" +
+                "<strong>Total Kejadian Telemetri:</strong> " + totalViol + " (Tab: " + t.tab_switches + ", Blur: " + t.window_blurs + ", Jawab Kilat: " + t.rapid_answers + ")" +
+              "</div></details>";
+            return;
+          }
+
+          window.AppTelemetry.showLoadingOverlay([
+            "Merekap keputusan selama penugasan...",
+            "Mengirim catatan akhir ke server panitia..."
+          ], 900);
+          document.getElementById("status-kirim").innerHTML =
+            "<p style='margin: 0; color: #81D4FA;'><em>Menyimpan data akhir penugasan ke server panitia...</em></p>";
+
+          window.AppTelemetry.syncToSheet(TOTAL_STEPS, "Epilog", true, function () {
+            window.AppTelemetry.hideLoadingOverlay();
+            document.getElementById("status-kirim").innerHTML =
+              "<p style='color: #81C784; margin: 0; font-weight: 500;'>✓ Seluruh data penugasan Anda telah tersimpan di server panitia. Anda dipersilakan menutup halaman ini. Terima kasih atas partisipasi Anda.</p>";
+          }, function () {
+            window.AppTelemetry.hideLoadingOverlay();
+            document.getElementById("status-kirim").innerHTML =
+              "<p style='color: #FCA5A5; margin: 0 0 10px 0; font-weight: 500;'>⚠ Koneksi ke server terputus saat menyimpan data akhir. Jangan tutup halaman ini, periksa internet Anda lalu klik tombol di bawah:</p>" +
+              "<button type='button' onclick='window.triggerFinalSubmit()' class='btn-modal'>🔄 Kirim Ulang Data</button>";
+          });
+        };
+
+        window.triggerFinalSubmit();
+        return;
+      }
+
+      /* 3. LAYAR SJT (S01-S30) & FILLER (F01-F05) */
+      let html = buildSceneBannerHtml(screen.raw_id, screen.canon_id);
+      html += '<div class="time-badge">' + escapeHtml(screen.time_badge) + '</div>';
+
+      // Transisi cabang dari butir sebelumnya (jika ada)
+      if (screen.dep_key && screen.transitions && screen.transitions.length > 0) {
+        const prevVal = AppState.items[screen.dep_key];
+        let matchedTrans = null;
+        if (typeof prevVal === "number" && !isNaN(prevVal)) {
+          matchedTrans = screen.transitions.find(function (tr) {
+            return prevVal >= tr.min && prevVal <= tr.max;
+          });
+        }
+        if (!matchedTrans) {
+          matchedTrans = screen.transitions[screen.transitions.length - 1];
+        }
+        if (matchedTrans && matchedTrans.text) {
+          html += '<p>' + injectCharacterTokens(matchedTrans.text) + '</p>';
+        }
+      }
+
+      // Memori Filler (jika ada)
+      if (screen.dep_key && screen.memori && Object.keys(screen.memori).length > 0) {
+        const prevFillerVal = AppState.items[screen.dep_key];
+        const memText = (prevFillerVal !== null && screen.memori[String(prevFillerVal)])
+          ? screen.memori[String(prevFillerVal)]
+          : "";
+        if (memText) {
+          html += '<p>' + injectCharacterTokens(memText) + '</p>';
+        }
+      }
+
+      html += '<p>' + injectCharacterTokens(screen.narasi) + '</p>';
+      html += '<p><strong>' + injectCharacterTokens(screen.pertanyaan) + '</strong></p>';
+      html += '<div class="options-list" id="options-list"></div>';
+
+      container.innerHTML = html;
+
+      const optContainer = document.getElementById("options-list");
+      const shuffledOpts = shuffleArray(screen.options);
+
+      shuffledOpts.forEach(function (opt) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.innerHTML = injectCharacterTokens(opt.text);
+        btn.onclick = function () {
+          window.AppTelemetry.ensurePlaying();
+
+          // Cegah klik ganda
+          const allBtns = optContainer.querySelectorAll("button");
+          allBtns.forEach(function (b) { b.disabled = true; });
+
+          const enterTs = window.AppTelemetry.getPassageEnterTime(screen.canon_id);
+          const dur = Math.max(1, Math.round((Date.now() - enterTs) / 1000));
+          AppState.latency[screen.item_key] = dur;
+
+          if (screen.type === "SJT") {
+            if (dur < 3) {
+              AppState.telemetry.rapid_answers = (AppState.telemetry.rapid_answers || 0) + 1;
+              window.AppTelemetry.logViolation("JAWAB_KILAT_ANOMALI", "Menjawab soal SJT terlalu cepat (" + dur + " detik)");
+            }
+            AppState.items[screen.item_key] = Number(opt.score);
+          } else {
+            AppState.items[screen.item_key] = Number(opt.val);
+          }
+
+          window.AppTelemetry.syncToSheet(screen.step_num, screen.canon_id, false);
+          renderPassage(screen.next_canon);
+        };
+        optContainer.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       8. LISTENER TELEMETRI KEJUJURAN
+       ========================================================================= */
+    document.addEventListener("visibilitychange", function () {
+      const cur = AppState.current_passage_id;
+      if (document.visibilityState === "hidden" && cur !== "Start" && cur !== "Prolog" && cur !== "Epilog") {
+        AppState.telemetry.tab_switches = (AppState.telemetry.tab_switches || 0) + 1;
+        window.AppTelemetry.logViolation("PINDAH_TAB", "Tab peramban disembunyikan atau beralih aplikasi");
+      }
+    });
+
+    window.addEventListener("blur", function () {
+      const cur = AppState.current_passage_id;
+      if (cur !== "Start" && cur !== "Prolog" && cur !== "Epilog") {
+        AppState.telemetry.window_blurs = (AppState.telemetry.window_blurs || 0) + 1;
+        window.AppTelemetry.logViolation("KELUAR_JENDELA_BLUR", "Fokus kursor keluar dari jendela peramban");
+      }
+    });
+
+    document.addEventListener("copy", function (e) {
+      if (AppState.current_passage_id !== "Start") {
+        AppState.telemetry.copy_attempts = (AppState.telemetry.copy_attempts || 0) + 1;
+        window.AppTelemetry.logViolation("PERCOBAAN_COPY_PASTE", "Mencoba menyalin teks soal");
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener("contextmenu", function (e) {
+      if (AppState.current_passage_id !== "Start") {
+        AppState.telemetry.devtools_attempts = (AppState.telemetry.devtools_attempts || 0) + 1;
+        window.AppTelemetry.logViolation("PERCOBAAN_KLIK_KANAN", "Percobaan klik kanan pada elemen soal");
+      }
+      e.preventDefault();
+      return false;
+    });
+
+    document.addEventListener("keydown", function (e) {
+      const k = e.key || "";
+      const kc = e.keyCode || 0;
+      if (kc === 123 || kc === 116) {
+        if (kc === 123) {
+          AppState.telemetry.devtools_attempts += 1;
+          window.AppTelemetry.logViolation("PERCOBAAN_INSPECT_SHORTCUT", "Menekan tombol F12 (DevTools)");
+        }
+        if (kc === 116) {
+          AppState.telemetry.reloads += 1;
+          window.AppTelemetry.logViolation("RELOAD_HALAMAN", "Menekan tombol F5 (Refresh)");
+        }
+        e.preventDefault();
+        return false;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (kc === 73 || kc === 74 || kc === 67 || k.toUpperCase() === "I" || k.toUpperCase() === "J" || k.toUpperCase() === "C")) {
+        AppState.telemetry.devtools_attempts += 1;
+        window.AppTelemetry.logViolation("PERCOBAAN_INSPECT_SHORTCUT", "Menekan shortcut inspeksi: Ctrl+Shift+" + k.toUpperCase());
+        e.preventDefault();
+        return false;
+      }
+      if ((e.ctrlKey || e.metaKey) && (kc === 85 || kc === 83 || kc === 82 || k.toUpperCase() === "U" || k.toUpperCase() === "S" || k.toUpperCase() === "R")) {
+        if (kc === 82 || k.toUpperCase() === "R") {
+          AppState.telemetry.reloads += 1;
+          window.AppTelemetry.logViolation("RELOAD_HALAMAN", "Menekan shortcut refresh: Ctrl+R");
+        } else {
+          AppState.telemetry.devtools_attempts += 1;
+          window.AppTelemetry.logViolation("PERCOBAAN_INSPECT_SHORTCUT", "Menekan shortcut sumber/simpan: Ctrl+" + k.toUpperCase());
+        }
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    /* Deteksi pembukaan DevTools via menu browser saat simulasi berjalan */
+    setInterval(function () {
+      if (AppState.current_passage_id === "Start") return;
+      const before = performance.now();
+      debugger;
+      const after = performance.now();
+      if (after - before > 100) {
+        AppState.telemetry.devtools_attempts = (AppState.telemetry.devtools_attempts || 0) + 1;
+        window.AppTelemetry.logViolation("DEVTOOLS_TERBUKA", "Terdeteksi membuka DevTools via menu browser", true);
+        window.AppTelemetry.hideLoadingOverlay();
+        document.body.innerHTML = '<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:#0f172a;color:#f87171;font-family:system-ui,sans-serif;text-align:center;padding:20px;"><h2>Akses Pengembang Terdeteksi</h2><p style="color:#94a3b8;max-width:520px;line-height:1.5;">Inspeksi halaman dan konsol dinonaktifkan demi menjaga kerahasiaan instrumen asesmen. Silakan tutup alat pengembang dan muat ulang halaman untuk melanjutkan.</p></div>';
+      }
+    }, 1000);
+
+    /* Pemulihan otomatis pemutaran BGM pada interaksi pengguna berikutnya jika sempat ditahan peramban */
+    document.addEventListener("pointerdown", function () {
+      window.AppTelemetry.ensurePlaying();
+    }, { passive: true });
+
+    /* Inisialisasi awal aplikasi */
+    window.addEventListener("DOMContentLoaded", function () {
+      window.AppTelemetry.init();
+      renderPassage("Start");
+    });
+  </script>
+</body>
+</html>
